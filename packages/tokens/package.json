@@ -1,0 +1,32 @@
+{
+  "name": "@lucasvbr/pastel-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Design tokens of the Pastel design system, as CSS variables",
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/pastel.git",
+    "directory": "packages/tokens"
+  },
+  "exports": {
+    ".": "./dist/pastel.css",
+    "./tailwind.css": "./dist/tailwind.css"
+  },
+  "style": "./dist/pastel.css",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "test": "node --test",
+    "prepublishOnly": "npm run build"
+  }
+}
