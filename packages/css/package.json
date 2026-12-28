@@ -1,6 +1,6 @@
 {
   "name": "@lucasvbr/pastel-css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Components of the Pastel design system, as plain CSS classes",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
@@ -25,7 +25,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@lucasvbr/pastel-tokens": "^0.1.0"
+    "@lucasvbr/pastel-tokens": "^0.2.0"
   },
   "scripts": {
     "test": "node --test"
