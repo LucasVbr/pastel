@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Storybook documentation of the Pastel design system",
   "scripts": {
-    "dev": "storybook dev -p 6006",
+    "dev": "storybook dev -p 6106",
     "build-storybook": "storybook build",
     "test:unit": "vitest run",
     "test:build": "node --test test/build.test.ts"
