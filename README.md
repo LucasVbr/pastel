@@ -67,6 +67,8 @@ After the build, open `demo/index.html` in a browser to see the result.
 
 For the Svelte components, run `npm run dev -w @lucasvbr/pastel-svelte` and open the address it prints.
 
+Before pushing, run `npm run format` and `npm run lint`: the CI fails if a file is not formatted with Prettier or if ESLint reports an error.
+
 To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/tokens.ts): the CSS files are generated from it.
 
 ## Releasing
