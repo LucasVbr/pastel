@@ -3,7 +3,7 @@
     display: inline-block;
     font-size: var(--pastel-text-sm);
     font-weight: 500;
-    padding: 0.125rem var(--pastel-space-3);
+    padding: var(--pastel-space-1) var(--pastel-space-3);
     border-radius: var(--pastel-radius-pill);
     background: var(--pastel-accent-soft);
     color: var(--pastel-ink);

@@ -24,6 +24,23 @@ describe('no hard-coded colors', async () => {
   }
 });
 
+const hardCodedLength = /(?<![\w-])\d*\.?\d+(px|rem|em)\b/;
+
+test('the length rule only catches lengths', () => {
+  assert.match('padding: 0.125rem;', hardCodedLength);
+  assert.match('border: 1px solid;', hardCodedLength);
+  assert.doesNotMatch('opacity: 0.5; font-weight: 500; margin: 0;', hardCodedLength);
+  assert.doesNotMatch('padding: var(--pastel-space-1);', hardCodedLength);
+});
+
+describe('no hard-coded lengths', async () => {
+  for (const {name, css} of await components()) {
+    test(name, () => {
+      assert.doesNotMatch(withoutComments(css), hardCodedLength);
+    });
+  }
+});
+
 describe('index imports every component', async () => {
   const index = (await sources()).find(({name}) => name === 'index.css');
   for (const {name} of await components()) {
