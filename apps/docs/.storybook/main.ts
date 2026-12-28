@@ -1,9 +1,29 @@
 import type {StorybookConfig} from '@storybook/svelte-vite';
+import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   framework: '@storybook/svelte-vite',
   stories: ['../src/**/*.mdx', '../src/**/*.stories.svelte'],
-  addons: ['@storybook/addon-docs'],
+  addons: [
+    {
+      name: '@storybook/addon-docs',
+      // Markdown tables need GitHub-flavored Markdown.
+      options: {mdxPluginOptions: {mdxCompileOptions: {remarkPlugins: [remarkGfm]}}},
+    },
+  ],
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Usage',
+        ['Install & import', 'Tailwind 4', 'Themes', 'Font', 'Overriding styles'],
+        'Foundations',
+        ['Colors', 'Radii', 'Spaces', 'Typography', 'Borders & focus', 'Control heights'],
+        'Components',
+        ['Button', 'Badge', 'Card', 'Field'],
+      ],
+    },
+  ],
   // Keep light-dark() as is: lowering it for older browsers resolves every color once at
   // :root, which breaks data-theme on nested elements. Pastel needs these browsers anyway.
   viteFinal: (config) => ({

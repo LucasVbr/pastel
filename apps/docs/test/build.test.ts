@@ -50,3 +50,21 @@ test('every Usage page is in the build', async () => {
     assert.ok(ids.includes(`usage-${page}--docs`), `usage-${page}--docs is missing`);
   }
 });
+
+test('the sidebar reads Introduction, Usage, Foundations, Components', async () => {
+  const sections = (await storyIds())
+    .filter((id) => id.endsWith('--docs'))
+    .map((id) => id.split('-')[0]);
+  const order = sections.filter((section, i) => section !== sections[i - 1]);
+  assert.deepEqual(order, ['introduction', 'usage', 'foundations', 'components']);
+});
+
+test('Markdown tables become HTML tables', async () => {
+  const assets = new URL('../storybook-static/assets/', import.meta.url);
+  const {readdir} = await import('node:fs/promises');
+  const file = (await readdir(assets)).find((name) => name.startsWith('Introduction-'));
+  assert.ok(file, 'the Introduction chunk is missing');
+  const code = await readFile(new URL(file, assets), 'utf8');
+  assert.match(code, /\btable\b/);
+  assert.doesNotMatch(code, /\| Package \| Content \|/);
+});

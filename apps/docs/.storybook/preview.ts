@@ -15,7 +15,7 @@ const channel = addons.getChannel();
 channel.on('setGlobals', follow);
 channel.on('globalsUpdated', follow);
 
-const preview: Preview = {
+export default {
   globalTypes: {
     theme: {
       description: 'Pastel theme',
@@ -33,6 +33,4 @@ const preview: Preview = {
   },
   initialGlobals: {theme: 'system'},
   parameters: {layout: 'padded'},
-};
-
-export default preview;
+} satisfies Preview;
