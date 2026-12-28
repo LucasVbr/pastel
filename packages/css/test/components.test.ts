@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import {before, describe, test} from 'node:test';
+import {components} from './helpers.ts';
+
+async function read(file: string): Promise<string> {
+  return (await components()).find(({name}) => name === file)?.css ?? '';
+}
+
+describe('button', () => {
+  let css = '';
+  before(async () => {
+    css = await read('button.css');
+  });
+
+  test('works on links', () => {
+    assert.match(css, /text-decoration: none/);
+    assert.match(css, /display: inline-flex/);
+  });
+
+  test('disabled looks the same both ways', () => {
+    assert.match(css, /:disabled/);
+    assert.match(css, /\[aria-disabled='true'\]/);
+  });
+
+  test('inherits the font', () => {
+    assert.match(css, /font: inherit/);
+  });
+
+  test('has the three variants', () => {
+    assert.match(css, /\.pastel-button--primary/);
+    assert.match(css, /\.pastel-button--outline/);
+  });
+});
+
+describe('field', () => {
+  let css = '';
+  before(async () => {
+    css = await read('field.css');
+  });
+
+  test('input inherits the font', () => {
+    assert.match(css, /font: inherit/);
+  });
+
+  test('has label and input', () => {
+    assert.match(css, /\.pastel-label/);
+    assert.match(css, /\.pastel-input/);
+    assert.match(css, /:focus-visible/);
+  });
+});
+
+describe('badge', () => {
+  test('has the four tones', async () => {
+    const css = await read('badge.css');
+    for (const tone of ['success', 'warning', 'danger', 'info']) {
+      assert.match(css, new RegExp(`\\.pastel-badge--${tone}`));
+    }
+  });
+});
+
+describe('card', () => {
+  test('exists', async () => {
+    assert.match(await read('card.css'), /\.pastel-card/);
+  });
+});
