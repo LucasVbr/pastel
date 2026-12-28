@@ -1,0 +1,18 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {cardHtml} from '../html.ts';
+import * as CardStories from './Card.stories.svelte';
+
+<Meta of={CardStories} />
+
+# Card
+
+A surface for grouped content.
+
+<Canvas of={CardStories.Playground} />
+<Controls of={CardStories.Playground} />
+<Source language="html" code={cardHtml({text: 'Pastel'})} />
+
+## Import
+
+- Svelte: `import {Card} from '@lucasvbr/pastel-svelte';` loads the styles too.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/card.css`).

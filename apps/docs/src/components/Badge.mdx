@@ -1,0 +1,31 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {badgeHtml} from '../html.ts';
+import * as BadgeStories from './Badge.stories.svelte';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short status. `tone` is `success`, `warning`, `danger` or `info`; without it the badge is neutral.
+
+<Canvas of={BadgeStories.Playground} />
+<Controls of={BadgeStories.Playground} />
+
+## Tones
+
+<Canvas of={BadgeStories.Tones} />
+<Source
+  language="html"
+  code={[
+    badgeHtml({text: 'Draft'}),
+    badgeHtml({tone: 'success', text: 'Published'}),
+    badgeHtml({tone: 'warning', text: 'Pending'}),
+    badgeHtml({tone: 'danger', text: 'Failed'}),
+    badgeHtml({tone: 'info', text: 'New'}),
+  ].join('\n')}
+/>
+
+## Import
+
+- Svelte: `import {Badge} from '@lucasvbr/pastel-svelte';` loads the styles too.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/badge.css`).

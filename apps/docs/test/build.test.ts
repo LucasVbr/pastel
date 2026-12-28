@@ -27,3 +27,19 @@ test('every Foundations page is in the build', async () => {
     assert.ok(ids.includes(`foundations-${page}--docs`), `foundations-${page}--docs is missing`);
   }
 });
+
+test('every component page and story is in the build', async () => {
+  const ids = await storyIds();
+  const expected = {
+    button: ['docs', 'playground', 'variants', 'sizes', 'link', 'disabled'],
+    badge: ['docs', 'playground', 'tones'],
+    card: ['docs', 'playground'],
+    field: ['docs', 'playground', 'sizes', 'disabled'],
+  };
+  for (const [component, stories] of Object.entries(expected)) {
+    for (const story of stories) {
+      const id = `components-${component}--${story}`;
+      assert.ok(ids.includes(id), `${id} is missing`);
+    }
+  }
+});

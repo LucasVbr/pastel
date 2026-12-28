@@ -11,7 +11,7 @@ body,
   font-family: var(--pastel-font-sans);
 }
 
-#storybook-docs :is(h1, h2, h3, h4, h5, h6, p, li, th, td, figcaption, strong, span, div) {
+#storybook-docs :is(h1, h2, h3, h4, h5, h6, p, li, th, td, figcaption, strong) {
   color: inherit;
   font-family: inherit;
 }
@@ -38,4 +38,28 @@ body,
 
 #storybook-docs .docblock-typeset * {
   color: var(--pastel-ink);
+}
+
+/* The controls table. */
+#storybook-docs .docblock-argstable,
+#storybook-docs .docblock-argstable :is(tbody, tr, th, td) {
+  background: var(--pastel-surface);
+  color: var(--pastel-ink);
+  border-color: var(--pastel-border);
+}
+
+#storybook-docs .docblock-argstable tr[title],
+#storybook-docs .docblock-argstable tr[title] > td {
+  /* Storybook paints these rows with !important. */
+  background: var(--pastel-background) !important;
+}
+
+/* Section rows (Properties, Slots) are covered by a click target whose text stays hidden. */
+#storybook-docs .docblock-argstable tr[title] > td > button {
+  background: transparent;
+  color: transparent;
+}
+
+#storybook-docs .docblock-argstable td:not(:last-child) span {
+  color: var(--pastel-ink-muted);
 }
