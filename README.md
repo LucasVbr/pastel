@@ -54,3 +54,7 @@ npm test
 After the build, open `demo/index.html` in a browser to see the result.
 
 To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/tokens.ts): the CSS files are generated from it.
+
+## License
+
+[MIT](LICENSE)
