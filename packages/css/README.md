@@ -24,6 +24,12 @@ Field:
     <label class="pastel-label" for="name">Project title</label>
     <input class="pastel-input" id="name" value="Pastel">
 
+Sizes: button and input are medium by default and share the same height, so
+they line up side by side. Add `--sm` or `--lg` for the other sizes:
+
+    <input class="pastel-input pastel-input--sm" aria-label="Search">
+    <button class="pastel-button pastel-button--primary pastel-button--sm">Search</button>
+
 Badge (`--success`, `--warning`, `--danger`, `--info`):
 
     <span class="pastel-badge pastel-badge--success">Published</span>
