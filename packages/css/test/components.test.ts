@@ -22,6 +22,11 @@ describe('button', () => {
     assert.match(css, /\[aria-disabled='true'\]/);
   });
 
+  test('hover is guarded when disabled', () => {
+    const guarded = css.match(/:not\(:disabled, \[aria-disabled='true'\]\):hover/g);
+    assert.equal(guarded?.length, 2);
+  });
+
   test('inherits the font', () => {
     assert.match(css, /font: inherit/);
   });
@@ -40,6 +45,10 @@ describe('field', () => {
 
   test('input inherits the font', () => {
     assert.match(css, /font: inherit/);
+  });
+
+  test('input fits its container', () => {
+    assert.match(css, /box-sizing: border-box/);
   });
 
   test('has label and input', () => {

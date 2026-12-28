@@ -42,6 +42,8 @@ Then add the components, and use their classes:
 <span class="pastel-badge pastel-badge--success">Published</span>
 ```
 
+To use the components with Tailwind 4, see the [css package](packages/css/README.md#with-tailwind-4) for the layer order.
+
 The light and dark themes follow the system. See the [tokens package](packages/tokens) to force a theme or to use Tailwind.
 
 ## Principles

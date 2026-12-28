@@ -40,7 +40,23 @@ Card:
 ## Your own styles
 
 Every rule lives in `@layer pastel`. Styles written outside a layer always win,
-whatever their specificity, so `.pastel-button { color: red }` just works.
+whatever their specificity, so `.pastel-button { color: red }` just works. Unlayered resets and base
+styles (for example `button { all: unset }`) also beat Pastel, so put your own
+resets in a layer declared before `pastel` (for example `@layer reset, pastel;`).
+
+## With Tailwind 4
+
+Declare the layer order before importing Tailwind:
+
+```css
+@layer theme, base, pastel, components, utilities;
+@import 'tailwindcss';
+@import '@lucasvbr/pastel-tokens/tailwind.css';
+@import '@lucasvbr/pastel-css';
+```
+
+Utilities must beat Pastel (`px-8` on a `.pastel-button`), and Pastel must beat
+Tailwind's preflight, which lives in `base`.
 
 ## One primary per screen
 
