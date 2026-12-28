@@ -69,12 +69,19 @@ To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/to
 
 ## Releasing
 
+The repository follows git-flow:
+
+- `develop` is the default branch. Work happens on `feature/<name>` branches cut from `develop`, merged back through a PR.
+- `main` only receives releases. Merging into `main` is what publishes to npm.
+- A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
+- An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
+
 Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets).
 
-1. In your PR, run `npm run changeset` to describe the change and pick the version bump.
-2. When the PR is merged to `main`, a bot opens a "Version packages" PR.
+1. In your feature PR, run `npm run changeset` to describe the change and pick the version bump.
+2. When a release is merged to `main`, a bot opens a "Version packages" PR against `main`.
 3. GitHub does not run CI on PRs opened by the bot: close and reopen that PR to trigger the `test` check.
-4. Merging the "Version packages" PR publishes the changed packages to npm.
+4. Merging the "Version packages" PR publishes the changed packages to npm. Then merge `main` back into `develop` so it gets the new versions and changelogs.
 
 A brand-new package is published the first time by hand (`npm publish -w <name>`). Then add its Trusted Publisher on npmjs.com (repository `LucasVbr/pastel`, workflow `release.yml`) before merging anything that would publish it.
 
