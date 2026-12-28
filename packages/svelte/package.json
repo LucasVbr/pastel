@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Components of the Pastel design system, for Svelte 5",
-  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "author": "Luc\u00e0s Vabre <contact@lucasvbr.dev>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,7 +24,8 @@
   ],
   "sideEffects": [
     "**/*.css",
-    "./dist/src/index.js"
+    "./dist/src/index.js",
+    "./src/lib/index.ts"
   ],
   "publishConfig": {
     "access": "public"
@@ -40,7 +41,7 @@
     "build": "svelte-package -i src/lib -o dist",
     "test": "vitest run",
     "check": "svelte-check",
-    "dev": "vite demo"
+    "dev": "vite demo --config vite.config.ts"
   },
   "devDependencies": {
     "@sveltejs/package": "^4.0.1",
