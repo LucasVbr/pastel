@@ -1,5 +1,9 @@
 # Pastel
 
+[![pastel-tokens on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-tokens?label=pastel-tokens)](https://www.npmjs.com/package/@lucasvbr/pastel-tokens)
+[![pastel-css on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-css?label=pastel-css)](https://www.npmjs.com/package/@lucasvbr/pastel-css)
+[![pastel-svelte on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-svelte?label=pastel-svelte)](https://www.npmjs.com/package/@lucasvbr/pastel-svelte)
+
 A quiet, rounded design system. Its blue comes from woad (_pastel_ in French), the plant that made Toulouse rich.
 
 <picture>
