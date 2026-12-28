@@ -1,7 +1,6 @@
 {
   "name": "@lucasvbr/pastel-tokens",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Design tokens of the Pastel design system, as CSS variables",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
