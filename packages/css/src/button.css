@@ -3,16 +3,30 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    min-height: var(--pastel-control-md);
     font: inherit;
     font-weight: 500;
     font-size: var(--pastel-text-sm);
-    padding: 0.625rem 1.125rem;
+    line-height: 1.2;
+    padding: 0 var(--pastel-space-4);
     border-radius: var(--pastel-radius-pill);
-    border: 1px solid transparent;
+    border: var(--pastel-border-width-default) solid transparent;
     cursor: pointer;
     background: none;
     color: var(--pastel-accent);
     text-decoration: none;
+  }
+
+  .pastel-button--sm {
+    min-height: var(--pastel-control-sm);
+    padding-inline: var(--pastel-space-3);
+  }
+
+  .pastel-button--lg {
+    min-height: var(--pastel-control-lg);
+    padding-inline: var(--pastel-space-6);
+    font-size: var(--pastel-text-base);
   }
 
   .pastel-button:not(:disabled, [aria-disabled='true']):hover {
@@ -35,8 +49,8 @@
   }
 
   .pastel-button:focus-visible {
-    outline: 2px solid var(--pastel-accent);
-    outline-offset: 2px;
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
   }
 
   .pastel-button:disabled,
