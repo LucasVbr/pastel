@@ -1,0 +1,50 @@
+import {ColorItem, ColorPalette, Meta} from '@storybook/addon-docs/blocks';
+import {colorRows, contrastRows} from '../tokens.ts';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Each color has a light and a dark value. The CSS variable switches between them with [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/color_value/light-dark), following the [theme](?path=/docs/usage-themes--docs).
+
+<ColorPalette>
+  {colorRows.map((row) => (
+    <ColorItem
+      key={row.name}
+      title={row.name}
+      subtitle={`var(${row.variable})`}
+      colors={{Light: row.light, Dark: row.dark}}
+    />
+  ))}
+</ColorPalette>
+
+## Contrast
+
+Text colors on the backgrounds they are used on, with the ratio WCAG AA asks for. The tokens package tests every pair.
+
+<table>
+  <thead>
+    <tr>
+      <th>Text</th>
+      <th>Background</th>
+      <th>Light</th>
+      <th>Dark</th>
+      <th>Required</th>
+    </tr>
+  </thead>
+  <tbody>
+    {contrastRows.map((row) => (
+      <tr key={`${row.foreground}-${row.background}`}>
+        <td>
+          <code>{row.foreground}</code>
+        </td>
+        <td>
+          <code>{row.background}</code>
+        </td>
+        <td>{row.light.toFixed(2)}</td>
+        <td>{row.dark.toFixed(2)}</td>
+        <td>{row.required}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

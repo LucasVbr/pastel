@@ -1,13 +1,41 @@
-/* Docs pages and canvases take the Pastel colors, so the theme switch shows on every page. */
+/* Docs pages and canvases take the Pastel colors, so the theme switch shows on every page.
+   Storybook injects its docs styles after this file: the #storybook-docs id outranks them. */
+html,
 body,
-.sbdocs-wrapper,
-.sbdocs-content,
+#storybook-docs .sbdocs-wrapper,
+#storybook-docs .sbdocs-content,
+#storybook-docs .docblock-typeset,
 .docs-story {
   background: var(--pastel-background);
   color: var(--pastel-ink);
   font-family: var(--pastel-font-sans);
 }
 
-.sbdocs :where(h1, h2, h3, h4, p, li, td, th) {
+#storybook-docs :is(h1, h2, h3, h4, h5, h6, p, li, th, td, figcaption, strong, span, div) {
+  color: inherit;
+  font-family: inherit;
+}
+
+#storybook-docs :is(table, tr, th, td) {
+  background: transparent;
+  border-color: var(--pastel-border);
+}
+
+#storybook-docs a {
+  color: var(--pastel-accent);
+}
+
+#storybook-docs :not(pre) > code {
+  background: var(--pastel-surface);
+  border-color: var(--pastel-border);
+  color: var(--pastel-ink);
+}
+
+#storybook-docs :is(.docblock-source, .sbdocs-preview, .docblock-typeset) {
+  background: var(--pastel-surface);
+  border-color: var(--pastel-border);
+}
+
+#storybook-docs .docblock-typeset * {
   color: var(--pastel-ink);
 }

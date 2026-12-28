@@ -13,3 +13,17 @@ async function storyIds(): Promise<string[]> {
 test('Introduction is in the build', async () => {
   assert.ok((await storyIds()).includes('introduction--docs'));
 });
+
+test('every Foundations page is in the build', async () => {
+  const ids = await storyIds();
+  for (const page of [
+    'colors',
+    'radii',
+    'spaces',
+    'typography',
+    'borders-focus',
+    'control-heights',
+  ]) {
+    assert.ok(ids.includes(`foundations-${page}--docs`), `foundations-${page}--docs is missing`);
+  }
+});
