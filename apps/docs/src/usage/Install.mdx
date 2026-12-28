@@ -1,0 +1,69 @@
+import {Meta, Source} from '@storybook/addon-docs/blocks';
+
+<Meta title="Usage/Install & import" />
+
+# Install & import
+
+Pick the package for your setup. Each one brings the layers below it.
+
+| Your setup                      | Install                                            | You get                                               |
+| ------------------------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| Svelte 5                        | `@lucasvbr/pastel-svelte`                          | Components, with the tokens and styles loaded for you |
+| Any HTML, no framework          | `@lucasvbr/pastel-css` + `@lucasvbr/pastel-tokens` | The `pastel-*` classes                                |
+| Only the colors, sizes and type | `@lucasvbr/pastel-tokens`                          | The `--pastel-*` CSS variables                        |
+
+## Svelte
+
+<Source language="bash" code="npm install @lucasvbr/pastel-svelte" />
+
+Importing the package loads the Pastel tokens and styles: there is no CSS to import yourself.
+
+<Source
+  language="svelte"
+  code={`<script>
+  import {Button} from '@lucasvbr/pastel-svelte';
+</script>
+
+<Button variant="primary" onclick={save}>Save</Button>`}
+/>
+
+## HTML and CSS
+
+<Source language="bash" code="npm install @lucasvbr/pastel-tokens @lucasvbr/pastel-css" />
+
+The classes use the `--pastel-*` variables, so load the tokens first:
+
+<Source
+  language="css"
+  code={`@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';`}
+/>
+
+<Source
+  language="html"
+  code={`<button class="pastel-button pastel-button--primary" type="button">Save</button>`}
+/>
+
+### One component only
+
+<Source
+  language="css"
+  code={`@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css/badge.css';`}
+/>
+
+## Tokens only
+
+<Source language="bash" code="npm install @lucasvbr/pastel-tokens" />
+
+<Source
+  language="css"
+  code={`@import '@lucasvbr/pastel-tokens';
+
+.card {
+background: var(--pastel-surface);
+border-radius: var(--pastel-radius-card);
+}`}
+/>
+
+Every variable is listed in the **Foundations** pages. With Tailwind, see [Tailwind 4](?path=/docs/usage-tailwind-4--docs).

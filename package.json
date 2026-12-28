@@ -6,7 +6,8 @@
     "node": ">=24"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -14,7 +15,10 @@
     "changeset": "changeset",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "docs": "npm run build && npm run dev -w @lucasvbr/pastel-docs",
+    "docs:build": "npm run build && npm run build-storybook -w @lucasvbr/pastel-docs",
+    "docs:test": "npm run test:unit -w @lucasvbr/pastel-docs && npm run test:build -w @lucasvbr/pastel-docs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

@@ -67,9 +67,7 @@ npm run build
 npm test
 ```
 
-After the build, open `demo/index.html` in a browser to see the result.
-
-For the Svelte components, run `npm run dev -w @lucasvbr/pastel-svelte` and open the address it prints.
+To see everything, run `npm run docs`: it builds the packages and opens the Storybook docs at http://localhost:6106.
 
 Before pushing, run `npm run format` and `npm run lint`: the CI fails if a file is not formatted with Prettier or if ESLint reports an error.
 

@@ -17,5 +17,5 @@
     "types": ["vite/client", "node"],
     "noUncheckedSideEffectImports": false
   },
-  "include": ["src", "test", "demo", "scripts", "vite.config.ts"]
+  "include": ["src", "test", "scripts", "vite.config.ts"]
 }

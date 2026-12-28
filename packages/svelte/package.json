@@ -42,7 +42,6 @@
     "build": "svelte-package -i src/lib -o dist && node scripts/clean-types.ts",
     "test": "vitest run",
     "check": "svelte-check",
-    "dev": "vite demo --config vite.config.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
