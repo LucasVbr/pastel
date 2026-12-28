@@ -10,6 +10,7 @@
     "url": "git+https://github.com/LucasVbr/pastel.git",
     "directory": "packages/tokens"
   },
+  "homepage": "https://github.com/LucasVbr/pastel/tree/main/packages/tokens#readme",
   "exports": {
     ".": "./dist/pastel.css",
     "./tailwind.css": "./dist/tailwind.css"

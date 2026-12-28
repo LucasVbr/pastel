@@ -10,6 +10,7 @@
     "url": "git+https://github.com/LucasVbr/pastel.git",
     "directory": "packages/css"
   },
+  "homepage": "https://github.com/LucasVbr/pastel/tree/main/packages/css#readme",
   "exports": {
     ".": "./src/index.css",
     "./*.css": "./src/*.css"
