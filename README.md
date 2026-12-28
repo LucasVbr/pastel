@@ -13,7 +13,7 @@ A quiet, rounded design system. Its blue comes from woad (*pastel* in French), t
 |----------------------------------------------|-----------------------------------------------------|---------|
 | [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready   |
 | [`@lucasvbr/pastel-css`](packages/css)       | Look of the components, as plain CSS classes        | Ready   |
-| `@lucasvbr/pastel-svelte`                    | Svelte components                                   | Planned |
+| [`@lucasvbr/pastel-svelte`](packages/svelte) | Svelte 5 components                                 | Ready   |
 
 Each layer builds on the one before: a color is defined once, a button is drawn once, and a framework package only adds behavior.
 
@@ -64,6 +64,8 @@ npm test
 ```
 
 After the build, open `demo/index.html` in a browser to see the result.
+
+For the Svelte components, run `npm run dev -w @lucasvbr/pastel-svelte` and open the address it prints.
 
 To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/tokens.ts): the CSS files are generated from it.
 

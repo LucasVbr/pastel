@@ -1,0 +1,54 @@
+# @lucasvbr/pastel-svelte
+
+The components of Pastel https://github.com/LucasVbr/pastel, for Svelte 5.
+
+## Install
+
+    npm install @lucasvbr/pastel-svelte
+
+Importing the package loads the Pastel tokens and styles: there is no CSS to
+import yourself.
+
+## Components
+
+Button: `variant` is `default`, `primary` or `outline`, `size` is `sm`, `md`
+(default) or `lg`. With `href` it renders a link; a disabled link loses its
+`href`. Otherwise it is a `<button type="button">`, so pass `type="submit"` in
+a form.
+
+```svelte
+<script>
+  import {Button} from '@lucasvbr/pastel-svelte';
+</script>
+
+<Button variant="primary" onclick={save}>Save</Button>
+<Button href="/docs">Docs</Button>
+<Button type="submit" size="sm">Send</Button>
+```
+
+Field: a label and its input, linked by an id generated for you (or pass `id`).
+`size` matches the button's, so a field and a button of the same size line up.
+Other attributes go to the input.
+
+```svelte
+<Field label="Project title" bind:value={title} required />
+```
+
+`Field` renders the label and the input side by side, without a wrapper: put it
+in a `<div>` to lay it out in a row.
+
+Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
+
+```svelte
+<Badge tone="success">Published</Badge>
+<Card>Pastel</Card>
+```
+
+Every component takes a `class`, added to its Pastel classes, and forwards the
+other attributes to its element.
+
+## Your own styles and Tailwind
+
+The styles come from [`@lucasvbr/pastel-css`](https://github.com/LucasVbr/pastel/tree/main/packages/css): see its README for
+overriding them and for the layer order to declare with Tailwind 4. Import your
+CSS before any Pastel component, so that your `@layer` order comes first.
