@@ -1,1 +1,56 @@
-# pastel
+# Pastel
+
+A quiet, rounded design system. Its blue comes from woad (*pastel* in French), the plant that made Toulouse rich.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
+  <img src="docs/preview-light.png" alt="Pastel colors, buttons, input, badges and card" width="760">
+</picture>
+
+> **Work in progress.** The tokens are ready, but nothing is published on npm yet.
+
+## Packages
+
+| Package                                      | Content                                             | Status  |
+|----------------------------------------------|-----------------------------------------------------|---------|
+| [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready   |
+| `@lucasvbr/pastel-css`                       | Look of the components, as plain CSS classes        | Planned |
+| `@lucasvbr/pastel-svelte`                    | Svelte components                                   | Planned |
+
+Each layer builds on the one before: a color is defined once, a button is drawn once, and a framework package only adds behavior.
+
+## Usage
+
+```css
+@import '@lucasvbr/pastel-tokens';
+
+.card {
+  background: var(--pastel-surface);
+  color: var(--pastel-ink);
+  border: 1px solid var(--pastel-border);
+  border-radius: var(--pastel-radius-card);
+}
+```
+
+The light and dark themes follow the system. See the [tokens package](packages/tokens) to force a theme or to use Tailwind.
+
+## Principles
+
+- **One filled button per screen**, for the main action. The others are outlined or plain text.
+- **Names describe a role**, never a color: `accent`, not `blue`.
+- **Corners follow size**: `pill` for buttons and badges, `field` for inputs, `card` for containers.
+- **Every text color passes WCAG AA**, in both themes. The tests check it.
+
+## Development
+
+Requires Node 24.
+
+```bash
+npm install
+npm run build
+npm test
+```
+
+After the build, open `demo/index.html` in a browser to see the result.
+
+To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/tokens.ts): the CSS files are generated from it.
