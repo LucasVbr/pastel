@@ -1,0 +1,33 @@
+{
+  "name": "@lucasvbr/pastel-css",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Components of the Pastel design system, as plain CSS classes",
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/pastel.git",
+    "directory": "packages/css"
+  },
+  "exports": {
+    ".": "./src/index.css",
+    "./*.css": "./src/*.css"
+  },
+  "style": "./src/index.css",
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@lucasvbr/pastel-tokens": "^0.1.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
