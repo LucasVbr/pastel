@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Components of the Pastel design system, as plain CSS classes",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LucasVbr/pastel.git",
