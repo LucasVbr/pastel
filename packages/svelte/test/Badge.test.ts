@@ -13,7 +13,9 @@ describe('Badge', () => {
 
   test('maps tone to a class', () => {
     render(Badge, {tone: 'success', children: text('Published')});
-    expect(screen.getByText('Published').parentElement?.classList).toContain('pastel-badge--success');
+    expect(screen.getByText('Published').parentElement?.classList).toContain(
+      'pastel-badge--success',
+    );
   });
 
   test('keeps Pastel classes and forwards attributes', () => {

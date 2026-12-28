@@ -14,17 +14,8 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": [
-      "vite/client",
-      "node"
-    ],
+    "types": ["vite/client", "node"],
     "noUncheckedSideEffectImports": false
   },
-  "include": [
-    "src",
-    "test",
-    "demo",
-    "scripts",
-    "vite.config.ts"
-  ]
+  "include": ["src", "test", "demo", "scripts", "vite.config.ts"]
 }

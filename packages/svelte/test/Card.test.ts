@@ -12,7 +12,12 @@ describe('Card', () => {
   });
 
   test('keeps Pastel classes and forwards attributes', () => {
-    render(Card, {class: 'mine', role: 'region', 'aria-label': 'Project', children: text('Pastel')});
+    render(Card, {
+      class: 'mine',
+      role: 'region',
+      'aria-label': 'Project',
+      children: text('Pastel'),
+    });
     const card = screen.getByRole('region', {name: 'Project'});
     expect(card.tagName).toBe('DIV');
     expect(card.classList).toContain('pastel-card');

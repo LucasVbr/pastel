@@ -1,6 +1,6 @@
 # Pastel
 
-A quiet, rounded design system. Its blue comes from woad (*pastel* in French), the plant that made Toulouse rich.
+A quiet, rounded design system. Its blue comes from woad (_pastel_ in French), the plant that made Toulouse rich.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
@@ -9,11 +9,11 @@ A quiet, rounded design system. Its blue comes from woad (*pastel* in French), t
 
 ## Packages
 
-| Package                                      | Content                                             | Status  |
-|----------------------------------------------|-----------------------------------------------------|---------|
-| [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready   |
-| [`@lucasvbr/pastel-css`](packages/css)       | Look of the components, as plain CSS classes        | Ready   |
-| [`@lucasvbr/pastel-svelte`](packages/svelte) | Svelte 5 components                                 | Ready   |
+| Package                                      | Content                                             | Status |
+| -------------------------------------------- | --------------------------------------------------- | ------ |
+| [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready  |
+| [`@lucasvbr/pastel-css`](packages/css)       | Look of the components, as plain CSS classes        | Ready  |
+| [`@lucasvbr/pastel-svelte`](packages/svelte) | Svelte 5 components                                 | Ready  |
 
 Each layer builds on the one before: a color is defined once, a button is drawn once, and a framework package only adds behavior.
 
