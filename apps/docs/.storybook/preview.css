@@ -1,0 +1,13 @@
+/* Docs pages and canvases take the Pastel colors, so the theme switch shows on every page. */
+body,
+.sbdocs-wrapper,
+.sbdocs-content,
+.docs-story {
+  background: var(--pastel-background);
+  color: var(--pastel-ink);
+  font-family: var(--pastel-font-sans);
+}
+
+.sbdocs :where(h1, h2, h3, h4, p, li, td, th) {
+  color: var(--pastel-ink);
+}
