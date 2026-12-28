@@ -34,3 +34,25 @@ jobs:
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # changesets/action@v1 cannot read the output of @changesets/cli v3, so it
+      # never pushes the tags that `changeset publish` creates nor makes releases.
+      # Do it here: every tag on HEAD is a package version this run published.
+      - name: Push tags and create GitHub releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for tag in $(git tag --points-at HEAD); do
+            if gh release view "$tag" > /dev/null 2>&1; then continue; fi
+            name="${tag%@*}"
+            version="${tag##*@}"
+            dir=$(dirname "$(grep -l "\"name\": \"$name\"" packages/*/package.json)")
+            notes=""
+            if [ -f "$dir/CHANGELOG.md" ]; then
+              notes=$(awk -v v="$version" '$0 == "## " v { f = 1; next } f && /^## / { exit } f' "$dir/CHANGELOG.md" | sed '/./,$!d')
+            fi
+            notes="${notes:-First release of \`$name\`.}
+
+          📦 https://www.npmjs.com/package/$name/v/$version"
+            git push origin "refs/tags/$tag"
+            gh release create "$tag" --title "$tag" --notes "$notes"
+          done

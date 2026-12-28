@@ -10,6 +10,7 @@
     "url": "git+https://github.com/LucasVbr/pastel.git",
     "directory": "packages/svelte"
   },
+  "homepage": "https://github.com/LucasVbr/pastel/tree/main/packages/svelte#readme",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
