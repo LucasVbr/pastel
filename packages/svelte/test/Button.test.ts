@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
-import {describe, expect, test} from 'vitest';
+import {describe, expect, test, vi} from 'vitest';
 import Button from '../src/lib/Button.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
@@ -38,6 +38,15 @@ describe('Button', () => {
     expect(link).not.toBeNull();
     expect(link?.hasAttribute('href')).toBe(false);
     expect(link?.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  test('a disabled link ignores clicks', () => {
+    const onclick = vi.fn();
+    render(Button, {href: '/x', disabled: true, onclick, children: text('Docs')});
+    const link = screen.getByRole('link', {name: 'Docs'});
+    link.click();
+    expect(onclick).not.toHaveBeenCalled();
+    expect(link.getAttribute('aria-disabled')).toBe('true');
   });
 
   test('type can be overridden', () => {

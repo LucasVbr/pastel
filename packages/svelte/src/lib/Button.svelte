@@ -24,6 +24,11 @@
     ...rest
   }: Props = $props();
 
+  // A disabled link keeps no handler: nothing may happen on click.
+  const inert = $derived(
+    Object.fromEntries(Object.entries(rest).filter(([name]) => !name.startsWith('on'))),
+  );
+
   const classes = $derived([
     'pastel-button',
     variant !== 'default' && `pastel-button--${variant}`,
@@ -35,8 +40,8 @@
 {#if href === undefined}
   <button {...rest} class={classes} {type} {disabled}>{@render children?.()}</button>
 {:else if disabled}
-  <!-- A link cannot be disabled: drop its href so it goes nowhere. -->
-  <a {...rest} class={classes} aria-disabled="true">{@render children?.()}</a>
+  <!-- A link cannot be disabled: drop its href and handlers so it goes nowhere. -->
+  <a {...inert} class={classes} role="link" aria-disabled="true">{@render children?.()}</a>
 {:else}
   <a {...rest} class={classes} {href}>{@render children?.()}</a>
 {/if}
