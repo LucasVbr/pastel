@@ -43,3 +43,10 @@ test('every component page and story is in the build', async () => {
     }
   }
 });
+
+test('every Usage page is in the build', async () => {
+  const ids = await storyIds();
+  for (const page of ['install-import', 'tailwind-4', 'themes', 'font', 'overriding-styles']) {
+    assert.ok(ids.includes(`usage-${page}--docs`), `usage-${page}--docs is missing`);
+  }
+});

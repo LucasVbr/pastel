@@ -1,0 +1,40 @@
+import {Meta, Source} from '@storybook/addon-docs/blocks';
+
+<Meta title="Usage/Overriding styles" />
+
+# Overriding styles
+
+## Your own styles
+
+Every rule of `@lucasvbr/pastel-css` lives in `@layer pastel`. Styles written outside a layer always win, whatever their specificity, so this just works:
+
+<Source
+  language="css"
+  code={`.pastel-button {
+  color: red;
+}`}
+/>
+
+Unlayered resets and base styles (for example `button { all: unset }`) also beat Pastel, so put your own resets in a layer declared before `pastel`:
+
+<Source language="css" code={`@layer reset, pastel;`} />
+
+The Svelte components take a `class` too, added to their Pastel classes.
+
+## With Tailwind 4
+
+Declare the layer order before importing Tailwind:
+
+<Source
+  language="css"
+  code={`@layer theme, base, pastel, components, utilities;
+@import 'tailwindcss';
+@import '@lucasvbr/pastel-tokens/tailwind.css';
+@import '@lucasvbr/pastel-css';`}
+/>
+
+Utilities must beat Pastel (`px-8` on a `.pastel-button`), and Pastel must beat Tailwind's preflight, which lives in `base`. With Svelte, import your CSS before any Pastel component, so that your `@layer` order comes first.
+
+## One primary per screen
+
+Use a single primary button (`pastel-button--primary`, or `variant="primary"`) on a screen. Everything else is the default or outline button.
