@@ -1,69 +1,152 @@
 <!doctype html>
 <!-- Source of preview-light.png and preview-dark.png. See the comment at the end to regenerate them. -->
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Pastel preview</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=block">
-<link rel="stylesheet" href="../packages/tokens/dist/pastel.css">
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; width: 760px; height: 292px; overflow: hidden; }
-  body { background: var(--pastel-background); color: var(--pastel-ink); font: var(--pastel-text-base)/1.5 var(--pastel-font-sans); padding: var(--pastel-space-6); }
-  .swatches { display: grid; grid-template-columns: repeat(13, 1fr); gap: 0.4rem; margin-bottom: var(--pastel-space-6); }
-  .swatches div { aspect-ratio: 1; background: var(--color); border: 1px solid var(--pastel-border); border-radius: var(--pastel-radius-field); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--pastel-space-6); row-gap: var(--pastel-space-6); align-items: center; }
-  .row { display: flex; gap: var(--pastel-space-2); align-items: center; }
-  button { font: inherit; font-weight: 500; padding: 0.625rem 1.125rem; border-radius: var(--pastel-radius-pill); border: 1px solid transparent; background: none; color: var(--pastel-accent); }
-  .primary { background: var(--pastel-accent); color: var(--pastel-on-accent); }
-  .outline { border-color: var(--pastel-border-strong); background: var(--pastel-surface); color: var(--pastel-ink); }
-  label { display: block; color: var(--pastel-ink-muted); font-size: var(--pastel-text-sm); margin-bottom: var(--pastel-space-1); }
-  input { width: 100%; font: inherit; color: inherit; background: var(--pastel-surface); border: 1px solid var(--pastel-border-strong); border-radius: var(--pastel-radius-field); padding: var(--pastel-space-2) var(--pastel-space-3); }
-  .badge { font-size: var(--pastel-text-sm); font-weight: 500; padding: 0.125rem var(--pastel-space-3); border-radius: var(--pastel-radius-pill); background: var(--pastel-accent-soft); }
-  .card { background: var(--pastel-surface); border: 1px solid var(--pastel-border); border-radius: var(--pastel-radius-card); padding: var(--pastel-space-4); }
-  .muted { color: var(--pastel-ink-muted); font-size: var(--pastel-text-sm); }
-</style>
-</head>
-<body>
-<script>document.documentElement.dataset.theme = location.hash === '#dark' ? 'dark' : 'light';</script>
-<div class="swatches">
-  <div style="--color: var(--pastel-background)"></div>
-  <div style="--color: var(--pastel-surface)"></div>
-  <div style="--color: var(--pastel-ink)"></div>
-  <div style="--color: var(--pastel-ink-muted)"></div>
-  <div style="--color: var(--pastel-border)"></div>
-  <div style="--color: var(--pastel-border-strong)"></div>
-  <div style="--color: var(--pastel-accent)"></div>
-  <div style="--color: var(--pastel-accent-hover)"></div>
-  <div style="--color: var(--pastel-accent-soft)"></div>
-  <div style="--color: var(--pastel-on-accent)"></div>
-  <div style="--color: var(--pastel-danger)"></div>
-  <div style="--color: var(--pastel-success)"></div>
-  <div style="--color: var(--pastel-warning)"></div>
-</div>
-<div class="grid">
-  <div class="row">
-    <button class="primary">Save</button>
-    <button class="outline">Cancel</button>
-    <button>Learn more</button>
-  </div>
-  <div>
-    <label for="title">Project title</label>
-    <input id="title" value="Pastel">
-  </div>
-  <div class="row">
-    <span class="badge" style="color: var(--pastel-success)">Published</span>
-    <span class="badge" style="color: var(--pastel-warning)">Draft</span>
-    <span class="badge" style="color: var(--pastel-danger)">Error</span>
-    <span class="badge" style="color: var(--pastel-accent)">Info</span>
-  </div>
-  <div class="card">@lucasvbr/pastel-tokens<div class="muted">Colors, corners, spacing and type</div></div>
-</div>
-<!--
+  <head>
+    <meta charset="utf-8" />
+    <title>Pastel preview</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=block"
+    />
+    <link rel="stylesheet" href="../packages/tokens/dist/pastel.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 760px;
+        height: 292px;
+        overflow: hidden;
+      }
+      body {
+        background: var(--pastel-background);
+        color: var(--pastel-ink);
+        font: var(--pastel-text-base)/1.5 var(--pastel-font-sans);
+        padding: var(--pastel-space-6);
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(13, 1fr);
+        gap: 0.4rem;
+        margin-bottom: var(--pastel-space-6);
+      }
+      .swatches div {
+        aspect-ratio: 1;
+        background: var(--color);
+        border: 1px solid var(--pastel-border);
+        border-radius: var(--pastel-radius-field);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--pastel-space-6);
+        row-gap: var(--pastel-space-6);
+        align-items: center;
+      }
+      .row {
+        display: flex;
+        gap: var(--pastel-space-2);
+        align-items: center;
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        padding: 0.625rem 1.125rem;
+        border-radius: var(--pastel-radius-pill);
+        border: 1px solid transparent;
+        background: none;
+        color: var(--pastel-accent);
+      }
+      .primary {
+        background: var(--pastel-accent);
+        color: var(--pastel-on-accent);
+      }
+      .outline {
+        border-color: var(--pastel-border-strong);
+        background: var(--pastel-surface);
+        color: var(--pastel-ink);
+      }
+      label {
+        display: block;
+        color: var(--pastel-ink-muted);
+        font-size: var(--pastel-text-sm);
+        margin-bottom: var(--pastel-space-1);
+      }
+      input {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: var(--pastel-surface);
+        border: 1px solid var(--pastel-border-strong);
+        border-radius: var(--pastel-radius-field);
+        padding: var(--pastel-space-2) var(--pastel-space-3);
+      }
+      .badge {
+        font-size: var(--pastel-text-sm);
+        font-weight: 500;
+        padding: 0.125rem var(--pastel-space-3);
+        border-radius: var(--pastel-radius-pill);
+        background: var(--pastel-accent-soft);
+      }
+      .card {
+        background: var(--pastel-surface);
+        border: 1px solid var(--pastel-border);
+        border-radius: var(--pastel-radius-card);
+        padding: var(--pastel-space-4);
+      }
+      .muted {
+        color: var(--pastel-ink-muted);
+        font-size: var(--pastel-text-sm);
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      document.documentElement.dataset.theme = location.hash === '#dark' ? 'dark' : 'light';
+    </script>
+    <div class="swatches">
+      <div style="--color: var(--pastel-background)"></div>
+      <div style="--color: var(--pastel-surface)"></div>
+      <div style="--color: var(--pastel-ink)"></div>
+      <div style="--color: var(--pastel-ink-muted)"></div>
+      <div style="--color: var(--pastel-border)"></div>
+      <div style="--color: var(--pastel-border-strong)"></div>
+      <div style="--color: var(--pastel-accent)"></div>
+      <div style="--color: var(--pastel-accent-hover)"></div>
+      <div style="--color: var(--pastel-accent-soft)"></div>
+      <div style="--color: var(--pastel-on-accent)"></div>
+      <div style="--color: var(--pastel-danger)"></div>
+      <div style="--color: var(--pastel-success)"></div>
+      <div style="--color: var(--pastel-warning)"></div>
+    </div>
+    <div class="grid">
+      <div class="row">
+        <button class="primary">Save</button>
+        <button class="outline">Cancel</button>
+        <button>Learn more</button>
+      </div>
+      <div>
+        <label for="title">Project title</label>
+        <input id="title" value="Pastel" />
+      </div>
+      <div class="row">
+        <span class="badge" style="color: var(--pastel-success)">Published</span>
+        <span class="badge" style="color: var(--pastel-warning)">Draft</span>
+        <span class="badge" style="color: var(--pastel-danger)">Error</span>
+        <span class="badge" style="color: var(--pastel-accent)">Info</span>
+      </div>
+      <div class="card">
+        @lucasvbr/pastel-tokens
+        <div class="muted">Colors, corners, spacing and type</div>
+      </div>
+    </div>
+    <!--
   npm run build, then from the repository root, with Chrome:
   chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=760,292 \
     --virtual-time-budget=5000 --screenshot=docs/preview-light.png "file://$PWD/docs/preview.html#light"
   For the dark one, open docs/preview.html#dark and write docs/preview-dark.png.
 -->
-</body>
+  </body>
 </html>
