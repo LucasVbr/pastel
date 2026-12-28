@@ -12,19 +12,19 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
     }
   },
-  "svelte": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "svelte": "./dist/src/index.js",
+  "types": "./dist/types/index.d.ts",
   "files": [
     "dist"
   ],
   "sideEffects": [
     "**/*.css",
-    "./dist/index.js"
+    "./dist/src/index.js"
   ],
   "publishConfig": {
     "access": "public"
@@ -48,6 +48,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/svelte": "^5.4.2",
     "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
     "jsdom": "^31.3.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",

@@ -15,8 +15,10 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "types": [
-      "vite/client"
-    ]
+      "vite/client",
+      "node"
+    ],
+    "noUncheckedSideEffectImports": false
   },
   "include": [
     "src",
