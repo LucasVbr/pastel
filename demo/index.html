@@ -15,6 +15,9 @@
   header { display: flex; justify-content: space-between; align-items: center; gap: var(--pastel-space-4); }
   .muted { color: var(--pastel-ink-muted); font-size: var(--pastel-text-sm); }
   .row { display: flex; flex-wrap: wrap; gap: var(--pastel-space-2); }
+  .sizes { display: grid; gap: var(--pastel-space-3); }
+  .sizes .row { flex-wrap: nowrap; align-items: center; }
+  .sizes .pastel-input { flex: 1; width: auto; }
   .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--pastel-space-3); }
   .swatch::before { content: ''; display: block; height: 3rem; background: var(--color); border: 1px solid var(--pastel-border); border-radius: var(--pastel-radius-field); margin-bottom: var(--pastel-space-1); }
 </style>
@@ -42,6 +45,23 @@
     <h2>Champ</h2>
     <label class="pastel-label" for="name">Titre du projet</label>
     <input class="pastel-input" id="name" value="Pastel">
+  </section>
+  <section>
+    <h2>Tailles</h2>
+    <div class="sizes">
+      <div class="row">
+        <input class="pastel-input pastel-input--sm" aria-label="Recherche (petite)" placeholder="Petite">
+        <button class="pastel-button pastel-button--primary pastel-button--sm" type="button">Chercher</button>
+      </div>
+      <div class="row">
+        <input class="pastel-input" aria-label="Recherche (moyenne)" placeholder="Moyenne">
+        <button class="pastel-button pastel-button--primary" type="button">Chercher</button>
+      </div>
+      <div class="row">
+        <input class="pastel-input pastel-input--lg" aria-label="Recherche (grande)" placeholder="Grande">
+        <button class="pastel-button pastel-button--primary pastel-button--lg" type="button">Chercher</button>
+      </div>
+    </div>
   </section>
   <section>
     <h2>États</h2>

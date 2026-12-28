@@ -84,3 +84,7 @@ Versions and publishing are handled by [Changesets](https://github.com/changeset
 4. Merging the "Version packages" PR publishes the changed packages to npm. Then merge `main` back into `develop` so it gets the new versions and changelogs.
 
 A brand-new package is published the first time by hand (`npm publish -w <name>`). Then add its Trusted Publisher on npmjs.com (repository `LucasVbr/pastel`, workflow `release.yml`) before merging anything that would publish it.
+
+## License
+
+[MIT](LICENSE)

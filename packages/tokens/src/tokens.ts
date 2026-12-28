@@ -47,3 +47,19 @@ export const textSizes = {
   xl: '1.375rem',
   '2xl': '1.75rem',
 } as const;
+
+export const borderWidths = {
+  default: '1px',
+  /** Focus ring: thicker so it stays visible. */
+  focus: '2px',
+} as const;
+
+/** Gap between a control and its focus ring. */
+export const focusOffset = '2px';
+
+/** Shared by buttons and fields, so they line up side by side. */
+export const controlHeights = {
+  sm: '2rem',
+  md: '2.5rem',
+  lg: '3rem',
+} as const;

@@ -1,4 +1,13 @@
-import {colors, fonts, radii, spaces, textSizes} from './tokens.ts';
+import {
+  borderWidths,
+  colors,
+  controlHeights,
+  focusOffset,
+  fonts,
+  radii,
+  spaces,
+  textSizes,
+} from './tokens.ts';
 
 function declarations(prefix: string, values: Record<string, string>): string {
   return Object.entries(values)
@@ -30,6 +39,11 @@ ${declarations('pastel-space', spaces)}
 ${declarations('pastel-font', fonts)}
 
 ${declarations('pastel-text', textSizes)}
+
+${declarations('pastel-border-width', borderWidths)}
+  --pastel-focus-offset: ${focusOffset};
+
+${declarations('pastel-control', controlHeights)}
 }
 
 [data-theme='light'],
