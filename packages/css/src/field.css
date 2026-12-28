@@ -11,6 +11,7 @@
     width: 100%;
     min-height: var(--pastel-control-md);
     font: inherit;
+    line-height: 1.2;
     color: inherit;
     background: var(--pastel-surface);
     border: var(--pastel-border-width-default) solid var(--pastel-border-strong);
@@ -26,6 +27,7 @@
   .pastel-input--lg {
     min-height: var(--pastel-control-lg);
     padding-inline: var(--pastel-space-4);
+    font-size: var(--pastel-text-base);
   }
 
   .pastel-input:focus-visible {

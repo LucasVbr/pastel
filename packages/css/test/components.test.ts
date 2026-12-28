@@ -22,6 +22,14 @@ function sizedControl(name: string, getCss: () => string): void {
     assert.match(css, /outline-offset: var\(--pastel-focus-offset\)/);
   });
 
+  test('height does not depend on the page line-height', () => {
+    assert.match(getCss(), /line-height: 1\.2/);
+  });
+
+  test('large size uses the base text size', () => {
+    assert.match(getCss(), new RegExp(`\\.${name}--lg \\{[^}]*--pastel-text-base`));
+  });
+
   test('height includes the border', () => {
     assert.match(getCss(), /box-sizing: border-box/);
   });
