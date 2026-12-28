@@ -1,0 +1,27 @@
+@layer pastel {
+  .pastel-badge {
+    display: inline-block;
+    font-size: var(--pastel-text-sm);
+    font-weight: 500;
+    padding: var(--pastel-space-1) var(--pastel-space-3);
+    border-radius: var(--pastel-radius-pill);
+    background: var(--pastel-accent-soft);
+    color: var(--pastel-ink);
+  }
+
+  .pastel-badge--success {
+    color: var(--pastel-success);
+  }
+
+  .pastel-badge--warning {
+    color: var(--pastel-warning);
+  }
+
+  .pastel-badge--danger {
+    color: var(--pastel-danger);
+  }
+
+  .pastel-badge--info {
+    color: var(--pastel-accent);
+  }
+}

@@ -1,0 +1,70 @@
+# @lucasvbr/pastel-css
+
+The components of Pastel https://github.com/LucasVbr/pastel, as plain CSS classes.
+
+## Install
+
+    npm install @lucasvbr/pastel-css
+
+The classes use the `--pastel-*` variables, so load the tokens first:
+
+    @import '@lucasvbr/pastel-tokens';
+    @import '@lucasvbr/pastel-css';
+
+## Components
+
+Button:
+
+    <button class="pastel-button pastel-button--primary">Save</button>
+    <button class="pastel-button pastel-button--outline">Cancel</button>
+    <a class="pastel-button" href="/">Link</a>
+
+Field:
+
+    <label class="pastel-label" for="name">Project title</label>
+    <input class="pastel-input" id="name" value="Pastel">
+
+Sizes: button and input are medium by default and share the same height, so
+they line up side by side. Add `--sm` or `--lg` for the other sizes:
+
+    <input class="pastel-input pastel-input--sm" aria-label="Search">
+    <button class="pastel-button pastel-button--primary pastel-button--sm">Search</button>
+
+Badge (`--success`, `--warning`, `--danger`, `--info`):
+
+    <span class="pastel-badge pastel-badge--success">Published</span>
+
+Card:
+
+    <div class="pastel-card">Pastel</div>
+
+## One component only
+
+    @import '@lucasvbr/pastel-tokens';
+    @import '@lucasvbr/pastel-css/badge.css';
+
+## Your own styles
+
+Every rule lives in `@layer pastel`. Styles written outside a layer always win,
+whatever their specificity, so `.pastel-button { color: red }` just works. Unlayered resets and base
+styles (for example `button { all: unset }`) also beat Pastel, so put your own
+resets in a layer declared before `pastel` (for example `@layer reset, pastel;`).
+
+## With Tailwind 4
+
+Declare the layer order before importing Tailwind:
+
+```css
+@layer theme, base, pastel, components, utilities;
+@import 'tailwindcss';
+@import '@lucasvbr/pastel-tokens/tailwind.css';
+@import '@lucasvbr/pastel-css';
+```
+
+Utilities must beat Pastel (`px-8` on a `.pastel-button`), and Pastel must beat
+Tailwind's preflight, which lives in `base`.
+
+## One primary per screen
+
+Use a single `pastel-button--primary` on a screen. Everything else is the
+default or `--outline` button.

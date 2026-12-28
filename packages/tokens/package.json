@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Design tokens of the Pastel design system, as CSS variables",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LucasVbr/pastel.git",

@@ -1,0 +1,37 @@
+@layer pastel {
+  .pastel-label {
+    display: block;
+    margin-bottom: var(--pastel-space-1);
+    font-size: var(--pastel-text-sm);
+    color: var(--pastel-ink-muted);
+  }
+
+  .pastel-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--pastel-control-md);
+    font: inherit;
+    line-height: 1.2;
+    color: inherit;
+    background: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border-strong);
+    border-radius: var(--pastel-radius-field);
+    padding: var(--pastel-space-1) var(--pastel-space-3);
+  }
+
+  .pastel-input--sm {
+    min-height: var(--pastel-control-sm);
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-input--lg {
+    min-height: var(--pastel-control-lg);
+    padding-inline: var(--pastel-space-4);
+    font-size: var(--pastel-text-base);
+  }
+
+  .pastel-input:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+}

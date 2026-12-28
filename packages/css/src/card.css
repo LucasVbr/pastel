@@ -1,0 +1,8 @@
+@layer pastel {
+  .pastel-card {
+    background: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border);
+    border-radius: var(--pastel-radius-card);
+    padding: var(--pastel-space-4);
+  }
+}

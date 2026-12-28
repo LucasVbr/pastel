@@ -7,14 +7,12 @@ A quiet, rounded design system. Its blue comes from woad (*pastel* in French), t
   <img src="docs/preview-light.png" alt="Pastel colors, buttons, input, badges and card" width="760">
 </picture>
 
-> **Work in progress.** The tokens are ready, but nothing is published on npm yet.
-
 ## Packages
 
 | Package                                      | Content                                             | Status  |
 |----------------------------------------------|-----------------------------------------------------|---------|
 | [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready   |
-| `@lucasvbr/pastel-css`                       | Look of the components, as plain CSS classes        | Planned |
+| [`@lucasvbr/pastel-css`](packages/css)       | Look of the components, as plain CSS classes        | Ready   |
 | `@lucasvbr/pastel-svelte`                    | Svelte components                                   | Planned |
 
 Each layer builds on the one before: a color is defined once, a button is drawn once, and a framework package only adds behavior.
@@ -31,6 +29,20 @@ Each layer builds on the one before: a color is defined once, a button is drawn 
   border-radius: var(--pastel-radius-card);
 }
 ```
+
+Then add the components, and use their classes:
+
+```css
+@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';
+```
+
+```html
+<button class="pastel-button pastel-button--primary">Save</button>
+<span class="pastel-badge pastel-badge--success">Published</span>
+```
+
+To use the components with Tailwind 4, see the [css package](packages/css/README.md#with-tailwind-4) for the layer order.
 
 The light and dark themes follow the system. See the [tokens package](packages/tokens) to force a theme or to use Tailwind.
 
@@ -54,3 +66,25 @@ npm test
 After the build, open `demo/index.html` in a browser to see the result.
 
 To change a value, edit [`packages/tokens/src/tokens.ts`](packages/tokens/src/tokens.ts): the CSS files are generated from it.
+
+## Releasing
+
+The repository follows git-flow:
+
+- `develop` is the default branch. Work happens on `feature/<name>` branches cut from `develop`, merged back through a PR.
+- `main` only receives releases. Merging into `main` is what publishes to npm.
+- A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
+- An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
+
+Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets).
+
+1. In your feature PR, run `npm run changeset` to describe the change and pick the version bump.
+2. When a release is merged to `main`, a bot opens a "Version packages" PR against `main`.
+3. GitHub does not run CI on PRs opened by the bot: close and reopen that PR to trigger the `test` check.
+4. Merging the "Version packages" PR publishes the changed packages to npm. Then merge `main` back into `develop` so it gets the new versions and changelogs.
+
+A brand-new package is published the first time by hand (`npm publish -w <name>`). Then add its Trusted Publisher on npmjs.com (repository `LucasVbr/pastel`, workflow `release.yml`) before merging anything that would publish it.
+
+## License
+
+[MIT](LICENSE)
