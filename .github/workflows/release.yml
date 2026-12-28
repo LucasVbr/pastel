@@ -31,6 +31,6 @@ jobs:
         with:
           publish: npx changeset publish
           title: "Version packages"
-          commit: "chore: version des paquets"
+          commit: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -19,6 +19,8 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm test
+      - name: Type-check the Svelte package
+        run: npm run check -w @lucasvbr/pastel-svelte
       - run: npm run build
       - name: Check the content of the package
         run: npm pack --dry-run --json -w @lucasvbr/pastel-tokens | grep -q 'dist/pastel.css'
