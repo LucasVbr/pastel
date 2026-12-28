@@ -17,7 +17,9 @@ test('exports every component', () => {
 });
 
 test('bundlers keep the style imports of the entry point', async () => {
-  const {sideEffects} = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const {sideEffects} = JSON.parse(
+    await readFile(new URL('../package.json', import.meta.url), 'utf8'),
+  );
   expect(sideEffects).toContain('./dist/src/index.js');
   expect(sideEffects).toContain('./src/lib/index.ts');
 });

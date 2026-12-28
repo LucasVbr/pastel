@@ -11,4 +11,6 @@
   let {tone, class: className, children, ...rest}: Props = $props();
 </script>
 
-<span {...rest} class={['pastel-badge', tone && `pastel-badge--${tone}`, className]}>{@render children?.()}</span>
+<span {...rest} class={['pastel-badge', tone && `pastel-badge--${tone}`, className]}>
+  {@render children?.()}
+</span>
