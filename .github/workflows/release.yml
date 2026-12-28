@@ -1,17 +1,21 @@
 name: Release
 
-# Create a release on GitHub (tag v1.2.3) to publish that version to npm.
+# On every push to main, Changesets opens (or updates) a "Version packages" PR.
+# Merging that PR publishes the changed packages to npm.
 # npm trusts this file by its name: update npmjs.com if you rename it.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+
+concurrency: release
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
   id-token: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,10 +24,13 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - name: Check that the tag matches the package
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: test "$TAG" = "v$(node -p "require('./packages/tokens/package.json').version")"
       - run: npm ci
       - run: npm test
-      - run: npm publish -w @lucasvbr/pastel-tokens
+      - run: npm run build
+      - uses: changesets/action@v1
+        with:
+          publish: npx changeset publish
+          title: "Version packages"
+          commit: "chore: version des paquets"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
