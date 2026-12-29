@@ -1,0 +1,41 @@
+@layer pastel {
+  /* A short label in a popover, shown on hover and focus. */
+  .pastel-tooltip {
+    box-sizing: border-box;
+    max-width: calc(var(--pastel-space-12) * 5.5);
+    margin: 0;
+    inset: auto;
+    padding: var(--pastel-space-1) var(--pastel-space-2);
+    overflow: visible;
+    font-size: var(--pastel-text-sm);
+    line-height: 1.4;
+    color: var(--pastel-surface);
+    background: var(--pastel-ink);
+    border: 0;
+    border-radius: calc(var(--pastel-radius-field) / 2);
+    pointer-events: none;
+  }
+
+  /* Plain HTML: the same anchor as menu.css, so either file works alone. */
+  .pastel-anchor {
+    --pastel-anchor: none;
+    anchor-name: var(--pastel-anchor);
+  }
+
+  @supports (position-area: block-start) {
+    .pastel-tooltip--anchored {
+      position-anchor: var(--pastel-anchor);
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+      margin-block: var(--pastel-space-1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pastel-tooltip {
+      background: Canvas;
+      color: CanvasText;
+      border: var(--pastel-border-width-default) solid CanvasText;
+    }
+  }
+}

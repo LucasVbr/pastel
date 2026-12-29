@@ -659,6 +659,42 @@ describe('menu', () => {
   });
 });
 
+describe('tooltip', () => {
+  let css = '';
+  before(async () => {
+    css = await read('tooltip.css');
+  });
+
+  test('a tooltip is a small dark label, free of the popover defaults', () => {
+    const tip = rules(css, '.pastel-tooltip');
+    assert.match(tip, /margin: 0/);
+    assert.match(tip, /inset: auto/);
+    assert.match(tip, /border: 0/);
+    assert.match(tip, /background: var\(--pastel-ink\)/);
+    assert.match(tip, /color: var\(--pastel-surface\)/);
+    assert.match(tip, /font-size: var\(--pastel-text-sm\)/);
+    assert.match(tip, /padding: var\(--pastel-space-1\) var\(--pastel-space-2\)/);
+    assert.match(tip, /max-width: calc\(var\(--pastel-space-12\) \* 5\.5\)/);
+    assert.match(tip, /border-radius: calc\(var\(--pastel-radius-field\) \/ 2\)/);
+    assert.match(tip, /pointer-events: none/);
+  });
+
+  test('in plain HTML, an anchored tooltip sits above its element where the browser can', () => {
+    assert.match(
+      css,
+      /@supports \(position-area: block-start\) \{[\s\S]*\.pastel-tooltip--anchored \{[\s\S]*position-anchor: var\(--pastel-anchor\)/,
+    );
+    assert.match(css, /position-area: block-start/);
+  });
+
+  test('in forced colors, it keeps an outline in the system colors', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*background: Canvas[\s\S]*color: CanvasText[\s\S]*CanvasText/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
