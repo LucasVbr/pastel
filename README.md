@@ -6,6 +6,8 @@
 
 A quiet, rounded design system. Its blue comes from woad (_pastel_ in French), the plant that made Toulouse rich.
 
+**Documentation: https://projects.lucasvbr.dev/pastel/**: every token and component, live, in light and dark.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
   <img src="docs/preview-light.png" alt="Pastel colors, buttons, input, badges and card" width="760">
