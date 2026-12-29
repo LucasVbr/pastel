@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type {Snippet} from 'svelte';
+  import {onDestroy, type Snippet} from 'svelte';
   import type {HTMLButtonAttributes} from 'svelte/elements';
   import {getTabs} from './tabs-context.ts';
 
@@ -11,11 +11,19 @@
     children: Snippet;
   } & Omit<HTMLButtonAttributes, 'class' | 'children' | 'value' | 'disabled' | 'type' | 'role'>;
 
-  let {value, disabled = false, class: className, children, ...rest}: Props = $props();
+  let {value, disabled = false, class: className, children, onclick, ...rest}: Props = $props();
 
   const tabs = getTabs();
-  // svelte-ignore state_referenced_locally
-  tabs.register(value, disabled);
+  onDestroy(
+    tabs.register({
+      get value() {
+        return value;
+      },
+      get disabled() {
+        return disabled;
+      },
+    }),
+  );
 
   const selected = $derived(tabs.value === value);
 </script>
@@ -30,7 +38,10 @@
   aria-controls={tabs.id('panel', value)}
   tabindex={selected ? 0 : -1}
   {disabled}
-  onclick={() => tabs.select(value)}
+  onclick={(event) => {
+    onclick?.(event);
+    if (!event.defaultPrevented) tabs.select(value);
+  }}
 >
   {@render children()}
 </button>

@@ -420,7 +420,9 @@ export function breadcrumbHtml({items}: {items: {label: string; href?: string}[]
   const entries = items.map(({label, href}, index) =>
     index === items.length - 1
       ? `    <li class="pastel-breadcrumb__item"><span aria-current="page">${label}</span></li>`
-      : `    <li class="pastel-breadcrumb__item"><a class="pastel-link pastel-link--muted" href="${href}">${label}</a></li>`,
+      : href
+        ? `    <li class="pastel-breadcrumb__item"><a class="pastel-link pastel-link--muted" href="${href}">${label}</a></li>`
+        : `    <li class="pastel-breadcrumb__item"><span>${label}</span></li>`,
   );
   return `<nav class="pastel-breadcrumb" aria-label="Breadcrumb">
   <ol class="pastel-breadcrumb__list">

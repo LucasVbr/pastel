@@ -184,6 +184,12 @@ describe('breadcrumbHtml', () => {
     const {container} = render(Breadcrumb, {items});
     same(breadcrumbHtml({items}), container);
   });
+
+  test('matches Breadcrumb with an item above that has no address', () => {
+    const items = [{label: 'Home', href: '/'}, {label: 'Archive'}, {label: 'Post'}];
+    const {container} = render(Breadcrumb, {items});
+    same(breadcrumbHtml({items}), container);
+  });
 });
 
 describe('paginationHtml', () => {

@@ -30,7 +30,11 @@
   {href}
   class={['pastel-link', muted && 'pastel-link--muted', className]}
   target={external ? '_blank' : rest.target}
-  rel={external ? 'noopener noreferrer' : rest.rel}
+  rel={external
+    ? [
+        ...new Set([...(rest.rel ?? '').split(/\s+/).filter(Boolean), 'noopener', 'noreferrer']),
+      ].join(' ')
+    : rest.rel}
 >
   {@render children()}{#if external}&nbsp;<svg
       class="pastel-link__external"
