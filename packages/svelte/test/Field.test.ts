@@ -51,4 +51,66 @@ describe('Field', () => {
     expect(input.placeholder).toBe('Pastel');
     expect(input.required).toBe(true);
   });
+
+  test('wraps label and input in pastel-field', () => {
+    const {container} = render(Field, {label: 'Title'});
+    expect(container.firstElementChild?.className).toBe('pastel-field');
+  });
+
+  test('shows a hint linked to the input', () => {
+    render(Field, {label: 'Email', id: 'email', hint: 'Never shared.'});
+    const input = screen.getByLabelText('Email');
+    expect(input.getAttribute('aria-describedby')).toBe('email-hint');
+    const hint = document.getElementById('email-hint');
+    expect(hint?.className).toBe('pastel-hint');
+    expect(hint?.textContent).toBe('Never shared.');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  test('an error replaces the hint and marks the input invalid', () => {
+    render(Field, {label: 'Email', id: 'email', hint: 'Never shared.', error: 'Required.'});
+    const input = screen.getByLabelText('Email');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.getAttribute('aria-describedby')).toBe('email-error');
+    expect(document.getElementById('email-error')?.className).toBe('pastel-error');
+    expect(document.getElementById('email-hint')).toBeNull();
+  });
+
+  test('an empty error is no error', () => {
+    render(Field, {label: 'Email', id: 'email', hint: 'Never shared.', error: ''});
+    const input = screen.getByLabelText('Email');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(input.getAttribute('aria-describedby')).toBe('email-hint');
+  });
+
+  test("keeps the user's aria-describedby first", () => {
+    render(Field, {
+      label: 'Email',
+      id: 'email',
+      hint: 'Never shared.',
+      'aria-describedby': 'extra',
+    });
+    expect(screen.getByLabelText('Email').getAttribute('aria-describedby')).toBe(
+      'extra email-hint',
+    );
+  });
+
+  test('clearing the error brings the hint back', async () => {
+    const {rerender} = render(Field, {
+      label: 'Email',
+      id: 'email',
+      hint: 'Never shared.',
+      error: 'Required.',
+    });
+    await rerender({error: undefined});
+    const input = screen.getByLabelText('Email');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(input.getAttribute('aria-describedby')).toBe('email-hint');
+    expect(document.getElementById('email-error')).toBeNull();
+  });
+
+  test('without hint or error, no aria-describedby', () => {
+    render(Field, {label: 'Title'});
+    expect(screen.getByLabelText('Title').hasAttribute('aria-describedby')).toBe(false);
+  });
 });

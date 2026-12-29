@@ -6,6 +6,16 @@ async function read(file: string): Promise<string> {
   return (await components()).find(({name}) => name === file)?.css ?? '';
 }
 
+/** Body of every rule whose selector list contains `selector`, joined. */
+function rules(css: string, selector: string): string {
+  const bodies: string[] = [];
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, selectors, body] of bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (selectors.split(',').some((s) => s.trim() === selector)) bodies.push(body);
+  }
+  return bodies.join('\n');
+}
+
 /** Shared by button and field: three sizes and a focus ring built from tokens. */
 function sizedControl(name: string, getCss: () => string): void {
   test('is medium by default, with small and large sizes', () => {
@@ -118,6 +128,241 @@ describe('field', () => {
   });
 
   sizedControl('pastel-input', () => css);
+
+  test('a field stacks label, control and message', () => {
+    const field = rules(css, '.pastel-field');
+    assert.match(field, /display: flex/);
+    assert.match(field, /flex-direction: column/);
+    assert.match(field, /gap: var\(--pastel-space-1\)/);
+    assert.match(rules(css, '.pastel-field > .pastel-label'), /margin-bottom: 0/);
+  });
+
+  test('hint is muted and error is danger, both small', () => {
+    for (const [name, color] of [
+      ['.pastel-hint', 'ink-muted'],
+      ['.pastel-error', 'danger'],
+    ]) {
+      const body = rules(css, name);
+      assert.match(body, new RegExp(`color: var\\(--pastel-${color}\\)`), name);
+      assert.match(body, /font-size: var\(--pastel-text-sm\)/, name);
+      assert.match(body, /margin: 0/, name);
+    }
+  });
+
+  test('an invalid input or textarea has a danger border', () => {
+    for (const control of ['.pastel-input', '.pastel-textarea']) {
+      assert.match(
+        rules(css, `${control}[aria-invalid='true']`),
+        /border-color: var\(--pastel-danger\)/,
+        control,
+      );
+    }
+  });
+
+  test('a disabled input or textarea is dimmed', () => {
+    for (const control of ['.pastel-input', '.pastel-textarea']) {
+      const body = rules(css, `${control}:disabled`);
+      assert.match(body, /opacity: 0\.5/, control);
+      assert.match(body, /cursor: not-allowed/, control);
+    }
+  });
+
+  test('select looks like an input, with room for its arrow', () => {
+    const select = rules(css, '.pastel-select');
+    assert.match(select, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(select, /appearance: none/);
+    assert.match(select, /padding-inline-end: calc\(/);
+    assert.match(select, /min-height: var\(--pastel-control-md\)/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-select--${size}`),
+        new RegExp(`min-height: var\\(--pastel-control-${size}\\)`),
+        size,
+      );
+    }
+    assert.match(
+      rules(css, ".pastel-select[aria-invalid='true']"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+    assert.match(rules(css, '.pastel-select:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, '.pastel-select:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
+
+  test('the select arrow follows the text color', () => {
+    assert.match(rules(css, '.pastel-select'), /currentColor/);
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+
+  test('in forced colors, the select gets its native arrow back', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
+    assert.match(forced, /\.pastel-select \{[^}]*appearance: auto/);
+    assert.match(forced, /\.pastel-select \{[^}]*background-image: none/);
+  });
+
+  test('textarea looks like an input and grows vertically', () => {
+    assert.match(rules(css, '.pastel-textarea'), /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(rules(css, '.pastel-textarea'), /resize: vertical/);
+    assert.match(
+      rules(css, '.pastel-textarea'),
+      /min-height: calc\(var\(--pastel-control-md\) \* 2\)/,
+    );
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-textarea--${size}`),
+        new RegExp(`min-height: calc\\(var\\(--pastel-control-${size}\\) \\* 2\\)`),
+        size,
+      );
+    }
+    assert.match(
+      rules(css, '.pastel-textarea:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
+});
+
+describe('choice', () => {
+  let css = '';
+  before(async () => {
+    css = await read('choice.css');
+  });
+
+  test('a check label lines up its control and text', () => {
+    const check = rules(css, '.pastel-check');
+    assert.match(check, /display: inline-flex/);
+    assert.match(check, /align-items: center/);
+    assert.match(check, /gap: var\(--pastel-space-2\)/);
+    assert.match(check, /cursor: pointer/);
+  });
+
+  test('checkbox is drawn from the tokens', () => {
+    const box = rules(css, '.pastel-checkbox');
+    assert.match(box, /appearance: none/);
+    assert.match(box, /width: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(box, /height: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(box, /border-radius: calc\(var\(--pastel-radius-field\) \/ 2\)/);
+    assert.match(
+      box,
+      /border: var\(--pastel-border-width-default\) solid var\(--pastel-border-strong\)/,
+    );
+    assert.match(box, /flex-shrink: 0/);
+  });
+
+  test('a checked or indeterminate box is filled with the accent', () => {
+    for (const state of [':checked', ':indeterminate']) {
+      assert.match(
+        rules(css, `.pastel-checkbox${state}`),
+        /background-color: var\(--pastel-accent\)/,
+        state,
+      );
+    }
+  });
+
+  test('checkbox focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-checkbox:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: var\(--pastel-focus-offset\)/);
+  });
+
+  test('a disabled checkbox is dimmed and its label muted', () => {
+    const box = rules(css, '.pastel-checkbox:disabled');
+    assert.match(box, /opacity: 0\.5/);
+    assert.match(box, /cursor: not-allowed/);
+    const label = rules(css, '.pastel-check:has(:disabled)');
+    assert.match(label, /color: var\(--pastel-ink-muted\)/);
+    assert.match(label, /cursor: not-allowed/);
+  });
+
+  test('an invalid checkbox has a danger border', () => {
+    assert.match(
+      rules(css, ".pastel-checkbox[aria-invalid='true']"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+  });
+
+  test('radio is a round box filled with the accent when chosen', () => {
+    const radio = rules(css, '.pastel-radio');
+    assert.match(radio, /appearance: none/);
+    assert.match(radio, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(radio, /width: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(rules(css, '.pastel-radio:checked'), /background-color: var\(--pastel-accent\)/);
+    // The group carries aria-invalid (ARIA does not allow it on a radio).
+    assert.match(
+      rules(css, ".pastel-fieldset[aria-invalid='true'] .pastel-radio"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+    assert.match(
+      rules(css, '.pastel-radio:focus-visible'),
+      /outline-offset: var\(--pastel-focus-offset\)/,
+    );
+    assert.match(rules(css, '.pastel-radio:disabled'), /opacity: 0\.5/);
+  });
+
+  test('a fieldset groups its options without a frame', () => {
+    const fieldset = rules(css, '.pastel-fieldset');
+    assert.match(fieldset, /border: 0/);
+    assert.match(fieldset, /margin: 0/);
+    assert.match(fieldset, /padding: 0/);
+    assert.match(fieldset, /min-width: 0/);
+    assert.match(fieldset, /flex-direction: column/);
+    assert.match(fieldset, /gap: var\(--pastel-space-2\)/);
+  });
+
+  test('switch is a pill twice as wide as tall', () => {
+    const track = rules(css, '.pastel-switch');
+    assert.match(track, /--pastel-switch-size: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(track, /appearance: none/);
+    assert.match(track, /width: calc\(var\(--pastel-switch-size\) \* 2\)/);
+    assert.match(track, /height: var\(--pastel-switch-size\)/);
+    assert.match(track, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(track, /background-color: var\(--pastel-border-strong\)/);
+    assert.match(rules(css, '.pastel-switch:checked'), /background-color: var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, '.pastel-switch:focus-visible'),
+      /outline-offset: var\(--pastel-focus-offset\)/,
+    );
+    assert.match(rules(css, '.pastel-switch:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, ".pastel-switch[aria-invalid='true']"),
+      /outline: var\(--pastel-border-width-default\) solid var\(--pastel-danger\)/,
+    );
+  });
+
+  test('the switch knob slides, unless motion is reduced', () => {
+    assert.match(rules(css, '.pastel-switch::before'), /transition: /);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.pastel-switch::before \{\s*transition: none/,
+    );
+  });
+
+  test('a check label is only as wide as its content, even in a field', () => {
+    assert.match(rules(css, '.pastel-field > .pastel-check'), /align-self: flex-start/);
+  });
+
+  test('in forced colors, a checked control stays visible', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
+    assert.match(forced, /forced-color-adjust: none/);
+    assert.match(forced, /background-color: CanvasText/);
+    assert.match(forced, /border-color: Highlight/);
+    assert.match(
+      forced,
+      /\.pastel-switch \{[^}]*border: var\(--pastel-border-width-default\) solid CanvasText/,
+    );
+  });
+
+  test('the legend lines up with the options', () => {
+    assert.match(rules(css, '.pastel-fieldset > .pastel-label'), /padding: 0/);
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
 });
 
 describe('badge', () => {

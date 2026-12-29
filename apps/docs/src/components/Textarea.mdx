@@ -1,0 +1,44 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {textareaHtml} from '../html.ts';
+import * as TextareaStories from './Textarea.stories.svelte';
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+A label and a text area for several lines. It works like [Field](?path=/docs/components-field--docs): bind the text with `bind:value`, add a `hint` or an `error`, and other attributes, such as `rows`, go to the textarea. It is at least two control heights tall and the person can make it taller.
+
+<Canvas of={TextareaStories.Playground} />
+<Controls of={TextareaStories.Playground} />
+
+**Show code** gives the Svelte version of what the controls set. Each example below also has its HTML.
+
+## Sizes
+
+<Canvas of={TextareaStories.Sizes} />
+<Source
+  language="html"
+  code={[
+    textareaHtml({label: 'Small', id: 'small', size: 'sm'}),
+    textareaHtml({label: 'Medium', id: 'medium'}),
+    textareaHtml({label: 'Large', id: 'large', size: 'lg'}),
+  ].join('\n\n')}
+/>
+
+## Error
+
+<Canvas of={TextareaStories.Error} />
+<Source
+  language="html"
+  code={textareaHtml({
+    label: 'Message',
+    id: 'message',
+    value: 'Hi',
+    error: 'Write at least 20 characters.',
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Textarea} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/field.css`).

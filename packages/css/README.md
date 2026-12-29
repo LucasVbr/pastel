@@ -19,10 +19,65 @@ Button:
     <button class="pastel-button pastel-button--outline">Cancel</button>
     <a class="pastel-button" href="/">Link</a>
 
-Field:
+Field: `pastel-field` stacks the label, the input and a hint or an error.
+Link the message with `aria-describedby`; with an error, add
+`aria-invalid="true"` to the input and use `pastel-error` instead of
+`pastel-hint`:
 
-    <label class="pastel-label" for="name">Project title</label>
-    <input class="pastel-input" id="name" value="Pastel">
+    <div class="pastel-field">
+      <label class="pastel-label" for="email">Email</label>
+      <input class="pastel-input" id="email" aria-describedby="email-hint">
+      <p class="pastel-hint" id="email-hint">Never shared.</p>
+    </div>
+
+    <div class="pastel-field">
+      <label class="pastel-label" for="email">Email</label>
+      <input class="pastel-input" id="email" aria-invalid="true" aria-describedby="email-error">
+      <p class="pastel-error" id="email-error">Enter an email address.</p>
+    </div>
+
+Textarea: the same with `pastel-textarea`, which is at least two control
+heights tall and grows vertically. It has its own `--sm` and `--lg`:
+
+    <textarea class="pastel-textarea" id="message" rows="5"></textarea>
+
+Select: a native `<select>` with `pastel-select`, which draws the arrow in the
+text color. It has its own `--sm` and `--lg`:
+
+    <select class="pastel-select" id="fruit">
+      <option>Apple</option>
+      <option>Pear</option>
+    </select>
+
+Checkbox: `pastel-checkbox` on the input, in a `pastel-check` label that lines
+it up with its text. Put it in a `pastel-field` for a hint or an error. The
+mixed state is the `indeterminate` property, set from JavaScript. These rules
+are in `choice.css`, which needs `field.css` for the hint and the error:
+
+    <div class="pastel-field">
+      <label class="pastel-check">
+        <input class="pastel-checkbox" type="checkbox" name="terms"> I accept the terms
+      </label>
+    </div>
+
+Radio: `pastel-radio` works like the checkbox. Group the radios in a
+`pastel-fieldset` with `role="radiogroup"`, named by a `pastel-label` legend;
+with an error, put `aria-invalid="true"` and `aria-describedby` on the
+fieldset (ARIA does not allow `aria-invalid` on a radio):
+
+    <fieldset class="pastel-fieldset" role="radiogroup">
+      <legend class="pastel-label">Delivery</legend>
+      <label class="pastel-check"><input class="pastel-radio" type="radio" name="delivery" value="home"> At home</label>
+      <label class="pastel-check"><input class="pastel-radio" type="radio" name="delivery" value="shop"> In a shop</label>
+    </fieldset>
+
+Switch: `pastel-switch` on a checkbox with `role="switch"`, which screen
+readers announce as on or off. The knob does not slide when the system asks
+for reduced motion:
+
+    <label class="pastel-check">
+      <input class="pastel-switch" type="checkbox" role="switch"> Dark mode
+    </label>
 
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:

@@ -1,4 +1,11 @@
 @layer pastel {
+  /* A label, its control and a hint or an error, stacked. */
+  .pastel-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pastel-space-1);
+  }
+
   .pastel-label {
     display: block;
     margin-bottom: var(--pastel-space-1);
@@ -6,7 +13,27 @@
     color: var(--pastel-ink-muted);
   }
 
-  .pastel-input {
+  .pastel-field > .pastel-label {
+    margin-bottom: 0;
+  }
+
+  .pastel-hint,
+  .pastel-error {
+    margin: 0;
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-hint {
+    color: var(--pastel-ink-muted);
+  }
+
+  .pastel-error {
+    color: var(--pastel-danger);
+  }
+
+  .pastel-input,
+  .pastel-textarea,
+  .pastel-select {
     box-sizing: border-box;
     width: 100%;
     min-height: var(--pastel-control-md);
@@ -30,8 +57,78 @@
     font-size: var(--pastel-text-base);
   }
 
-  .pastel-input:focus-visible {
+  .pastel-select--sm {
+    min-height: var(--pastel-control-sm);
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-select--lg {
+    min-height: var(--pastel-control-lg);
+    padding-inline-start: var(--pastel-space-4);
+    font-size: var(--pastel-text-base);
+  }
+
+  /* A native select with a chevron drawn in the text color: two half-filled
+     squares side by side make a V. */
+  .pastel-select {
+    --pastel-select-arrow: calc(var(--pastel-space-2) * 0.75);
+    appearance: none;
+    padding-inline-end: calc(var(--pastel-space-3) * 2 + var(--pastel-select-arrow) * 2);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - var(--pastel-space-3) - var(--pastel-select-arrow)) 50%,
+      calc(100% - var(--pastel-space-3)) 50%;
+    background-size: var(--pastel-select-arrow) var(--pastel-select-arrow);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  /* Two lines of controls at least, and room between the lines of text. */
+  .pastel-textarea {
+    min-height: calc(var(--pastel-control-md) * 2);
+    padding-block: var(--pastel-space-2);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .pastel-textarea--sm {
+    min-height: calc(var(--pastel-control-sm) * 2);
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-textarea--lg {
+    min-height: calc(var(--pastel-control-lg) * 2);
+    padding-inline: var(--pastel-space-4);
+    font-size: var(--pastel-text-base);
+  }
+
+  .pastel-input[aria-invalid='true'],
+  .pastel-textarea[aria-invalid='true'],
+  .pastel-select[aria-invalid='true'] {
+    border-color: var(--pastel-danger);
+  }
+
+  .pastel-input:focus-visible,
+  .pastel-textarea:focus-visible,
+  .pastel-select:focus-visible {
     outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
     outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-input:disabled,
+  .pastel-textarea:disabled,
+  .pastel-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Forced colors remove gradient backgrounds: use the native arrow instead. */
+  @media (forced-colors: active) {
+    .pastel-select {
+      appearance: auto;
+      background-image: none;
+    }
   }
 }

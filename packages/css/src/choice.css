@@ -1,0 +1,190 @@
+@layer pastel {
+  /* A checkbox, radio or switch and its text, side by side. */
+  .pastel-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pastel-space-2);
+    cursor: pointer;
+  }
+
+  /* In a field's column, the label stays as wide as its text: a click far to
+     the right must not toggle the control. */
+  .pastel-field > .pastel-check {
+    align-self: flex-start;
+  }
+
+  .pastel-check:has(:disabled) {
+    color: var(--pastel-ink-muted);
+    cursor: not-allowed;
+  }
+
+  /* The options of a radio group, stacked, with no frame. */
+  .pastel-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pastel-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* A legend has some inline padding of its own. */
+  .pastel-fieldset > .pastel-label {
+    padding: 0;
+  }
+
+  .pastel-checkbox,
+  .pastel-radio {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: calc(var(--pastel-text-base) * 1.25);
+    height: calc(var(--pastel-text-base) * 1.25);
+    margin: 0;
+    font: inherit;
+    color: var(--pastel-on-accent);
+    background-color: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border-strong);
+    border-radius: calc(var(--pastel-radius-field) / 2);
+    cursor: inherit;
+  }
+
+  .pastel-radio {
+    border-radius: var(--pastel-radius-pill);
+  }
+
+  /* The tick (or the dash of an indeterminate box) and the dot of a radio, in
+     the text color set above. */
+  .pastel-checkbox::before,
+  .pastel-radio::before {
+    content: '';
+    width: calc(var(--pastel-text-base) * 0.75);
+    height: calc(var(--pastel-text-base) * 0.75);
+    background-color: currentColor;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+  }
+
+  .pastel-radio::before {
+    clip-path: circle(30%);
+  }
+
+  .pastel-checkbox:indeterminate::before {
+    clip-path: inset(40% 0);
+  }
+
+  .pastel-checkbox:checked,
+  .pastel-checkbox:indeterminate,
+  .pastel-radio:checked {
+    background-color: var(--pastel-accent);
+    border-color: var(--pastel-accent);
+  }
+
+  .pastel-checkbox:checked::before,
+  .pastel-checkbox:indeterminate::before,
+  .pastel-radio:checked::before {
+    transform: scale(1);
+  }
+
+  /* A radio group carries aria-invalid itself: ARIA does not allow it on a radio. */
+  .pastel-checkbox[aria-invalid='true'],
+  .pastel-fieldset[aria-invalid='true'] .pastel-radio {
+    border-color: var(--pastel-danger);
+  }
+
+  .pastel-checkbox:focus-visible,
+  .pastel-radio:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-checkbox:disabled,
+  .pastel-radio:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* A switch: a checkbox with role="switch", drawn as a track and a knob. */
+  .pastel-switch {
+    --pastel-switch-size: calc(var(--pastel-text-base) * 1.25);
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: calc(var(--pastel-switch-size) * 2);
+    height: var(--pastel-switch-size);
+    margin: 0;
+    padding: calc(var(--pastel-switch-size) * 0.125);
+    font: inherit;
+    color: var(--pastel-surface);
+    background-color: var(--pastel-border-strong);
+    border-radius: var(--pastel-radius-pill);
+    cursor: inherit;
+  }
+
+  .pastel-switch::before {
+    content: '';
+    width: calc(var(--pastel-switch-size) * 0.75);
+    height: calc(var(--pastel-switch-size) * 0.75);
+    background-color: currentColor;
+    border-radius: var(--pastel-radius-pill);
+    transition: transform 150ms ease;
+  }
+
+  .pastel-switch:checked {
+    color: var(--pastel-on-accent);
+    background-color: var(--pastel-accent);
+  }
+
+  .pastel-switch:checked::before {
+    transform: translateX(var(--pastel-switch-size));
+  }
+
+  .pastel-switch[aria-invalid='true'] {
+    outline: var(--pastel-border-width-default) solid var(--pastel-danger);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-switch::before {
+      transition: none;
+    }
+  }
+
+  /* Forced colors (Windows High Contrast) replace backgrounds with the system
+     colors: paint the tick, dot and knob in the text color, and mark checked
+     controls with the highlight color. */
+  @media (forced-colors: active) {
+    .pastel-checkbox::before,
+    .pastel-radio::before,
+    .pastel-switch::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .pastel-checkbox:checked,
+    .pastel-checkbox:indeterminate,
+    .pastel-radio:checked,
+    .pastel-switch:checked {
+      border-color: Highlight;
+    }
+
+    .pastel-switch {
+      border: var(--pastel-border-width-default) solid CanvasText;
+    }
+  }
+}

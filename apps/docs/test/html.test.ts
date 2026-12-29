@@ -1,8 +1,30 @@
-import {Avatar, Badge, Button, Card, Field} from '@lucasvbr/pastel-svelte';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Field,
+  Switch,
+  Textarea,
+} from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
-import {avatarHtml, badgeHtml, buttonHtml, cardHtml, fieldHtml} from '../src/html.ts';
+import {
+  avatarHtml,
+  badgeHtml,
+  buttonHtml,
+  cardHtml,
+  checkboxHtml,
+  fieldHtml,
+  radioGroupHtml,
+  selectHtml,
+  switchHtml,
+  textareaHtml,
+} from '../src/html.ts';
+import FruitGroup from './FruitGroup.svelte';
+import FruitSelect from './FruitSelect.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -12,12 +34,22 @@ function canonical(root: ParentNode): string {
     .map((el) => {
       // The test snippet wraps children in a bare <span>: read it as text.
       if (el.localName === 'span' && !el.attributes.length) return el.textContent ?? '';
+      // Svelte sets value, checked and the chosen option as properties, not
+      // attributes: compare the state, whatever wrote it.
+      const state = new Set(['value', 'checked', 'selected']);
       const attributes = [...el.attributes]
-        .filter((a) => !(el instanceof HTMLInputElement && a.name === 'value'))
+        .filter((a) => !state.has(a.name))
         .map((a) => `${a.name}="${a.value}"`)
         .sort();
-      if (el instanceof HTMLInputElement && el.value) attributes.push(`value="${el.value}"`);
-      const inner = canonical(el) || (el.textContent ?? '').trim();
+      const control =
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement;
+      if (control && el.value) attributes.push(`value="${el.value}"`);
+      if (el instanceof HTMLInputElement && el.checked) attributes.push('checked');
+      if (el instanceof HTMLOptionElement) attributes.push(`value="${el.value}"`);
+      const inner =
+        el instanceof HTMLTextAreaElement ? '' : canonical(el) || (el.textContent ?? '').trim();
       return `<${el.localName} ${attributes.join(' ')}>${inner}</${el.localName}>`;
     })
     .join('');
@@ -103,8 +135,91 @@ describe('fieldHtml', () => {
     {label: 'Search', id: 'name', size: 'lg'},
     {label: 'Project title', id: 'name', disabled: true},
     {label: 'Project title', id: 'name', value: 'Pastel'},
+    {label: 'Email', id: 'email', hint: 'Never shared.'},
+    {label: 'Email', id: 'email', hint: 'Never shared.', error: 'Enter an email address.'},
   ] as const)('matches Field %o', (args) => {
     const {container} = render(Field, args);
     same(fieldHtml(args), container);
+  });
+});
+
+describe('textareaHtml', () => {
+  test.each([
+    {label: 'Message', id: 'message'},
+    {label: 'Message', id: 'message', size: 'lg', value: 'Hello', rows: 5},
+    {label: 'Message', id: 'message', disabled: true, hint: 'Markdown works.'},
+    {label: 'Message', id: 'message', error: 'Too short.'},
+  ] as const)('matches Textarea %o', (args) => {
+    const {container} = render(Textarea, args);
+    same(textareaHtml(args), container);
+  });
+});
+
+describe('selectHtml', () => {
+  // A raw snippet keeps only its first element: the options come from a component.
+  const options = ['Apple', 'Pear', 'Plum'];
+  test.each([
+    {label: 'Fruit', id: 'fruit'},
+    {label: 'Fruit', id: 'fruit', value: 'Pear', size: 'sm'},
+    {label: 'Fruit', id: 'fruit', disabled: true, hint: 'Pick one.'},
+    {label: 'Fruit', id: 'fruit', value: 'Plum', error: 'Not in season.'},
+  ] as const)('matches Select %o', (args) => {
+    const {container} = render(FruitSelect, args);
+    same(selectHtml({...args, options}), container);
+  });
+});
+
+describe('checkboxHtml', () => {
+  test.each([
+    {label: 'I accept the terms', id: 'terms'},
+    {label: 'I accept the terms', id: 'terms', checked: true},
+    {label: 'News', id: 'news', disabled: true, hint: 'Once a month.'},
+    {label: 'I accept the terms', id: 'terms', error: 'Accept the terms to go on.'},
+  ] as const)('matches Checkbox %o', (args) => {
+    const {container} = render(Checkbox, args);
+    same(checkboxHtml(args), container);
+  });
+});
+
+describe('radioGroupHtml', () => {
+  // The group needs a generated id: read it from the rendered fieldset.
+  const options = [
+    {value: 'home', label: 'At home'},
+    {value: 'shop', label: 'In a shop'},
+  ];
+  test.each([
+    {legend: 'Delivery', name: 'delivery'},
+    {legend: 'Delivery', name: 'delivery', value: 'shop'},
+    {legend: 'Delivery', name: 'delivery', disabled: true, hint: 'Free either way.'},
+    {legend: 'Delivery', name: 'delivery', error: 'Choose where to deliver.'},
+  ] as const)('matches RadioGroup %o', (args) => {
+    const {container} = render(FruitGroup, {...args, options});
+    const id = container.querySelector('p')?.id.replace(/-(hint|error)$/, '') ?? 'delivery';
+    same(radioGroupHtml({...args, id, options}), container);
+  });
+});
+
+describe('switchHtml', () => {
+  test.each([
+    {label: 'Dark mode', id: 'dark'},
+    {label: 'Dark mode', id: 'dark', checked: true},
+    {label: 'Backups', id: 'backups', disabled: true, hint: 'Every night.'},
+    {label: 'Backups', id: 'backups', error: 'Backups need a plan.'},
+  ] as const)('matches Switch %o', (args) => {
+    const {container} = render(Switch, args);
+    same(switchHtml(args), container);
+  });
+});
+
+describe('canonical', () => {
+  test('tells apart a different textarea text, chosen option and checked state', () => {
+    const differs = (a: string, b: string) =>
+      expect(canonical(parsed(a))).not.toBe(canonical(parsed(b)));
+    differs('<textarea>a</textarea>', '<textarea>b</textarea>');
+    differs(
+      '<select><option>a</option><option selected>b</option></select>',
+      '<select><option>a</option><option>b</option></select>',
+    );
+    differs('<input type="checkbox" checked>', '<input type="checkbox">');
   });
 });

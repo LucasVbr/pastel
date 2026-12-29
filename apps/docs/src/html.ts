@@ -15,7 +15,27 @@ type ButtonArgs = {
 type BadgeArgs = {tone?: 'success' | 'warning' | 'danger' | 'info'; text: string};
 type CardArgs = {text: string};
 type AvatarArgs = {src?: string; alt: string; initials: string; size?: Size};
-type FieldArgs = {label: string; size?: Size; disabled?: boolean; id: string; value?: string};
+type Messages = {hint?: string; error?: string};
+type FieldArgs = {
+  label: string;
+  size?: Size;
+  disabled?: boolean;
+  id: string;
+  value?: string;
+} & Messages;
+type TextareaArgs = FieldArgs & {rows?: number};
+type CheckArgs = {label: string; id: string; checked?: boolean; disabled?: boolean} & Messages;
+type RadioGroupArgs = {
+  legend: string;
+  /** Used for the ids of the hint and the error. */
+  id: string;
+  name: string;
+  options: {value: string; label: string}[];
+  value?: string;
+  disabled?: boolean;
+} & Messages;
+/** Each option's value is its text. */
+type SelectArgs = FieldArgs & {options: string[]};
 
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
@@ -61,10 +81,139 @@ export function cardHtml({text}: CardArgs): string {
   return `<div class="pastel-card">${text}</div>`;
 }
 
-export function fieldHtml({label, size = 'md', disabled, id, value}: FieldArgs): string {
+/** aria-invalid and aria-describedby for a control with a hint or an error. */
+function messageAttributes(id: string, {hint, error}: Messages): string[] {
+  if (error) return ['aria-invalid="true"', `aria-describedby="${id}-error"`];
+  if (hint) return [`aria-describedby="${id}-hint"`];
+  return [];
+}
+
+/** The pastel-field block around a label, its control and the hint or error. */
+function frame(id: string, inner: string, {hint, error}: Messages): string {
+  const message = error
+    ? `\n  <p class="pastel-error" id="${id}-error">${error}</p>`
+    : hint
+      ? `\n  <p class="pastel-hint" id="${id}-hint">${hint}</p>`
+      : '';
+  return `<div class="pastel-field">\n  ${inner}${message}\n</div>`;
+}
+
+export function fieldHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value,
+  ...messages
+}: FieldArgs): string {
   const css = classes('pastel-input', size !== 'md' && `pastel-input--${size}`);
-  const attributes = [`id="${id}"`, `class="${css}"`];
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
   if (value) attributes.push(`value="${value}"`);
   if (disabled) attributes.push('disabled');
-  return `<label class="pastel-label" for="${id}">${label}</label>\n<input ${attributes.join(' ')}>`;
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <input ${attributes.join(' ')}>`,
+    messages,
+  );
+}
+
+export function textareaHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value = '',
+  rows,
+  ...messages
+}: TextareaArgs): string {
+  const css = classes('pastel-textarea', size !== 'md' && `pastel-textarea--${size}`);
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
+  if (rows) attributes.push(`rows="${rows}"`);
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <textarea ${attributes.join(' ')}>${value}</textarea>`,
+    messages,
+  );
+}
+
+export function selectHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value,
+  options,
+  ...messages
+}: SelectArgs): string {
+  const css = classes('pastel-select', size !== 'md' && `pastel-select--${size}`);
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
+  if (disabled) attributes.push('disabled');
+  const items = options
+    .map((option) => `\n    <option${option === value ? ' selected' : ''}>${option}</option>`)
+    .join('');
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <select ${attributes.join(' ')}>${items}\n  </select>`,
+    messages,
+  );
+}
+
+export function checkboxHtml({label, id, checked, disabled, ...messages}: CheckArgs): string {
+  const attributes = [
+    'class="pastel-checkbox"',
+    'type="checkbox"',
+    `id="${id}"`,
+    ...messageAttributes(id, messages),
+  ];
+  if (checked) attributes.push('checked');
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
+    messages,
+  );
+}
+
+export function radioGroupHtml({
+  legend,
+  id,
+  name,
+  options,
+  value,
+  disabled,
+  hint,
+  error,
+}: RadioGroupArgs): string {
+  const attributes = ['class="pastel-fieldset"', 'role="radiogroup"'];
+  if (error) attributes.push(`aria-describedby="${id}-error"`, 'aria-invalid="true"');
+  else if (hint) attributes.push(`aria-describedby="${id}-hint"`);
+  if (disabled) attributes.push('disabled');
+  const radios = options.map(
+    (option) =>
+      `\n  <label class="pastel-check"><input class="pastel-radio" type="radio" name="${name}" value="${option.value}"${option.value === value ? ' checked' : ''}> ${option.label}</label>`,
+  );
+  const message = error
+    ? `\n  <p class="pastel-error" id="${id}-error">${error}</p>`
+    : hint
+      ? `\n  <p class="pastel-hint" id="${id}-hint">${hint}</p>`
+      : '';
+  return `<fieldset ${attributes.join(' ')}>\n  <legend class="pastel-label">${legend}</legend>${radios.join('')}${message}\n</fieldset>`;
+}
+
+export function switchHtml({label, id, checked, disabled, ...messages}: CheckArgs): string {
+  const attributes = [
+    'class="pastel-switch"',
+    'type="checkbox"',
+    'role="switch"',
+    `id="${id}"`,
+    ...messageAttributes(id, messages),
+  ];
+  if (checked) attributes.push('checked');
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
+    messages,
+  );
 }

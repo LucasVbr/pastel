@@ -47,8 +47,59 @@ Other attributes go to the input.
 <Field label="Project title" bind:value={title} required />
 ```
 
-`Field` renders the label and the input side by side, without a wrapper: put it
-in a `<div>` to lay it out in a row.
+`hint` shows help under the input; `error` replaces it, turns the border red
+and marks the input `aria-invalid`. Both are linked to the input, so screen
+readers read them. Pastel shows the error you pass: checking the value is up to
+your app. `Field` renders a `<div class="pastel-field">` around the label, the
+input and the message.
+
+```svelte
+<Field label="Email" type="email" bind:value={email} hint="Never shared." error={emailError} />
+```
+
+`Textarea` works like `Field`, for several lines:
+
+```svelte
+<Textarea label="Message" bind:value={message} rows={5} />
+```
+
+`Select` is a native `<select>` with a Pastel arrow: put the `<option>`
+elements inside, and bind the chosen value. It takes `hint`, `error` and `size`
+like `Field`:
+
+```svelte
+<Select label="Fruit" bind:value={fruit}>
+  <option value="apple">Apple</option>
+  <option value="pear">Pear</option>
+</Select>
+```
+
+`Checkbox`: a box and its text. Bind `checked`, and `indeterminate` for a box
+that is neither checked nor unchecked (a "select all" over a partial list). It
+takes `hint` and `error`, for a box that must be checked:
+
+```svelte
+<Checkbox label="I accept the terms" bind:checked={accepted} error={termsError} />
+```
+
+`RadioGroup` and `Radio`: the group is a `<fieldset>` named by its `legend`; it
+binds the chosen value and shares a `name` with its radios (generated when you
+leave it out). `disabled` on the group disables every radio. It takes `hint`
+and `error`:
+
+```svelte
+<RadioGroup legend="Delivery" bind:value={delivery}>
+  <Radio value="home" label="At home" />
+  <Radio value="shop" label="In a shop" />
+</RadioGroup>
+```
+
+`Switch`: an on/off setting that applies at once, such as dark mode. It is a
+checkbox with `role="switch"`; bind `checked`. It takes `hint` and `error`:
+
+```svelte
+<Switch label="Dark mode" bind:checked={dark} />
+```
 
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 

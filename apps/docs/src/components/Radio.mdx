@@ -1,0 +1,63 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {radioGroupHtml} from '../html.ts';
+import * as RadioStories from './Radio.stories.svelte';
+
+<Meta of={RadioStories} />
+
+# Radio
+
+One choice among a few. `RadioGroup` is a `<fieldset>` named by its `legend`: it binds the chosen value and gives its radios the same `name`, generated when you leave it out. Put a `Radio` for each option inside. Arrow keys move between the options.
+
+<Canvas of={RadioStories.Playground} />
+<Controls of={RadioStories.Playground} />
+
+```svelte
+<RadioGroup legend="Delivery" bind:value={delivery}>
+  <Radio value="home" label="At home" />
+  <Radio value="shop" label="In a shop" />
+</RadioGroup>
+```
+
+export const options = [
+  {value: 'home', label: 'At home'},
+  {value: 'shop', label: 'In a shop'},
+  {value: 'locker', label: 'In a locker'},
+];
+
+## Disabled
+
+`disabled` on the group disables every radio, as a disabled `<fieldset>` does.
+
+<Canvas of={RadioStories.Disabled} />
+<Source
+  language="html"
+  code={radioGroupHtml({
+    legend: 'Delivery',
+    id: 'delivery',
+    name: 'delivery',
+    options,
+    value: 'shop',
+    disabled: true,
+  })}
+/>
+
+## Error
+
+The error is linked to the group, which is marked `aria-invalid`: ARIA does not allow it on a single radio. Every radio gets a red border.
+
+<Canvas of={RadioStories.Error} />
+<Source
+  language="html"
+  code={radioGroupHtml({
+    legend: 'Delivery',
+    id: 'delivery',
+    name: 'delivery',
+    options,
+    error: 'Choose where to deliver your order.',
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Radio, RadioGroup} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).
