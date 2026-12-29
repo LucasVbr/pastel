@@ -5,6 +5,7 @@ export {default as Select} from './Select.svelte';
 export {default as Checkbox} from './Checkbox.svelte';
 export {default as RadioGroup} from './RadioGroup.svelte';
 export {default as Radio} from './Radio.svelte';
+export {default as Switch} from './Switch.svelte';
 export {default as Badge} from './Badge.svelte';
 export {default as Card} from './Card.svelte';
 export {default as Avatar} from './Avatar.svelte';
