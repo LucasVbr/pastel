@@ -1,5 +1,29 @@
 # @lucasvbr/pastel-svelte
 
+## 0.4.0
+
+### Minor Changes
+
+- e41e408: Add the checkbox. In the new `choice.css`, `pastel-checkbox` draws a native checkbox from the tokens (checked, indeterminate, invalid, disabled) and `pastel-check` lines it up with its text. In Svelte, `<Checkbox label bind:checked bind:indeterminate>` takes a `hint` and an `error`.
+- 3c5e265: Add hints and errors to fields, and a textarea.
+  
+  - CSS: `pastel-field` stacks a label, its control and a `pastel-hint` or a `pastel-error`; an input with `aria-invalid="true"` gets a red border; disabled inputs are dimmed. New `pastel-textarea`, with `--sm` and `--lg`.
+  - Svelte: `Field` takes `hint` and `error`, linked to the input with `aria-describedby`; `error` sets `aria-invalid`. New `Textarea`, which works like `Field`.
+  
+  `Field` now renders a `<div class="pastel-field">` around the label and the input: if you placed the label and the input in a row yourself, lay out that `div` instead.
+- ad1ae84: Add radio buttons. `pastel-radio` draws a native radio from the tokens, and `pastel-fieldset` groups the options under a `pastel-label` legend. In Svelte, `<RadioGroup legend bind:value>` holds `<Radio value label>` children, shares a generated `name`, disables every radio with `disabled`, and takes a `hint` and an `error` (set on the group as `aria-invalid`).
+- 6e63c09: Add the select: `pastel-select` styles a native `<select>` like the other fields, with an arrow drawn in the text color and `--sm` / `--lg` sizes. In Svelte, `<Select label bind:value>` takes its `<option>` elements as children, and a `hint`, an `error` and a `size` like `Field`.
+- f6080c6: Add the switch: `pastel-switch` draws a checkbox with `role="switch"` as a track and a knob that slides (not when the system asks for reduced motion). In Svelte, `<Switch label bind:checked>` takes a `hint` and an `error`.
+
+### Patch Changes
+
+- Updated dependencies [e41e408]
+- Updated dependencies [3c5e265]
+- Updated dependencies [ad1ae84]
+- Updated dependencies [6e63c09]
+- Updated dependencies [f6080c6]
+  - @lucasvbr/pastel-css@0.3.0
+
 ## 0.3.0
 
 ### Minor Changes
