@@ -1,0 +1,90 @@
+@layer pastel {
+  /* A native <progress>: a thin track and its value in the accent. */
+  .pastel-progress {
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--pastel-space-2);
+    border: 0;
+    border-radius: var(--pastel-radius-pill);
+    overflow: hidden;
+    background: var(--pastel-accent-soft);
+    color: var(--pastel-accent);
+  }
+
+  /* Each engine draws the value its own way, and an unknown pseudo-element
+     drops the whole selector list: one rule each. */
+  .pastel-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .pastel-progress::-webkit-progress-value {
+    background: var(--pastel-accent);
+    border-radius: var(--pastel-radius-pill);
+  }
+
+  .pastel-progress::-moz-progress-bar {
+    background: var(--pastel-accent);
+    border-radius: var(--pastel-radius-pill);
+  }
+
+  /* No value: a band slides along the track. */
+  .pastel-progress:indeterminate {
+    background:
+      linear-gradient(90deg, transparent 0 40%, var(--pastel-accent) 40% 60%, transparent 60% 100%)
+        0 0 / 250% 100% no-repeat,
+      var(--pastel-accent-soft);
+    animation: pastel-progress-slide 1.4s ease-in-out infinite;
+  }
+
+  .pastel-progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  @keyframes pastel-progress-slide {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes pastel-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-progress:indeterminate {
+      animation: pastel-pulse 2s ease-in-out infinite;
+      background-position: 50% 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pastel-progress {
+      border: var(--pastel-border-width-default) solid CanvasText;
+      background: Canvas;
+    }
+
+    .pastel-progress::-webkit-progress-value {
+      background: Highlight;
+    }
+
+    .pastel-progress::-moz-progress-bar {
+      background: Highlight;
+    }
+
+    .pastel-progress:indeterminate {
+      forced-color-adjust: none;
+      background:
+        linear-gradient(90deg, Canvas 0 40%, Highlight 40% 60%, Canvas 60% 100%) 50% 0 / 250% 100%
+          no-repeat,
+        Canvas;
+    }
+  }
+}
