@@ -43,6 +43,8 @@ A window over the page that asks for an answer before going on: confirm a deleti
 
 In HTML, open it with `dialog.showModal()` (not `show()`, which leaves the page usable) and close it with `dialog.close()`.
 
+Toasts sent while the dialog is open show inside it, so they stay readable and can be closed; see [Toast](?path=/docs/components-toast--docs).
+
 ## A form
 
 Give the form `method="dialog"`: sending it closes the dialog. A button in the action row can send it with `form="its-id"`.

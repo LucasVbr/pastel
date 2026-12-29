@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import {Button, Toaster, dismissToast, toast} from '@lucasvbr/pastel-svelte';
+  import {Button, Dialog, Toaster, dismissToast, toast} from '@lucasvbr/pastel-svelte';
   import {defineMeta} from '@storybook/svelte-vite';
 
   const {Story} = defineMeta({
@@ -12,6 +12,10 @@
     },
     args: {label: 'Notifications', dismissLabel: 'Dismiss'},
   });
+</script>
+
+<script lang="ts">
+  let open = $state(false);
 </script>
 
 <Story name="Playground">
@@ -27,7 +31,16 @@
         Danger
       </Button>
       <Button variant="outline" onclick={() => dismissToast()}>Close all</Button>
+      <Button variant="outline" onclick={() => (open = true)}>Open a dialog</Button>
     </div>
+    <Dialog title="Over a dialog" bind:open>
+      <p>Toasts sent now show here, where they can be read and closed.</p>
+      {#snippet actions()}
+        <Button variant="primary" onclick={() => toast.success('Saved from the dialog.')}>
+          Send a toast
+        </Button>
+      {/snippet}
+    </Dialog>
     <Toaster {...args} />
   {/snippet}
 </Story>

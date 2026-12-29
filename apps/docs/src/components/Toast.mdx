@@ -46,6 +46,10 @@ const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
 - Each toast has a close button, named "Dismiss" (change it with `dismissLabel`, and the region's name with `label`). Escape closes the toast that has focus; focus then goes to the next toast, or back to where it was before.
 - A toast slides in, except when the system asks for reduced motion.
 
+## Over a dialog
+
+While a [Dialog](?path=/docs/components-dialog--docs) is open, the rest of the page cannot be used: the dialog on top shows the toasts itself, with the names you gave the `Toaster`, so they can still be read and closed. Meanwhile the page's toasts wait, their time stopped, and they come back when the dialog closes. This needs a `Toaster` in the page; a native `<dialog>` that is not a Pastel `Dialog` does not do it.
+
 ## On the server
 
 `toast()` does nothing during server rendering, so one visitor's message never reaches another. Call it in the browser: in an event handler, an effect, or after `enhance` in a form.
