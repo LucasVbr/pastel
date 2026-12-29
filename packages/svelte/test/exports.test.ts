@@ -29,6 +29,9 @@ test('exports every component', () => {
     'Progress',
     'Toaster',
     'Dialog',
+    'Menu',
+    'MenuItem',
+    'MenuSeparator',
   ]) {
     expect(index).toContain(`export {default as ${name}} from './${name}.svelte';`);
   }

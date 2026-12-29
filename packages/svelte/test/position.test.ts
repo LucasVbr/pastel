@@ -21,6 +21,15 @@ afterEach(() => {
 });
 
 describe('place()', () => {
+  test('does not depend on the popover defaults of the browser', () => {
+    const floating = element(rect(0, 0, 160, 120));
+    place(floating, element(rect(100, 50, 80, 40)), 'bottom', 'start');
+    expect(floating.style.position).toBe('fixed');
+    expect(floating.style.right).toBe('auto');
+    expect(floating.style.bottom).toBe('auto');
+    expect(floating.style.margin).toBe('0px');
+  });
+
   test('puts it under the anchor, lined up with its start, with a small gap', () => {
     const floating = element(rect(0, 0, 160, 120));
     place(floating, element(rect(100, 50, 80, 40)), 'bottom', 'start');

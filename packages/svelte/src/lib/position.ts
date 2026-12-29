@@ -43,7 +43,11 @@ export function place(floating: HTMLElement, anchor: HTMLElement, side: Side, al
         ? target.right - box.width
         : target.left;
 
+  // Undo what the browser gives a popover: centered, filling the window.
   floating.style.position = 'fixed';
+  floating.style.right = 'auto';
+  floating.style.bottom = 'auto';
+  floating.style.margin = '0';
   floating.style.top = `${clamp(top, margin, height - margin - box.height)}px`;
   floating.style.left = `${clamp(left, margin, width - margin - box.width)}px`;
 }
