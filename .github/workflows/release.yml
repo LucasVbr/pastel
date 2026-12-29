@@ -36,8 +36,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: steps.playwright.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npm test
+      # The Svelte tests import the built tokens.
       - run: npm run build
+      - run: npm test
       - uses: changesets/action@v1
         with:
           publish: npx changeset publish
