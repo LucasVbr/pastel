@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Checkbox,
+  Dialog,
   Field,
   Progress,
   Spinner,
@@ -24,6 +25,7 @@ import {
   buttonHtml,
   cardHtml,
   checkboxHtml,
+  dialogHtml,
   fieldHtml,
   progressHtml,
   radioGroupHtml,
@@ -273,6 +275,25 @@ describe('toastHtml', () => {
     shown.append(item);
     same(toastHtml({tone, title, text: message}), shown);
     dismissToast();
+  });
+});
+
+describe('dialogHtml', () => {
+  test.each([
+    {title: 'Delete the project?', text: 'This cannot be undone.'},
+    {title: 'Delete the project?', text: 'This cannot be undone.', actions: ['Delete']},
+  ] as const)('matches Dialog %o', ({actions, text: content, title}) => {
+    const {container} = render(Dialog, {
+      title,
+      children: text(content),
+      actions: actions && createRawSnippet(() => ({render: () => buttonHtml({text: actions[0]})})),
+    });
+    const id =
+      container
+        .querySelector('dialog')
+        ?.getAttribute('aria-labelledby')
+        ?.replace(/-title$/, '') ?? '';
+    same(dialogHtml({id, title, text: content, actions: actions && [...actions]}), container);
   });
 });
 

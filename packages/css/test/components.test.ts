@@ -552,6 +552,60 @@ describe('toast', () => {
   });
 });
 
+describe('dialog', () => {
+  let css = '';
+  before(async () => {
+    css = await read('dialog.css');
+  });
+
+  test('a dialog is a card that fits the screen', () => {
+    const dialog = rules(css, '.pastel-dialog');
+    assert.match(dialog, /background: var\(--pastel-surface\)/);
+    assert.match(dialog, /color: var\(--pastel-ink\)/);
+    assert.match(
+      dialog,
+      /border: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(dialog, /border-radius: var\(--pastel-radius-card\)/);
+    assert.match(dialog, /padding: 0/);
+    assert.match(
+      dialog,
+      /width: min\(calc\(100% - var\(--pastel-space-4\) \* 2\), calc\(var\(--pastel-space-12\) \* 11\)\)/,
+    );
+    assert.match(dialog, /max-height: calc\(100% - var\(--pastel-space-4\) \* 2\)/);
+    assert.match(dialog, /box-shadow: [^;]*color-mix\(in srgb, black /);
+  });
+
+  test('the body scrolls, the actions line up at the end', () => {
+    assert.match(rules(css, '.pastel-dialog__body'), /overflow: auto/);
+    const actions = rules(css, '.pastel-dialog__actions');
+    assert.match(actions, /justify-content: flex-end/);
+    assert.match(actions, /flex-wrap: wrap/);
+    assert.match(actions, /gap: var\(--pastel-space-2\)/);
+    assert.match(rules(css, '.pastel-dialog__title'), /font-size: var\(--pastel-text-lg\)/);
+  });
+
+  test('the page behind is dimmed', () => {
+    assert.match(
+      rules(css, '.pastel-dialog::backdrop'),
+      /background: color-mix\(in srgb, black 40%, transparent\)/,
+    );
+  });
+
+  test('it fades in, except when the system asks for less motion', () => {
+    assert.match(rules(css, '.pastel-dialog[open]'), /animation: pastel-dialog-in /);
+    assert.match(css, /@keyframes pastel-dialog-in/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-dialog\[open\] \{\s*animation: none/,
+    );
+  });
+
+  test('in forced colors, the box keeps an outline', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText/);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
