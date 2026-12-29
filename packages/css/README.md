@@ -111,6 +111,17 @@ errors). A toast is an alert with `pastel-toast` (`toast.css` needs
 `alert.css`); showing, timing and announcing them is up to your script, or use
 the Svelte `Toaster`.
 
+Dialog: `pastel-dialog` on a native `<dialog>`, opened with `showModal()`: a
+title, a body that scrolls and a row of actions, over a dimmed page:
+
+    <dialog class="pastel-dialog" aria-labelledby="delete-title">
+      <div class="pastel-dialog__header">
+        <h2 class="pastel-dialog__title" id="delete-title">Delete the project?</h2>
+      </div>
+      <div class="pastel-dialog__body"><p>This cannot be undone.</p></div>
+      <div class="pastel-dialog__actions">…buttons…</div>
+    </dialog>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

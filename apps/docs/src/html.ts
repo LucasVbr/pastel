@@ -296,3 +296,21 @@ export function toastHtml({
   const heading = title ? `\n    <p class="pastel-alert__title">${title}</p>` : '';
   return `<div class="${css}">\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>\n  ${closeButtonHtml()}\n</div>`;
 }
+
+/** A dialog: open it with showModal(). `id` names its title, `actions` are button texts. */
+export function dialogHtml({
+  id,
+  title,
+  text,
+  actions,
+}: {
+  id: string;
+  title: string;
+  text: string;
+  actions?: string[];
+}): string {
+  const row = actions?.length
+    ? `\n  <div class="pastel-dialog__actions">\n    ${actions.map((action) => buttonHtml({text: action})).join('\n    ')}\n  </div>`
+    : '';
+  return `<dialog class="pastel-dialog" aria-labelledby="${id}-title">\n  <div class="pastel-dialog__header">\n    <h2 class="pastel-dialog__title" id="${id}-title">${title}</h2>\n    ${closeButtonHtml('Close')}\n  </div>\n  <div class="pastel-dialog__body">${text}</div>${row}\n</dialog>`;
+}

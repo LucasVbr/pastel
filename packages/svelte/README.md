@@ -138,6 +138,18 @@ const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
 dismissToast(id);
 ```
 
+`Dialog`: a modal window with a `title`, its content and an `actions`
+snippet. Bind `open`; Escape, the × (`closeLabel`) and a `<form
+method="dialog">` close it and call `onclose`. A click behind closes it only
+with `dismissible`:
+
+```svelte
+<Dialog title="Delete the project?" bind:open>
+  <p>This cannot be undone.</p>
+  {#snippet actions()}<Button onclick={() => (open = false)}>Cancel</Button>{/snippet}
+</Dialog>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte
