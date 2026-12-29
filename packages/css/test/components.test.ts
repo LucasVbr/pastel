@@ -66,6 +66,25 @@ describe('button', () => {
   });
 
   sizedControl('pastel-button', () => css);
+
+  test('icon button is a circle as wide as it is tall', () => {
+    assert.match(css, /\.pastel-button--icon \{[^}]*padding: 0/);
+    assert.match(css, /\.pastel-button--icon \{[^}]*width: var\(--pastel-control-md\)/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-button--icon\\.pastel-button--${size} \\{[^}]*width: var\\(--pastel-control-${size}\\)`,
+        ),
+        size,
+      );
+    }
+  });
+
+  test('the icon follows the text size', () => {
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*width: 1lh/);
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*height: 1lh/);
+  });
 });
 
 describe('field', () => {

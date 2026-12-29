@@ -29,6 +29,26 @@
     font-size: var(--pastel-text-base);
   }
 
+  /* Icon only: a circle at the control height. Name it with aria-label. */
+  .pastel-button--icon {
+    width: var(--pastel-control-md);
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .pastel-button--icon.pastel-button--sm {
+    width: var(--pastel-control-sm);
+  }
+
+  .pastel-button--icon.pastel-button--lg {
+    width: var(--pastel-control-lg);
+  }
+
+  .pastel-button--icon svg {
+    width: 1lh;
+    height: 1lh;
+  }
+
   .pastel-button:not(:disabled, [aria-disabled='true']):hover {
     background: var(--pastel-accent-soft);
   }
