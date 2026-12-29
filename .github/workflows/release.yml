@@ -26,7 +26,16 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       # The Svelte tests also run in Chromium, for modals and popovers.
-      - run: npx playwright install --with-deps chromium
+      # Chromium is cached by the lockfile; its system libraries are installed each time.
+      - uses: actions/cache@v6
+        id: playwright
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - if: steps.playwright.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.playwright.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: npm test
       - run: npm run build
       - uses: changesets/action@v1
