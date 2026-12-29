@@ -74,6 +74,14 @@ like `Field`:
 </Select>
 ```
 
+`Checkbox`: a box and its text. Bind `checked`, and `indeterminate` for a box
+that is neither checked nor unchecked (a "select all" over a partial list). It
+takes `hint` and `error`, for a box that must be checked:
+
+```svelte
+<Checkbox label="I accept the terms" bind:checked={accepted} error={termsError} />
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

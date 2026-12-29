@@ -12,7 +12,16 @@ test('leaves the stylesheets to the app', () => {
 });
 
 test('exports every component', () => {
-  for (const name of ['Button', 'Field', 'Badge', 'Card', 'Avatar', 'Textarea', 'Select']) {
+  for (const name of [
+    'Button',
+    'Field',
+    'Badge',
+    'Card',
+    'Avatar',
+    'Textarea',
+    'Select',
+    'Checkbox',
+  ]) {
     expect(index).toContain(`export {default as ${name}} from './${name}.svelte';`);
   }
 });

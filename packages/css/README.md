@@ -49,6 +49,17 @@ text color. It has its own `--sm` and `--lg`:
       <option>Pear</option>
     </select>
 
+Checkbox: `pastel-checkbox` on the input, in a `pastel-check` label that lines
+it up with its text. Put it in a `pastel-field` for a hint or an error. The
+mixed state is the `indeterminate` property, set from JavaScript. These rules
+are in `choice.css`, which needs `field.css` for the hint and the error:
+
+    <div class="pastel-field">
+      <label class="pastel-check">
+        <input class="pastel-checkbox" type="checkbox" name="terms"> I accept the terms
+      </label>
+    </div>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 
