@@ -1,4 +1,4 @@
-import {render, screen} from '@testing-library/svelte';
+import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
 import Dialog from '../src/lib/Dialog.svelte';
