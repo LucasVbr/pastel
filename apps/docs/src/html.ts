@@ -24,6 +24,7 @@ type FieldArgs = {
   value?: string;
 } & Messages;
 type TextareaArgs = FieldArgs & {rows?: number};
+type CheckArgs = {label: string; id: string; checked?: boolean; disabled?: boolean} & Messages;
 /** Each option's value is its text. */
 type SelectArgs = FieldArgs & {options: string[]};
 
@@ -145,6 +146,22 @@ export function selectHtml({
   return frame(
     id,
     `<label class="pastel-label" for="${id}">${label}</label>\n  <select ${attributes.join(' ')}>${items}\n  </select>`,
+    messages,
+  );
+}
+
+export function checkboxHtml({label, id, checked, disabled, ...messages}: CheckArgs): string {
+  const attributes = [
+    'class="pastel-checkbox"',
+    'type="checkbox"',
+    `id="${id}"`,
+    ...messageAttributes(id, messages),
+  ];
+  if (checked) attributes.push('checked');
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
     messages,
   );
 }

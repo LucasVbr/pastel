@@ -1,4 +1,4 @@
-import {Avatar, Badge, Button, Card, Field, Textarea} from '@lucasvbr/pastel-svelte';
+import {Avatar, Badge, Button, Card, Checkbox, Field, Textarea} from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
@@ -7,6 +7,7 @@ import {
   badgeHtml,
   buttonHtml,
   cardHtml,
+  checkboxHtml,
   fieldHtml,
   selectHtml,
   textareaHtml,
@@ -153,6 +154,18 @@ describe('selectHtml', () => {
   ] as const)('matches Select %o', (args) => {
     const {container} = render(FruitSelect, args);
     same(selectHtml({...args, options}), container);
+  });
+});
+
+describe('checkboxHtml', () => {
+  test.each([
+    {label: 'I accept the terms', id: 'terms'},
+    {label: 'I accept the terms', id: 'terms', checked: true},
+    {label: 'News', id: 'news', disabled: true, hint: 'Once a month.'},
+    {label: 'I accept the terms', id: 'terms', error: 'Accept the terms to go on.'},
+  ] as const)('matches Checkbox %o', (args) => {
+    const {container} = render(Checkbox, args);
+    same(checkboxHtml(args), container);
   });
 });
 

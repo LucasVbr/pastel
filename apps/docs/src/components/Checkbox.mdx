@@ -1,0 +1,49 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {checkboxHtml} from '../html.ts';
+import * as CheckboxStories from './Checkbox.stories.svelte';
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+A native checkbox and its text. Bind `checked`; the whole text is clickable. Like [Field](?path=/docs/components-field--docs), it takes a `hint` and an `error`, for a box that must be checked.
+
+<Canvas of={CheckboxStories.Playground} />
+<Controls of={CheckboxStories.Playground} />
+
+```svelte
+<Checkbox label="I accept the terms" bind:checked={accepted} />
+```
+
+## States
+
+`indeterminate` shows a box that is neither checked nor unchecked, such as "select all" over a list where only some items are chosen. Clicking it checks it. Bind it with `bind:indeterminate` to know when that happens.
+
+<Canvas of={CheckboxStories.States} />
+<Source
+  language="html"
+  code={[
+    checkboxHtml({label: 'Unchecked', id: 'unchecked'}),
+    checkboxHtml({label: 'Checked', id: 'checked', checked: true}),
+    checkboxHtml({label: 'Disabled', id: 'disabled', disabled: true}),
+  ].join('\n\n')}
+/>
+
+In HTML, there is no `indeterminate` attribute: set the property from JavaScript, `box.indeterminate = true`.
+
+## Error
+
+<Canvas of={CheckboxStories.Error} />
+<Source
+  language="html"
+  code={checkboxHtml({
+    label: 'I accept the terms',
+    id: 'terms',
+    error: 'Accept the terms to go on.',
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Checkbox} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).
