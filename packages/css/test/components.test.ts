@@ -279,6 +279,33 @@ describe('choice', () => {
     );
   });
 
+  test('radio is a round box filled with the accent when chosen', () => {
+    const radio = rules(css, '.pastel-radio');
+    assert.match(radio, /appearance: none/);
+    assert.match(radio, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(radio, /width: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(rules(css, '.pastel-radio:checked'), /background-color: var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, ".pastel-radio[aria-invalid='true']"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+    assert.match(
+      rules(css, '.pastel-radio:focus-visible'),
+      /outline-offset: var\(--pastel-focus-offset\)/,
+    );
+    assert.match(rules(css, '.pastel-radio:disabled'), /opacity: 0\.5/);
+  });
+
+  test('a fieldset groups its options without a frame', () => {
+    const fieldset = rules(css, '.pastel-fieldset');
+    assert.match(fieldset, /border: 0/);
+    assert.match(fieldset, /margin: 0/);
+    assert.match(fieldset, /padding: 0/);
+    assert.match(fieldset, /min-width: 0/);
+    assert.match(fieldset, /flex-direction: column/);
+    assert.match(fieldset, /gap: var\(--pastel-space-2\)/);
+  });
+
   test('no hard-coded color', () => {
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
   });

@@ -12,7 +12,19 @@
     cursor: not-allowed;
   }
 
-  .pastel-checkbox {
+  /* The options of a radio group, stacked, with no frame. */
+  .pastel-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pastel-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pastel-checkbox,
+  .pastel-radio {
     appearance: none;
     display: inline-grid;
     place-content: center;
@@ -29,8 +41,14 @@
     cursor: inherit;
   }
 
-  /* The tick (or the dash of an indeterminate box), in the text color set above. */
-  .pastel-checkbox::before {
+  .pastel-radio {
+    border-radius: var(--pastel-radius-pill);
+  }
+
+  /* The tick (or the dash of an indeterminate box) and the dot of a radio, in
+     the text color set above. */
+  .pastel-checkbox::before,
+  .pastel-radio::before {
     content: '';
     width: calc(var(--pastel-text-base) * 0.75);
     height: calc(var(--pastel-text-base) * 0.75);
@@ -39,31 +57,40 @@
     transform: scale(0);
   }
 
+  .pastel-radio::before {
+    clip-path: circle(30%);
+  }
+
   .pastel-checkbox:indeterminate::before {
     clip-path: inset(40% 0);
   }
 
   .pastel-checkbox:checked,
-  .pastel-checkbox:indeterminate {
+  .pastel-checkbox:indeterminate,
+  .pastel-radio:checked {
     background-color: var(--pastel-accent);
     border-color: var(--pastel-accent);
   }
 
   .pastel-checkbox:checked::before,
-  .pastel-checkbox:indeterminate::before {
+  .pastel-checkbox:indeterminate::before,
+  .pastel-radio:checked::before {
     transform: scale(1);
   }
 
-  .pastel-checkbox[aria-invalid='true'] {
+  .pastel-checkbox[aria-invalid='true'],
+  .pastel-radio[aria-invalid='true'] {
     border-color: var(--pastel-danger);
   }
 
-  .pastel-checkbox:focus-visible {
+  .pastel-checkbox:focus-visible,
+  .pastel-radio:focus-visible {
     outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
     outline-offset: var(--pastel-focus-offset);
   }
 
-  .pastel-checkbox:disabled {
+  .pastel-checkbox:disabled,
+  .pastel-radio:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
