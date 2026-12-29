@@ -57,6 +57,18 @@ Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 <Card>Pastel</Card>
 ```
 
+`Avatar`: a picture in a circle. Without `src`, or when the picture fails to
+load, it shows `initials`, named by `alt` for assistive tech; an empty `alt`
+makes it decorative. `size` matches the button's, so an avatar and a button of
+the same size line up. For any other size, set `--pastel-avatar-size` on the
+avatar itself.
+
+```svelte
+<Avatar src="/me.png" alt="Lucas" initials="LV" />
+<Avatar alt="Lucas" initials="LV" size="lg" />
+<Avatar alt="Lucas" initials="LV" style="--pastel-avatar-size: 8rem" />
+```
+
 Every component takes a `class`, added to its Pastel classes, and forwards the
 other attributes to its element.
 

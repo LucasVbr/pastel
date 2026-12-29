@@ -43,6 +43,21 @@ Card:
 
     <div class="pastel-card">Pastel</div>
 
+Avatar: a picture in a circle, or initials (one to three letters) when there is
+no picture. Name the initials for assistive tech, or hide a decorative avatar:
+
+    <span class="pastel-avatar"><img class="pastel-avatar__image" src="/me.png" alt="Lucas"></span>
+    <span class="pastel-avatar" role="img" aria-label="Lucas">LV</span>
+    <span class="pastel-avatar" aria-hidden="true">LV</span>
+
+It is medium by default, with `--sm` and `--lg` at the heights of the buttons
+and inputs. For any other size, set `--pastel-avatar-size` on the avatar itself
+(not on a parent): the circle and the initials follow.
+
+    <span class="pastel-avatar" style="--pastel-avatar-size: 8rem" role="img" aria-label="Lucas">LV</span>
+
+With Tailwind, `class="[--pastel-avatar-size:8rem]"` does the same.
+
 ## One component only
 
     @import '@lucasvbr/pastel-tokens';
