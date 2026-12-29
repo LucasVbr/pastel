@@ -2,12 +2,13 @@
 import {readFile} from 'node:fs/promises';
 import {expect, test} from 'vitest';
 
-// Read as text: importing it would need the tokens' build output.
 const index = await readFile(new URL('../src/lib/index.ts', import.meta.url), 'utf8');
 
-test('loads the styles', () => {
-  expect(index).toContain("import '@lucasvbr/pastel-tokens';");
-  expect(index).toContain("import '@lucasvbr/pastel-css';");
+test('leaves the stylesheets to the app', () => {
+  // The app imports the tokens and the styles itself, in its own layer order:
+  // importing them here too would load them a second time, after the app's CSS.
+  expect(index).not.toContain("import '@lucasvbr/pastel-tokens';");
+  expect(index).not.toContain("import '@lucasvbr/pastel-css';");
 });
 
 test('exports every component', () => {
@@ -16,10 +17,9 @@ test('exports every component', () => {
   }
 });
 
-test('bundlers keep the style imports of the entry point', async () => {
+test('bundlers may drop the entry point when nothing from it is used', async () => {
   const {sideEffects} = JSON.parse(
     await readFile(new URL('../package.json', import.meta.url), 'utf8'),
   );
-  expect(sideEffects).toContain('./dist/src/index.js');
-  expect(sideEffects).toContain('./src/lib/index.ts');
+  expect(sideEffects).toEqual(['**/*.css']);
 });
