@@ -21,6 +21,8 @@ export {default as Tabs} from './Tabs.svelte';
 export {default as TabList} from './TabList.svelte';
 export {default as Tab} from './Tab.svelte';
 export {default as TabPanel} from './TabPanel.svelte';
+export {default as Breadcrumb} from './Breadcrumb.svelte';
+export {default as Pagination} from './Pagination.svelte';
 export {default as Toaster} from './Toaster.svelte';
 export {dismissToast, toast, type Toast, type ToastOptions} from './toast.svelte.ts';
 export {default as Badge} from './Badge.svelte';
