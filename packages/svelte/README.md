@@ -102,7 +102,8 @@ checkbox with `role="switch"`; bind `checked`. It takes `hint` and `error`:
 ```
 
 `Alert`: a message in a `tone` (`info`, `success`, `warning` or `danger`) with
-an optional `title` and `icon` snippet. `live` announces it when it appears.
+an optional `title` and `icon` snippet. `live` gives it a live role; only a
+`danger` is reliably announced that way, so prefer a toast for the others.
 `dismissible` adds a close button (`dismissLabel`); closing sets the bindable
 `open` to `false` and calls `ondismiss`:
 
