@@ -1,6 +1,6 @@
 {
   "name": "@lucasvbr/pastel-css",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Components of the Pastel design system, as plain CSS classes",
   "author": "Lucàs Vabre <contact@lucasvbr.dev>",
