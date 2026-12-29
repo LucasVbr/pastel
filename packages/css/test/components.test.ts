@@ -200,7 +200,7 @@ describe('field', () => {
   });
 
   test('in forced colors, the select gets its native arrow back', () => {
-    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
     assert.match(forced, /\.pastel-select \{[^}]*appearance: auto/);
     assert.match(forced, /\.pastel-select \{[^}]*background-image: none/);
   });
@@ -346,7 +346,7 @@ describe('choice', () => {
   });
 
   test('in forced colors, a checked control stays visible', () => {
-    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
     assert.match(forced, /forced-color-adjust: none/);
     assert.match(forced, /background-color: CanvasText/);
     assert.match(forced, /border-color: Highlight/);
