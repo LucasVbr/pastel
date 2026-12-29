@@ -1,5 +1,21 @@
 # @lucasvbr/pastel-svelte
 
+## 0.6.0
+
+### Minor Changes
+
+- d6f8566: Add the dialog: `pastel-dialog` styles a native `<dialog>` opened with `showModal()`, with a title, a scrolling body, a row of actions and a dimmed page behind. In Svelte, `<Dialog title bind:open dismissible onclose actions>` closes with Escape, its × or a `<form method="dialog">`, and only closes on a click behind when `dismissible`.
+- c7aeb94: Add the menu: `pastel-menu` styles a popover of actions, with `pastel-menu__item` (and `--danger`) and `pastel-menu__separator`; `pastel-anchor`, `pastel-menu--anchored` and `--pastel-anchor` place it under its button where the browser supports anchor positioning. In Svelte, `<Menu label>` with `<MenuItem>` and `<MenuSeparator>` handles the keyboard, gives focus back and stays inside the window.
+- c909832: Toasts stay usable over a dialog: while a `Dialog` is open, it shows the toasts itself (a modal makes the rest of the page inert), and the page's `Toaster` holds them back with their time stopped. Also fixes `toast()` called from an effect, which made the effect run again and again.
+- a118bc0: Add the tooltip: `pastel-tooltip` styles a short label in a manual popover, placed above its element with `pastel-tooltip--anchored` where the browser supports anchor positioning. In Svelte, `<Tooltip text placement>` shows it on hover (after a short pause) and on focus, hides it on Escape without closing a dialog around it, and keeps it inside the window.
+
+### Patch Changes
+
+- Updated dependencies [d6f8566]
+- Updated dependencies [c7aeb94]
+- Updated dependencies [a118bc0]
+  - @lucasvbr/pastel-css@0.5.0
+
 ## 0.5.0
 
 ### Minor Changes
