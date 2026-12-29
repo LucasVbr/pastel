@@ -828,7 +828,10 @@ describe('tabs', () => {
   test('in forced colors, the chosen tab keeps its line', () => {
     assert.match(css, /@media \(forced-colors: active\)[\s\S]*border-bottom-color: Highlight/);
     // Forced colors paint a transparent border too: the other tabs hide theirs in the background.
-    assert.match(css, /@media \(forced-colors: active\)[\s\S]*\.pastel-tabs__tab \{\s*border-bottom-color: Canvas;/);
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*\.pastel-tabs__tab \{\s*border-bottom-color: Canvas;/,
+    );
   });
 });
 
