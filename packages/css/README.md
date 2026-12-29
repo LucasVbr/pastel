@@ -105,6 +105,12 @@ when the system asks for reduced motion):
       <progress class="pastel-progress" id="upload" max="100" value="40">40%</progress>
     </div>
 
+Toast: `pastel-toaster` holds the toasts in the bottom corner, in two regions
+there from the start (a `role="status"` one and a `role="alert"` one for
+errors). A toast is an alert with `pastel-toast` (`toast.css` needs
+`alert.css`); showing, timing and announcing them is up to your script, or use
+the Svelte `Toaster`.
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

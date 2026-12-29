@@ -35,7 +35,12 @@
 
 <FieldFrame {id} {hint}>
   <label class="pastel-label" for={id}>{label}</label>
-  <progress {...rest} {...a11y} {id} class={['pastel-progress', className]} {max} {value}>
-    {percent}
-  </progress>
+  <!-- Two elements: setting value back to undefined on a <progress> writes 0, not indeterminate. -->
+  {#if value === undefined}
+    <progress {...rest} {...a11y} {id} class={['pastel-progress', className]} {max}></progress>
+  {:else}
+    <progress {...rest} {...a11y} {id} class={['pastel-progress', className]} {max} {value}>
+      {percent}
+    </progress>
+  {/if}
 </FieldFrame>

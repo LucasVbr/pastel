@@ -27,6 +27,14 @@ describe('Progress', () => {
     expect(bar().textContent).toBe('');
   });
 
+  test('goes back to indeterminate when the value is taken away', async () => {
+    const {rerender} = render(Progress, {label: 'Upload', value: 40});
+    await rerender({label: 'Upload', value: undefined});
+    expect(bar().hasAttribute('value')).toBe(false);
+    expect(bar().matches(':indeterminate')).toBe(true);
+    expect(bar().textContent).toBe('');
+  });
+
   test('the fallback text is a rounded percentage', () => {
     render(Progress, {label: 'Upload', value: 1, max: 3});
     expect(bar().textContent).toBe('33%');

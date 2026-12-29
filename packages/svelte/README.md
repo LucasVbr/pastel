@@ -102,7 +102,8 @@ checkbox with `role="switch"`; bind `checked`. It takes `hint` and `error`:
 ```
 
 `Alert`: a message in a `tone` (`info`, `success`, `warning` or `danger`) with
-an optional `title` and `icon` snippet. `live` announces it when it appears.
+an optional `title` and `icon` snippet. `live` gives it a live role; only a
+`danger` is reliably announced that way, so prefer a toast for the others.
 `dismissible` adds a close button (`dismissLabel`); closing sets the bindable
 `open` to `false` and calls `ondismiss`:
 
@@ -122,6 +123,19 @@ Leave `value` out while you cannot say how far along it is:
 
 ```svelte
 <Progress label="Upload" value={sent} max={files.length} />
+```
+
+Toasts: put `<Toaster />` once in your layout, then call `toast()` anywhere. A
+toast lasts 5 seconds (`duration`), a `danger` stays until closed, and the
+countdown stops while the pointer or focus is on them. `toast()` does nothing
+during server rendering:
+
+```ts
+import {dismissToast, toast} from '@lucasvbr/pastel-svelte';
+
+toast.success('Invitation sent.');
+const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
+dismissToast(id);
 ```
 
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:

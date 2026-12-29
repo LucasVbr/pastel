@@ -6,7 +6,7 @@ import * as SpinnerStories from './Spinner.stories.svelte';
 
 # Spinner
 
-A ring that turns while something loads and you cannot say how long it will take; when you can, prefer a [Progress](?path=/docs/components-progress--docs) bar. It is a status named "Loading" (change it with `label`), so screen readers say it once. When the system asks for reduced motion, it pulses slowly instead of turning.
+A ring that turns while something loads and you cannot say how long it will take; when you can, prefer a [Progress](?path=/docs/components-progress--docs) bar. It is a status named "Loading" (change it with `label`): a screen reader finds it when it reads the page, but does not announce it when it appears. To say that a wait starts or ends, use a [toast](?path=/docs/components-toast--docs) or text in a region that is already in the page. When the system asks for reduced motion, it pulses slowly instead of turning.
 
 <Canvas of={SpinnerStories.Playground} />
 <Controls of={SpinnerStories.Playground} />
