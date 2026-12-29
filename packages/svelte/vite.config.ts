@@ -21,6 +21,7 @@ export default defineConfig({
       {
         // Modals, popovers, focus and layout: what jsdom does not have.
         extends: true,
+        resolve: {conditions: ['browser']},
         test: {
           name: 'browser',
           setupFiles: ['@testing-library/svelte/vitest'],
