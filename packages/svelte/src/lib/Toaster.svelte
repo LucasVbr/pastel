@@ -91,6 +91,12 @@
     focused = to instanceof Node && !!section?.contains(to);
   }
 
+  // The toaster lets the pointer through to the page: follow it over the toasts.
+  function onpointerout(event: PointerEvent) {
+    const to = event.relatedTarget;
+    hovered = to instanceof Node && !!section?.contains(to);
+  }
+
   function onkeydown(event: KeyboardEvent) {
     if (event.key !== 'Escape' || !(event.target instanceof Element)) return;
     const id = event.target.closest<HTMLElement>('[data-toast]')?.dataset.toast;
@@ -117,8 +123,8 @@
   bind:this={section}
   class={['pastel-toaster', className]}
   aria-label={label}
-  onpointerenter={() => (hovered = true)}
-  onpointerleave={() => (hovered = false)}
+  onpointerover={() => (hovered = true)}
+  {onpointerout}
   {onfocusin}
   {onfocusout}
   {onkeydown}

@@ -14,6 +14,10 @@ const advance = (ms: number) => {
   flushSync();
 };
 const section = () => screen.getByRole('region', {name: 'Notifications'});
+// The toaster lets the pointer through: only the toasts themselves are hovered.
+const hover = (toast: Element) => fireEvent.pointerOver(toast);
+const leave = (toast: Element) => fireEvent.pointerOut(toast, {relatedTarget: document.body});
+const shown = () => section().querySelector('.pastel-toast') as HTMLElement;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -69,14 +73,26 @@ describe('Toaster', () => {
     render(Toaster);
     show(() => toast('Saved.'));
     advance(3000);
-    await fireEvent.pointerEnter(section());
+    await hover(shown());
     advance(10_000);
     expect(screen.queryByText('Saved.')).not.toBeNull();
-    await fireEvent.pointerLeave(section());
+    await leave(shown());
     advance(1999);
     expect(screen.queryByText('Saved.')).not.toBeNull();
     advance(1);
     expect(screen.queryByText('Saved.')).toBeNull();
+  });
+
+  test('moving from one toast to another stays paused', async () => {
+    render(Toaster);
+    show(() => toast('First.'));
+    show(() => toast('Second.'));
+    const [one, two] = section().querySelectorAll('.pastel-toast');
+    await hover(one);
+    await fireEvent.pointerOut(one, {relatedTarget: two});
+    await hover(two);
+    advance(10_000);
+    expect(screen.queryByText('First.')).not.toBeNull();
   });
 
   test('pauses while focus is inside', async () => {
@@ -92,12 +108,12 @@ describe('Toaster', () => {
     render(Toaster);
     const first = show(() => toast('First.'));
     show(() => toast('Second.'));
-    await fireEvent.pointerEnter(section());
+    await hover(shown());
     dismissToast(first);
     flushSync();
     // Only the toast still shown gets its timer back, for the 5 seconds it had left.
     const timeout = vi.spyOn(globalThis, 'setTimeout');
-    await fireEvent.pointerLeave(section());
+    await leave(shown());
     expect(timeout.mock.calls.filter(([, delay]) => delay === 5000)).toHaveLength(1);
     advance(5000);
     expect(screen.queryByText('Second.')).toBeNull();
