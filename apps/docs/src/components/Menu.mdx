@@ -35,6 +35,19 @@ With `icon`, the button shows only the `trigger` snippet, and `label` becomes it
 
 <Canvas of={MenuStories.Icon} />
 
+The `Menu` passes other attributes to its button, so a [Tooltip](?path=/docs/components-tooltip--docs) can name what an icon menu does:
+
+```svelte
+<Tooltip text="More actions">
+  {#snippet children(target)}
+    <Menu label="More actions" icon {...target}>
+      {#snippet trigger()}<MoreIcon />{/snippet}
+      <MenuItem onclick={rename}>Rename</MenuItem>
+    </Menu>
+  {/snippet}
+</Tooltip>
+```
+
 ## A dangerous action
 
 `tone="danger"` colors an item that cannot be undone; a separator sets it apart. Ask for confirmation in a [Dialog](?path=/docs/components-dialog--docs) before you act.

@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/svelte';
 import {userEvent} from 'vitest/browser';
 import {describe, expect, test, vi} from 'vitest';
+import Dialog from '../src/lib/Dialog.svelte';
 import OpenDialog from './OpenDialog.svelte';
 
 const dialog = () => document.querySelector('dialog') as HTMLDialogElement;
@@ -41,11 +42,12 @@ describe('Dialog in a browser', () => {
   });
 
   test('a form with method="dialog" closes it and calls onclose', async () => {
-    const {onclose} = await opened();
+    const {onclose, opener} = await opened();
     await userEvent.click(screen.getByRole('button', {name: 'Cancel'}));
     await closed();
     await vi.waitFor(() => expect(onclose).toHaveBeenCalledOnce());
     expect(state()).toBe('open=false');
+    expect(document.activeElement).toBe(opener);
   });
 
   test('a click on the backdrop does not close it by default', async () => {
@@ -57,12 +59,13 @@ describe('Dialog in a browser', () => {
   });
 
   test('a click on the backdrop closes a dismissible dialog, a click inside does not', async () => {
-    const {onclose} = await opened({dismissible: true});
+    const {onclose, opener} = await opened({dismissible: true});
     await userEvent.click(screen.getByText('This cannot be undone.'));
     expect(dialog().open).toBe(true);
     await userEvent.click(document.body, {position: {x: 2, y: 2}});
     await closed();
     await vi.waitFor(() => expect(onclose).toHaveBeenCalledOnce());
+    expect(document.activeElement).toBe(opener);
   });
 
   test('the app closing it does not call onclose', async () => {
@@ -84,5 +87,13 @@ describe('Dialog in a browser', () => {
     dialog().dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: 2, clientY: 2}));
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(dialog().open).toBe(true);
+  });
+
+  test('an onclick of its own is still called', async () => {
+    const onclick = vi.fn();
+    render(Dialog, {title: 'Hello', open: true, onclick});
+    await vi.waitFor(() => expect(dialog().open).toBe(true));
+    await userEvent.click(screen.getByText('Hello'));
+    expect(onclick).toHaveBeenCalledOnce();
   });
 });
