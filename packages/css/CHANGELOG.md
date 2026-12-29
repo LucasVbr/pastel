@@ -1,5 +1,19 @@
 # @lucasvbr/pastel-css
 
+## 0.6.0
+
+### Minor Changes
+
+- d31980c: Add the breadcrumb and the pagination. `pastel-breadcrumb` shows the pages above the current one, with drawn slashes that are not read. `pastel-pagination` lines up links to the pages, marks the current one and dims Previous or Next at an end. In Svelte, `<Breadcrumb items>` and `<Pagination page count href>`, which always shows seven items past seven pages so the bar keeps its width.
+- a699c16: Add the link and the separator. `pastel-link` underlines a text link in the accent color (`--muted` in the text color) and can mark a link that opens in a new tab. `pastel-separator` draws a line between two parts, vertical or with a short label such as "or". In Svelte, `<Link href muted external>` and `<Separator orientation label>`; `MenuSeparator` now also has `pastel-separator`.
+- 4887e38: Add the list. `pastel-list` lines up rows of the same kind, with a title, a description, and room before and after for an avatar, a badge or a button; a row can be one link. In Svelte, `<List>` and `<ListItem title description href start end>`.
+- 797fb17: Add the table. `pastel-table` styles a table in small text with thin lines, a caption above it, numbers lined up at the end with `pastel-table__num`, and a compact variant; `pastel-table-scroll` scrolls a wide table sideways instead of widening the page. In Svelte, `<Table caption compact>` around your rows.
+- 7990651: Add the tabs. `pastel-tabs` styles a row of tabs over the panel of the chosen one, and scrolls the row when it is long. In Svelte, `<Tabs bind:value>`, `<TabList label>`, `<Tab value disabled>` and `<TabPanel value>`: the arrow keys, Home and End choose a tab (reversed right to left), and without a value the first tab that can be chosen is, also on the server.
+
+### Patch Changes
+
+- 7ce7302: Overlay fixes. `Menu` passes other attributes to its button, so a `Tooltip` can go on an icon menu. A `Tooltip` shows again when focus comes back to its element as a menu or dialog closes, instead of throwing. `Dialog` calls an `onclick` of its own. Toasts no longer show inside the dialog's box while it opens.
+
 ## 0.5.0
 
 ### Minor Changes
