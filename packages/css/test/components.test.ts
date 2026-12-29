@@ -910,6 +910,64 @@ describe('pagination', () => {
   });
 });
 
+describe('list', () => {
+  let css = '';
+  before(async () => {
+    css = await read('list.css');
+  });
+
+  test('a list has no bullets, and a line between its rows', () => {
+    const list = rules(css, '.pastel-list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /margin: 0/);
+    assert.match(list, /padding: 0/);
+    assert.match(
+      rules(css, '.pastel-list__item + .pastel-list__item'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+  });
+
+  test('a row puts its start, its text and its end side by side', () => {
+    // Flex, not a grid: a row without a start or an end leaves no empty gap.
+    const row = rules(css, '.pastel-list__row');
+    assert.match(row, /display: flex/);
+    assert.match(row, /align-items: center/);
+    assert.match(row, /gap: var\(--pastel-space-3\)/);
+    assert.match(row, /padding: var\(--pastel-space-3\)/);
+    const content = rules(css, '.pastel-list__content');
+    assert.match(content, /flex: 1/);
+    assert.match(content, /min-width: 0/);
+    assert.match(rules(css, '.pastel-list__end'), /flex: none/);
+    assert.match(rules(css, '.pastel-list__start'), /flex: none/);
+  });
+
+  test('a title, and a smaller muted description', () => {
+    const title = rules(css, '.pastel-list__title');
+    assert.match(title, /color: var\(--pastel-ink\)/);
+    assert.match(title, /margin: 0/);
+    const description = rules(css, '.pastel-list__description');
+    assert.match(description, /color: var\(--pastel-ink-muted\)/);
+    assert.match(description, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('a row that is a link fills the row and lights up', () => {
+    const link = rules(css, '.pastel-list__link');
+    assert.match(link, /color: inherit/);
+    assert.match(link, /text-decoration: none/);
+    assert.match(rules(css, '.pastel-list__link:hover'), /background: var\(--pastel-accent-soft\)/);
+    const focus = rules(css, '.pastel-list__link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: calc\(var\(--pastel-border-width-focus\) \* -1\)/);
+  });
+
+  test('in forced colors, a hovered row keeps an outline', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*\.pastel-list__link:hover[\s\S]*Highlight/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

@@ -160,6 +160,12 @@ current page has `aria-current="page"`, "…" is a `pastel-pagination__gap`
 with `aria-hidden="true"`, and Previous or Next at an end has no `href` and
 `aria-disabled="true"`.
 
+List: `<ul class="pastel-list">` of `pastel-list__item`; each holds a
+`pastel-list__row` (a `<div>`, or an `<a>` with `pastel-list__link` to make
+the whole row a link) with an optional `pastel-list__start`, a
+`pastel-list__content` (`pastel-list__title`, `pastel-list__description`) and
+an optional `pastel-list__end`.
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same
