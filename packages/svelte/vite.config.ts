@@ -15,7 +15,17 @@ export default defineConfig({
           setupFiles: ['@testing-library/svelte/vitest'],
           environment: 'jsdom',
           include: ['test/**/*.test.ts'],
-          exclude: ['test/**/*.browser.test.ts'],
+          exclude: ['test/**/*.browser.test.ts', 'test/**/*.server.test.ts'],
+        },
+      },
+      {
+        // Server rendering, with Svelte's server build: no svelteTesting() here.
+        extends: false,
+        plugins: [svelte()],
+        test: {
+          name: 'server',
+          environment: 'node',
+          include: ['test/**/*.server.test.ts'],
         },
       },
       {

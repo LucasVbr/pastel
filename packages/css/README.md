@@ -144,6 +144,11 @@ Separator: `pastel-separator` on an `<hr>`; `pastel-separator--vertical` on
 `<div role="separator" aria-orientation="vertical">`; `pastel-separator--label`
 on `<div role="separator">` with a short word such as "or".
 
+Tabs: `pastel-tabs` around a `pastel-tabs__list` (`role="tablist"`) of
+`pastel-tabs__tab` buttons (`role="tab"`, `aria-selected`, `aria-controls`)
+and their `pastel-tabs__panel` (`role="tabpanel"`, `hidden` when not chosen).
+Choosing a tab, and the arrow keys, are up to your script.
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same

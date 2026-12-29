@@ -169,6 +169,21 @@ an arrow and a hint for screen readers (`externalLabel`).
 `Separator`: an `<hr>`, or `orientation="vertical"`, or a `label` such as "or"
 between two lines.
 
+`Tabs`: `Tabs` holds the chosen tab (`bind:value`), `TabList` names the row,
+and each `Tab` goes with the `TabPanel` of the same `value`. The arrow keys,
+Home and End move between tabs:
+
+```svelte
+<Tabs bind:value>
+  <TabList label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="security">Security</Tab>
+  </TabList>
+  <TabPanel value="profile">…</TabPanel>
+  <TabPanel value="security">…</TabPanel>
+</Tabs>
+```
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:

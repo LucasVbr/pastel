@@ -383,3 +383,34 @@ export function separatorHtml({
   }
   return '<hr class="pastel-separator">';
 }
+
+/**
+ * Tabs: each tab names its panel, and only the chosen tab is in the tab order.
+ * The arrow keys are up to your script.
+ */
+export function tabsHtml({
+  id,
+  label,
+  tabs,
+  selected = 0,
+}: {
+  id: string;
+  label: string;
+  tabs: {value: string; label: string; panel: string; disabled?: boolean}[];
+  selected?: number;
+}): string {
+  const buttons = tabs.map(({value, label: text, disabled}, index) => {
+    const chosen = index === selected;
+    return `    <button type="button" class="pastel-tabs__tab" role="tab" id="${id}-tab-${value}" aria-selected="${chosen}" aria-controls="${id}-panel-${value}" tabindex="${chosen ? 0 : -1}"${disabled ? ' disabled' : ''}>${text}</button>`;
+  });
+  const panels = tabs.map(
+    ({value, panel}, index) =>
+      `  <div class="pastel-tabs__panel" role="tabpanel" id="${id}-panel-${value}" aria-labelledby="${id}-tab-${value}" tabindex="0"${index === selected ? '' : ' hidden'}>${panel}</div>`,
+  );
+  return `<div class="pastel-tabs">
+  <div class="pastel-tabs__list" role="tablist" aria-label="${label}">
+${buttons.join('\n')}
+  </div>
+${panels.join('\n')}
+</div>`;
+}
