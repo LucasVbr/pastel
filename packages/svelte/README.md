@@ -63,6 +63,17 @@ input and the message.
 <Textarea label="Message" bind:value={message} rows={5} />
 ```
 
+`Select` is a native `<select>` with a Pastel arrow: put the `<option>`
+elements inside, and bind the chosen value. It takes `hint`, `error` and `size`
+like `Field`:
+
+```svelte
+<Select label="Fruit" bind:value={fruit}>
+  <option value="apple">Apple</option>
+  <option value="pear">Pear</option>
+</Select>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

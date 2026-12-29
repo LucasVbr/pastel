@@ -167,6 +167,38 @@ describe('field', () => {
     }
   });
 
+  test('select looks like an input, with room for its arrow', () => {
+    const select = rules(css, '.pastel-select');
+    assert.match(select, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(select, /appearance: none/);
+    assert.match(select, /padding-inline-end: calc\(/);
+    assert.match(select, /min-height: var\(--pastel-control-md\)/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-select--${size}`),
+        new RegExp(`min-height: var\\(--pastel-control-${size}\\)`),
+        size,
+      );
+    }
+    assert.match(
+      rules(css, ".pastel-select[aria-invalid='true']"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+    assert.match(rules(css, '.pastel-select:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, '.pastel-select:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
+
+  test('the select arrow follows the text color', () => {
+    assert.match(rules(css, '.pastel-select'), /currentColor/);
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+
   test('textarea looks like an input and grows vertically', () => {
     assert.match(rules(css, '.pastel-textarea'), /border-radius: var\(--pastel-radius-field\)/);
     assert.match(rules(css, '.pastel-textarea'), /resize: vertical/);

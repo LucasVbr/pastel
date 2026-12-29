@@ -41,6 +41,14 @@ heights tall and grows vertically. It has its own `--sm` and `--lg`:
 
     <textarea class="pastel-textarea" id="message" rows="5"></textarea>
 
+Select: a native `<select>` with `pastel-select`, which draws the arrow in the
+text color. It has its own `--sm` and `--lg`:
+
+    <select class="pastel-select" id="fruit">
+      <option>Apple</option>
+      <option>Pear</option>
+    </select>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

@@ -24,6 +24,8 @@ type FieldArgs = {
   value?: string;
 } & Messages;
 type TextareaArgs = FieldArgs & {rows?: number};
+/** Each option's value is its text. */
+type SelectArgs = FieldArgs & {options: string[]};
 
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
@@ -121,6 +123,28 @@ export function textareaHtml({
   return frame(
     id,
     `<label class="pastel-label" for="${id}">${label}</label>\n  <textarea ${attributes.join(' ')}>${value}</textarea>`,
+    messages,
+  );
+}
+
+export function selectHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value,
+  options,
+  ...messages
+}: SelectArgs): string {
+  const css = classes('pastel-select', size !== 'md' && `pastel-select--${size}`);
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
+  if (disabled) attributes.push('disabled');
+  const items = options
+    .map((option) => `\n    <option${option === value ? ' selected' : ''}>${option}</option>`)
+    .join('');
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <select ${attributes.join(' ')}>${items}\n  </select>`,
     messages,
   );
 }
