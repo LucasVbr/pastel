@@ -21,7 +21,7 @@ describe('Link', () => {
 
   test('external opens in a new tab and says so to assistive tech only', () => {
     render(Link, {href: 'https://svelte.dev', external: true, children: text('Svelte')});
-    const link = screen.getByRole('link', {name: 'Svelte (opens in a new tab)'});
+    const link = screen.getByRole('link', {name: /^Svelte\s\(opens in a new tab\)$/});
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     expect(link.querySelector('.pastel-link__hint')?.textContent).toBe('(opens in a new tab)');
@@ -37,7 +37,7 @@ describe('Link', () => {
       externalLabel: '(nouvel onglet)',
       children: text('Svelte'),
     });
-    expect(screen.getByRole('link', {name: 'Svelte (nouvel onglet)'})).toBeTruthy();
+    expect(screen.getByRole('link', {name: /^Svelte\s\(nouvel onglet\)$/})).toBeTruthy();
   });
 
   test('keeps Pastel classes and forwards attributes', () => {

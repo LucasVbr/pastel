@@ -32,7 +32,7 @@
   target={external ? '_blank' : rest.target}
   rel={external ? 'noopener noreferrer' : rest.rel}
 >
-  {@render children()}{#if external}{' '}<svg
+  {@render children()}{#if external}&nbsp;<svg
       class="pastel-link__external"
       viewBox="0 0 16 16"
       fill="none"

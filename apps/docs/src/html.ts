@@ -365,7 +365,7 @@ export function linkHtml({
 }): string {
   const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
   const after = external
-    ? ` ${externalArrow}<span class="pastel-link__hint">(opens in a new tab)</span>`
+    ? `&nbsp;${externalArrow}<span class="pastel-link__hint">(opens in a new tab)</span>`
     : '';
   return `<a class="${classes('pastel-link', muted && 'pastel-link--muted')}" href="${href}"${target}>${text}${after}</a>`;
 }
