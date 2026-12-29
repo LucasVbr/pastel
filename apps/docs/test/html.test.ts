@@ -1,27 +1,37 @@
 import {
+  Alert,
   Avatar,
   Badge,
   Button,
   Card,
   Checkbox,
   Field,
+  Progress,
+  Spinner,
   Switch,
   Textarea,
+  Toaster,
+  dismissToast,
+  toast,
 } from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
-import {createRawSnippet} from 'svelte';
+import {createRawSnippet, flushSync} from 'svelte';
 import {describe, expect, test} from 'vitest';
 import {
+  alertHtml,
   avatarHtml,
   badgeHtml,
   buttonHtml,
   cardHtml,
   checkboxHtml,
   fieldHtml,
+  progressHtml,
   radioGroupHtml,
   selectHtml,
+  spinnerHtml,
   switchHtml,
   textareaHtml,
+  toastHtml,
 } from '../src/html.ts';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
@@ -48,6 +58,9 @@ function canonical(root: ParentNode): string {
       if (control && el.value) attributes.push(`value="${el.value}"`);
       if (el instanceof HTMLInputElement && el.checked) attributes.push('checked');
       if (el instanceof HTMLOptionElement) attributes.push(`value="${el.value}"`);
+      if (el instanceof HTMLProgressElement) {
+        attributes.push(el.position === -1 ? 'indeterminate' : `value="${el.value}"`);
+      }
       const inner =
         el instanceof HTMLTextAreaElement ? '' : canonical(el) || (el.textContent ?? '').trim();
       return `<${el.localName} ${attributes.join(' ')}>${inner}</${el.localName}>`;
@@ -211,6 +224,58 @@ describe('switchHtml', () => {
   });
 });
 
+describe('alertHtml', () => {
+  test.each([
+    {text: 'Your changes are saved.'},
+    {tone: 'danger', title: 'Payment declined', text: 'Your card has expired.'},
+    {tone: 'warning', live: true, text: 'Your session ends in 5 minutes.'},
+    {tone: 'success', dismissible: true, text: 'Invitation sent.'},
+  ] as const)('matches Alert %o', ({text: content, ...args}) => {
+    const {container} = render(Alert, {...args, children: text(content)});
+    same(alertHtml({...args, text: content}), container);
+  });
+});
+
+describe('spinnerHtml', () => {
+  test.each([{}, {size: 'sm'}, {label: 'Sending', size: 'lg'}, {label: ''}] as const)(
+    'matches Spinner %o',
+    (args) => {
+      const {container} = render(Spinner, args);
+      same(spinnerHtml(args), container);
+    },
+  );
+});
+
+describe('progressHtml', () => {
+  test.each([
+    {label: 'Upload', id: 'upload', value: 40},
+    {label: 'Steps', id: 'steps', value: 2, max: 5, hint: '2 of 5 steps.'},
+    {label: 'Upload', id: 'upload'},
+  ] as const)('matches Progress %o', (args) => {
+    const {container} = render(Progress, args);
+    same(progressHtml(args), container);
+  });
+});
+
+describe('toastHtml', () => {
+  test.each([
+    {text: 'Saved.'},
+    {tone: 'danger', title: 'Payment declined', text: 'Your card has expired.'},
+  ] as const)('matches a toast of the Toaster %o', ({tone, title, text: message}) => {
+    dismissToast();
+    const {container} = render(Toaster);
+    (tone ? toast[tone] : toast)(message, {title});
+    flushSync();
+    // data-toast is the Toaster's own bookkeeping, not something to write by hand.
+    const shown = document.createElement('div');
+    const item = container.querySelector('.pastel-toast')?.cloneNode(true) as HTMLElement;
+    item.removeAttribute('data-toast');
+    shown.append(item);
+    same(toastHtml({tone, title, text: message}), shown);
+    dismissToast();
+  });
+});
+
 describe('canonical', () => {
   test('tells apart a different textarea text, chosen option and checked state', () => {
     const differs = (a: string, b: string) =>
@@ -221,5 +286,15 @@ describe('canonical', () => {
       '<select><option>a</option><option>b</option></select>',
     );
     differs('<input type="checkbox" checked>', '<input type="checkbox">');
+  });
+
+  test('tells apart a different progress value, and a bar without one', () => {
+    const differs = (a: string, b: string) =>
+      expect(canonical(parsed(a))).not.toBe(canonical(parsed(b)));
+    differs(
+      '<progress max="100" value="40"></progress>',
+      '<progress max="100" value="50"></progress>',
+    );
+    differs('<progress max="100" value="0"></progress>', '<progress max="100"></progress>');
   });
 });

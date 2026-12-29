@@ -79,6 +79,38 @@ for reduced motion:
       <input class="pastel-switch" type="checkbox" role="switch"> Dark mode
     </label>
 
+Alert: `pastel-alert`, with `--success`, `--warning` or `--danger` (info is
+the default). A thick bar and the title take the tone's color. Add
+`role="status"` (or `role="alert"` for a danger) only when it appears after
+something the person did:
+
+    <div class="pastel-alert pastel-alert--danger">
+      <div class="pastel-alert__content">
+        <p class="pastel-alert__title">Payment declined</p>
+        <div class="pastel-alert__body">Your card has expired.</div>
+      </div>
+    </div>
+
+Spinner: `pastel-spinner`, a turning ring (it pulses instead when the system
+asks for reduced motion), with `--sm` or `--lg`. Name it:
+
+    <span class="pastel-spinner" role="status" aria-label="Loading"></span>
+
+Progress: `pastel-progress` on a native `<progress>`, a thin track with its
+value in the accent. Without `value`, a band slides along it (it pulses instead
+when the system asks for reduced motion):
+
+    <div class="pastel-field">
+      <label class="pastel-label" for="upload">Upload</label>
+      <progress class="pastel-progress" id="upload" max="100" value="40">40%</progress>
+    </div>
+
+Toast: `pastel-toaster` holds the toasts in the bottom corner, in two regions
+there from the start (a `role="status"` one and a `role="alert"` one for
+errors). A toast is an alert with `pastel-toast` (`toast.css` needs
+`alert.css`); showing, timing and announcing them is up to your script, or use
+the Svelte `Toaster`.
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

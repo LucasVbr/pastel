@@ -34,6 +34,13 @@ type RadioGroupArgs = {
   value?: string;
   disabled?: boolean;
 } & Messages;
+type AlertArgs = {
+  tone?: 'info' | 'success' | 'warning' | 'danger';
+  title?: string;
+  live?: boolean;
+  dismissible?: boolean;
+  text: string;
+};
 /** Each option's value is its text. */
 type SelectArgs = FieldArgs & {options: string[]};
 
@@ -216,4 +223,76 @@ export function switchHtml({label, id, checked, disabled, ...messages}: CheckArg
     `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
     messages,
   );
+}
+
+/** The × icon of alerts and toasts. */
+export const closeIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
+
+export function closeButtonHtml(label = 'Dismiss'): string {
+  return buttonHtml({size: 'sm', icon: true, label, text: closeIcon});
+}
+
+export function alertHtml({tone = 'info', title, live, dismissible, text}: AlertArgs): string {
+  const css = classes('pastel-alert', tone !== 'info' && `pastel-alert--${tone}`);
+  const role = live ? ` role="${tone === 'danger' ? 'alert' : 'status'}"` : '';
+  const heading = title ? `\n    <p class="pastel-alert__title">${title}</p>` : '';
+  const close = dismissible ? `\n  ${closeButtonHtml()}` : '';
+  return `<div class="${css}"${role}>\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>${close}\n</div>`;
+}
+
+export function spinnerHtml({
+  label = 'Loading',
+  size = 'md',
+}: {
+  label?: string;
+  size?: Size;
+}): string {
+  const css = classes('pastel-spinner', size !== 'md' && `pastel-spinner--${size}`);
+  const name = label ? `role="status" aria-label="${label}"` : 'aria-hidden="true"';
+  return `<span class="${css}" ${name}></span>`;
+}
+
+export function progressHtml({
+  label,
+  id,
+  value,
+  max = 100,
+  hint,
+}: {
+  label: string;
+  id: string;
+  value?: number;
+  max?: number;
+  hint?: string;
+}): string {
+  const attributes = [
+    'class="pastel-progress"',
+    `id="${id}"`,
+    `max="${max}"`,
+    ...messageAttributes(id, {hint}),
+  ];
+  if (value !== undefined) attributes.push(`value="${value}"`);
+  const percent =
+    value === undefined ? '' : `${Math.min(100, Math.max(0, Math.round((value / max) * 100)))}%`;
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <progress ${attributes.join(' ')}>${percent}</progress>`,
+    {hint},
+  );
+}
+
+/** One toast as the Toaster shows it: an alert with a close button. */
+export function toastHtml({
+  tone = 'info',
+  title,
+  text,
+}: {
+  tone?: 'info' | 'success' | 'warning' | 'danger';
+  title?: string;
+  text: string;
+}): string {
+  const css = classes('pastel-alert', tone !== 'info' && `pastel-alert--${tone}`, 'pastel-toast');
+  const heading = title ? `\n    <p class="pastel-alert__title">${title}</p>` : '';
+  return `<div class="${css}">\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>\n  ${closeButtonHtml()}\n</div>`;
 }

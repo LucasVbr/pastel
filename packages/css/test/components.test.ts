@@ -365,6 +365,193 @@ describe('choice', () => {
   });
 });
 
+describe('alert', () => {
+  let css = '';
+  before(async () => {
+    css = await read('alert.css');
+  });
+
+  test('an alert is a row with a thick bar in its tone', () => {
+    const alert = rules(css, '.pastel-alert');
+    assert.match(alert, /display: flex/);
+    assert.match(alert, /--pastel-alert-tone: var\(--pastel-accent\)/);
+    assert.match(
+      alert,
+      /border-inline-start: calc\(var\(--pastel-border-width-focus\) \* 2\) solid var\(--pastel-alert-tone\)/,
+    );
+    assert.match(alert, /background: var\(--pastel-surface\)/);
+    assert.match(alert, /border-radius: var\(--pastel-radius-field\)/);
+  });
+
+  test('each tone sets the tone color', () => {
+    for (const tone of ['success', 'warning', 'danger']) {
+      assert.match(
+        rules(css, `.pastel-alert--${tone}`),
+        new RegExp(`--pastel-alert-tone: var\\(--pastel-${tone}\\)`),
+        tone,
+      );
+    }
+  });
+
+  test('the title takes the tone color and the content can shrink', () => {
+    const title = rules(css, '.pastel-alert__title');
+    assert.match(title, /color: var\(--pastel-alert-tone\)/);
+    assert.match(title, /font-weight: 600/);
+    assert.match(rules(css, '.pastel-alert__content'), /min-width: 0/);
+    assert.match(rules(css, '.pastel-alert__icon'), /color: var\(--pastel-alert-tone\)/);
+  });
+
+  test('in forced colors, the bar stays visible', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-inline-start-color: CanvasText/,
+    );
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+});
+
+test('a button spaces out an icon or a spinner from its text', async () => {
+  assert.match(rules(await read('button.css'), '.pastel-button'), /gap: var\(--pastel-space-2\)/);
+});
+
+describe('spinner', () => {
+  let css = '';
+  before(async () => {
+    css = await read('spinner.css');
+  });
+
+  test('a spinner is a ring as big as half a control', () => {
+    const spinner = rules(css, '.pastel-spinner');
+    assert.match(spinner, /--pastel-spinner-size: calc\(var\(--pastel-control-md\) \* 0\.5\)/);
+    assert.match(spinner, /width: var\(--pastel-spinner-size\)/);
+    assert.match(spinner, /height: var\(--pastel-spinner-size\)/);
+    assert.match(spinner, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(spinner, /border-top-color: var\(--pastel-accent\)/);
+    assert.match(
+      spinner,
+      /border: var\(--pastel-border-width-focus\) solid var\(--pastel-accent-soft\)/,
+    );
+    assert.match(spinner, /animation: pastel-spin /);
+  });
+
+  test('sizes follow the control heights', () => {
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-spinner--${size}`),
+        new RegExp(`--pastel-spinner-size: calc\\(var\\(--pastel-control-${size}\\) \\* 0\\.5\\)`),
+      );
+    }
+  });
+
+  test('it turns, or pulses when the system asks for reduced motion', () => {
+    assert.match(css, /@keyframes pastel-spin \{[\s\S]*?rotate\(1turn\)/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-spinner \{\s*animation: pastel-pulse /,
+    );
+    assert.match(css, /@keyframes pastel-pulse \{[\s\S]*?opacity/);
+  });
+
+  test('in forced colors, the ring and its turning part stay visible', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText;[\s\S]*border-top-color: Highlight/,
+    );
+  });
+});
+
+describe('progress', () => {
+  let css = '';
+  before(async () => {
+    css = await read('progress.css');
+  });
+
+  test('a progress bar is a thin pill track', () => {
+    const bar = rules(css, '.pastel-progress');
+    assert.match(bar, /appearance: none/);
+    assert.match(bar, /width: 100%/);
+    assert.match(bar, /height: var\(--pastel-space-2\)/);
+    assert.match(bar, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(bar, /background: var\(--pastel-accent-soft\)/);
+  });
+
+  test('the value is drawn in the accent, one rule per engine', () => {
+    // An unknown pseudo-element would drop the whole selector list: keep them apart.
+    for (const pseudo of ['::-webkit-progress-value', '::-moz-progress-bar']) {
+      const rule = rules(css, `.pastel-progress${pseudo}`);
+      assert.match(rule, /background: var\(--pastel-accent\)/, pseudo);
+      assert.doesNotMatch(css, new RegExp(`,\\s*\\.pastel-progress${pseudo}`), pseudo);
+    }
+    assert.match(rules(css, '.pastel-progress::-webkit-progress-bar'), /background: transparent/);
+  });
+
+  test('an indeterminate bar slides, or pulses when the system asks for reduced motion', () => {
+    assert.match(rules(css, '.pastel-progress:indeterminate'), /animation: pastel-progress-slide /);
+    assert.match(css, /@keyframes pastel-progress-slide/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-progress:indeterminate \{\s*animation: pastel-pulse /,
+    );
+    assert.match(css, /@keyframes pastel-pulse/);
+  });
+
+  test('in forced colors, the track is outlined and the value highlighted', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border: var\(--pastel-border-width-default\) solid CanvasText[\s\S]*Highlight/,
+    );
+  });
+});
+
+describe('toast', () => {
+  let css = '';
+  before(async () => {
+    css = await read('toast.css');
+  });
+
+  test('the toaster is fixed in the bottom corner, toasts stacked', () => {
+    const toaster = rules(css, '.pastel-toaster');
+    assert.match(toaster, /position: fixed/);
+    assert.match(toaster, /inset-block-end: var\(--pastel-space-4\)/);
+    assert.match(toaster, /inset-inline-end: var\(--pastel-space-4\)/);
+    assert.match(toaster, /flex-direction: column/);
+    assert.match(
+      toaster,
+      /width: min\(calc\(100% - var\(--pastel-space-4\) \* 2\), calc\(var\(--pastel-space-12\) \* 8\)\)/,
+    );
+    const list = rules(css, '.pastel-toaster__list');
+    assert.match(list, /flex-direction: column/);
+  });
+
+  test('the live regions are never hidden, so they are watched before a toast comes', () => {
+    assert.doesNotMatch(css, /display: none/);
+  });
+
+  test('a toast floats above the page and slides in', () => {
+    const toast = rules(css, '.pastel-toast');
+    assert.match(toast, /box-shadow: /);
+    // The ink is light in the dark theme: a shadow in it would glow.
+    assert.match(toast, /box-shadow: [^;]*color-mix\(in srgb, black /);
+    assert.match(toast, /animation: pastel-toast-in /);
+    assert.match(css, /@keyframes pastel-toast-in/);
+  });
+
+  test('no motion when the system asks for less', () => {
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-toast \{\s*animation: none/,
+    );
+  });
+
+  test('a toast is an alert: it does not restyle the tones', () => {
+    assert.doesNotMatch(css, /--pastel-alert-tone/);
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

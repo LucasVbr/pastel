@@ -3,6 +3,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--pastel-space-2);
     box-sizing: border-box;
     min-height: var(--pastel-control-md);
     font: inherit;
