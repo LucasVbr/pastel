@@ -6,8 +6,14 @@ The components of Pastel https://github.com/LucasVbr/pastel, for Svelte 5.
 
     npm install @lucasvbr/pastel-svelte
 
-Importing the package loads the Pastel tokens and styles: there is no CSS to
-import yourself.
+The components draw with the Pastel tokens and styles, which the package does not load for you: import them once in your app's CSS, before any component. That way the order of your `@layer`s is yours, and the styles load only once.
+
+```css
+@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';
+```
+
+With Tailwind 4, use the layer order from the [css package](https://github.com/LucasVbr/pastel/tree/main/packages/css#with-tailwind-4).
 
 ## Components
 
@@ -50,5 +56,4 @@ other attributes to its element.
 ## Your own styles and Tailwind
 
 The styles come from [`@lucasvbr/pastel-css`](https://github.com/LucasVbr/pastel/tree/main/packages/css): see its README for
-overriding them and for the layer order to declare with Tailwind 4. Import your
-CSS before any Pastel component, so that your `@layer` order comes first.
+overriding them and for the layer order to declare with Tailwind 4.
