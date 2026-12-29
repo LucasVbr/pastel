@@ -2,7 +2,16 @@ import {Avatar, Badge, Button, Card, Field, Textarea} from '@lucasvbr/pastel-sve
 import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
-import {avatarHtml, badgeHtml, buttonHtml, cardHtml, fieldHtml, textareaHtml} from '../src/html.ts';
+import {
+  avatarHtml,
+  badgeHtml,
+  buttonHtml,
+  cardHtml,
+  fieldHtml,
+  selectHtml,
+  textareaHtml,
+} from '../src/html.ts';
+import FruitSelect from './FruitSelect.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -130,6 +139,20 @@ describe('textareaHtml', () => {
   ] as const)('matches Textarea %o', (args) => {
     const {container} = render(Textarea, args);
     same(textareaHtml(args), container);
+  });
+});
+
+describe('selectHtml', () => {
+  // A raw snippet keeps only its first element: the options come from a component.
+  const options = ['Apple', 'Pear', 'Plum'];
+  test.each([
+    {label: 'Fruit', id: 'fruit'},
+    {label: 'Fruit', id: 'fruit', value: 'Pear', size: 'sm'},
+    {label: 'Fruit', id: 'fruit', disabled: true, hint: 'Pick one.'},
+    {label: 'Fruit', id: 'fruit', value: 'Plum', error: 'Not in season.'},
+  ] as const)('matches Select %o', (args) => {
+    const {container} = render(FruitSelect, args);
+    same(selectHtml({...args, options}), container);
   });
 });
 
