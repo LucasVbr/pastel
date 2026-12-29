@@ -107,9 +107,7 @@ an optional `title` and `icon` snippet. `live` announces it when it appears.
 `open` to `false` and calls `ondismiss`:
 
 ```svelte
-<Alert tone="danger" title="Payment declined" dismissible bind:open>
-  Your card has expired.
-</Alert>
+<Alert tone="danger" title="Payment declined" dismissible bind:open>Your card has expired.</Alert>
 ```
 
 `Spinner`: a status named "Loading" (`label`), in `size` `sm`, `md` or `lg`.
