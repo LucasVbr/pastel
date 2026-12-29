@@ -105,3 +105,47 @@ describe('card', () => {
     assert.match(await read('card.css'), /\.pastel-card/);
   });
 });
+
+describe('avatar', () => {
+  let css = '';
+  before(async () => {
+    css = await read('avatar.css');
+  });
+
+  test('is medium by default, with small and large sizes', () => {
+    assert.match(css, /\.pastel-avatar \{[^}]*--pastel-avatar-size: var\(--pastel-control-md\)/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-avatar--${size} \\{[^}]*--pastel-avatar-size: var\\(--pastel-control-${size}\\)`,
+        ),
+        size,
+      );
+    }
+  });
+
+  test('takes its size from the variable', () => {
+    assert.match(css, /width: var\(--pastel-avatar-size\)/);
+    assert.match(css, /height: var\(--pastel-avatar-size\)/);
+  });
+
+  test('initials grow with the avatar', () => {
+    assert.match(css, /font-size: calc\(var\(--pastel-avatar-size\) \* [\d.]+\)/);
+  });
+
+  test('is a circle that keeps its content inside', () => {
+    assert.match(css, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(css, /overflow: hidden/);
+    assert.match(css, /white-space: nowrap/);
+  });
+
+  test('lines up with the text around it, with or without a picture', () => {
+    assert.match(css, /\.pastel-avatar \{[^}]*vertical-align: middle/);
+  });
+
+  test('the image fills the circle', () => {
+    assert.match(css, /\.pastel-avatar__image \{[^}]*object-fit: cover/);
+    assert.match(css, /\.pastel-avatar__image \{[^}]*width: 100%/);
+  });
+});

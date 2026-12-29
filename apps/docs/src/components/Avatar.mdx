@@ -1,0 +1,60 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {avatarHtml} from '../html.ts';
+import * as AvatarStories from './Avatar.stories.svelte';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A picture in a circle. Without `src`, or when the picture fails to load, the avatar shows `initials` instead, named by `alt` for assistive tech. An empty `alt` makes the avatar decorative.
+
+<Canvas of={AvatarStories.Playground} />
+<Controls of={AvatarStories.Playground} />
+
+**Show code** gives the Svelte version of what the controls set. Each example below also has its HTML.
+
+## Image
+
+<Canvas of={AvatarStories.Image} />
+<Source language="html" code={avatarHtml({src: '/me.png', alt: 'Lucas', initials: 'LV'})} />
+
+## Initials
+
+<Canvas of={AvatarStories.Initials} />
+<Source language="html" code={avatarHtml({alt: 'Lucas', initials: 'LV'})} />
+
+## Broken image
+
+The Svelte component switches to the initials when the picture fails, and tries again when `src` changes. In plain HTML, choose the image or the initials yourself.
+
+<Canvas of={AvatarStories.BrokenImage} />
+
+## Sizes
+
+`size` is `sm`, `md` (default) or `lg`, the heights of the buttons and fields: an avatar lines up with a control of the same size.
+
+<Canvas of={AvatarStories.Sizes} />
+<Source
+  language="html"
+  code={['sm', 'md', 'lg']
+    .map((size) => avatarHtml({alt: 'Lucas', initials: 'LV', size}))
+    .join('\n')}
+/>
+
+## Custom size
+
+For any other size, set `--pastel-avatar-size` on the avatar itself: the circle and the initials follow. Setting it on a parent has no effect, since each avatar sets its own size.
+
+<Canvas of={AvatarStories.CustomSize} />
+<Source
+  language="html"
+  code={avatarHtml({src: '/me.png', alt: 'Lucas', initials: 'LV'}).replace(
+    'class="pastel-avatar"',
+    'class="pastel-avatar" style="--pastel-avatar-size: 8rem"',
+  )}
+/>
+
+## Import
+
+- Svelte: `import {Avatar} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/avatar.css`).

@@ -11,6 +11,7 @@ type ButtonArgs = {
 };
 type BadgeArgs = {tone?: 'success' | 'warning' | 'danger' | 'info'; text: string};
 type CardArgs = {text: string};
+type AvatarArgs = {src?: string; alt: string; initials: string; size?: Size};
 type FieldArgs = {label: string; size?: Size; disabled?: boolean; id: string; value?: string};
 
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
@@ -37,6 +38,16 @@ export function buttonHtml({
 
 export function badgeHtml({tone, text}: BadgeArgs): string {
   return `<span class="${classes('pastel-badge', tone && `pastel-badge--${tone}`)}">${text}</span>`;
+}
+
+export function avatarHtml({src, alt, initials, size = 'md'}: AvatarArgs): string {
+  const css = classes('pastel-avatar', size !== 'md' && `pastel-avatar--${size}`);
+  if (src) {
+    return `<span class="${css}"><img class="pastel-avatar__image" src="${src}" alt="${alt}"></span>`;
+  }
+  // Without a picture, the initials stand for it: name them, or hide a decorative avatar.
+  const a11y = alt ? `role="img" aria-label="${alt}"` : 'aria-hidden="true"';
+  return `<span class="${css}" ${a11y}>${initials}</span>`;
 }
 
 export function cardHtml({text}: CardArgs): string {
