@@ -7,6 +7,9 @@ type ButtonArgs = {
   size?: Size;
   href?: string;
   disabled?: boolean;
+  /** Icon only: `label` names it for assistive tech. */
+  icon?: boolean;
+  label?: string;
   text: string;
 };
 type BadgeArgs = {tone?: 'success' | 'warning' | 'danger' | 'info'; text: string};
@@ -20,19 +23,23 @@ export function buttonHtml({
   size = 'md',
   href,
   disabled,
+  icon,
+  label,
   text,
 }: ButtonArgs): string {
   const css = classes(
     'pastel-button',
     variant !== 'default' && `pastel-button--${variant}`,
     size !== 'md' && `pastel-button--${size}`,
+    icon && 'pastel-button--icon',
   );
+  const name = label ? ` aria-label="${label}"` : '';
   if (href === undefined) {
-    return `<button class="${css}" type="button"${disabled ? ' disabled' : ''}>${text}</button>`;
+    return `<button class="${css}" type="button"${name}${disabled ? ' disabled' : ''}>${text}</button>`;
   }
   // A link cannot be disabled: it loses its href and says so to assistive tech.
-  if (disabled) return `<a class="${css}" role="link" aria-disabled="true">${text}</a>`;
-  return `<a class="${css}" href="${href}">${text}</a>`;
+  if (disabled) return `<a class="${css}"${name} role="link" aria-disabled="true">${text}</a>`;
+  return `<a class="${css}"${name} href="${href}">${text}</a>`;
 }
 
 export function badgeHtml({tone, text}: BadgeArgs): string {

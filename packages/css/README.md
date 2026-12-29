@@ -30,6 +30,11 @@ they line up side by side. Add `--sm` or `--lg` for the other sizes:
     <input class="pastel-input pastel-input--sm" aria-label="Search">
     <button class="pastel-button pastel-button--primary pastel-button--sm">Search</button>
 
+Icon button: add `--icon` for a circle with only an icon, as tall as a line of
+text. Name it with `aria-label`:
+
+    <button class="pastel-button pastel-button--icon" aria-label="Close"><svg aria-hidden="true">…</svg></button>
+
 Badge (`--success`, `--warning`, `--danger`, `--info`):
 
     <span class="pastel-badge pastel-badge--success">Published</span>
