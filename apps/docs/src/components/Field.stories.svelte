@@ -11,6 +11,8 @@
       size: {control: 'inline-radio', options: ['sm', 'md', 'lg']},
       disabled: {control: 'boolean'},
       value: {control: 'text'},
+      hint: {control: 'text'},
+      error: {control: 'text'},
     },
     args: {label: 'Project title', size: 'md', disabled: false, value: 'Pastel'},
   });
@@ -27,6 +29,19 @@
     </div>
   {/snippet}
 </Story>
+
+<Story name="Hint" args={{label: 'Email', type: 'email', value: '', hint: 'We never share it.'}} />
+
+<Story
+  name="Error"
+  args={{
+    label: 'Email',
+    type: 'email',
+    value: 'lucas@',
+    hint: 'We never share it.',
+    error: 'Enter a full email address, like name@example.com.',
+  }}
+/>
 
 <Story name="Disabled" args={{label: 'Project title', value: 'Pastel', disabled: true}} />
 
