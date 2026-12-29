@@ -32,6 +32,13 @@ a form.
 <Button type="submit" size="sm">Send</Button>
 ```
 
+With `icon`, the button shows only its content, an SVG icon, in a circle at
+the control height. It needs an `aria-label`: TypeScript asks for it.
+
+```svelte
+<Button icon aria-label="Close" onclick={close}><CloseIcon /></Button>
+```
+
 Field: a label and its input, linked by an id generated for you (or pass `id`).
 `size` matches the button's, so a field and a button of the same size line up.
 Other attributes go to the input.

@@ -65,4 +65,33 @@ describe('Button', () => {
     render(Button, {'aria-label': 'Close', children: text('×')});
     expect(screen.getByRole('button', {name: 'Close'})).toBeTruthy();
   });
+
+  test('icon adds the icon class and keeps its name', () => {
+    render(Button, {icon: true, 'aria-label': 'Close', children: text('×')});
+    const button = screen.getByRole('button', {name: 'Close'});
+    expect(button.classList).toContain('pastel-button--icon');
+  });
+
+  test('icon works on a link, with a size and a variant', () => {
+    render(Button, {
+      icon: true,
+      'aria-label': 'Settings',
+      href: '/settings',
+      size: 'lg',
+      variant: 'outline',
+      children: text('⚙'),
+    });
+    const {classList} = screen.getByRole('link', {name: 'Settings'});
+    expect([...classList]).toEqual([
+      'pastel-button',
+      'pastel-button--outline',
+      'pastel-button--lg',
+      'pastel-button--icon',
+    ]);
+  });
+
+  test('without icon, no icon class', () => {
+    render(Button, {children: text('Save')});
+    expect(screen.getByRole('button').classList).not.toContain('pastel-button--icon');
+  });
 });

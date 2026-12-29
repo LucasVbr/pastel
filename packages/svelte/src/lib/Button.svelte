@@ -3,6 +3,9 @@
   import type {HTMLAnchorAttributes, HTMLButtonAttributes} from 'svelte/elements';
   import type {Size} from './types.ts';
 
+  /** An icon button shows no text: it must be named for assistive tech. */
+  type IconProps = {icon?: false} | {icon: true; 'aria-label': string};
+
   type Props = {
     variant?: 'default' | 'primary' | 'outline';
     size?: Size;
@@ -10,13 +13,15 @@
     href?: string;
     class?: string;
     children?: Snippet;
-  } & Omit<HTMLButtonAttributes, 'class'> &
+  } & IconProps &
+    Omit<HTMLButtonAttributes, 'class'> &
     Omit<HTMLAnchorAttributes, 'class' | 'type'>;
 
   let {
     variant = 'default',
     size = 'md',
     href,
+    icon = false,
     class: className,
     type = 'button',
     disabled,
@@ -33,6 +38,7 @@
     'pastel-button',
     variant !== 'default' && `pastel-button--${variant}`,
     size !== 'md' && `pastel-button--${size}`,
+    icon && 'pastel-button--icon',
     className,
   ]);
 </script>
