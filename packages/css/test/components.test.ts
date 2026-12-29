@@ -968,6 +968,68 @@ describe('list', () => {
   });
 });
 
+describe('table', () => {
+  let css = '';
+  before(async () => {
+    css = await read('table.css');
+  });
+
+  test('a wide table scrolls sideways in its region, which takes focus', () => {
+    const scroll = rules(css, '.pastel-table-scroll');
+    assert.match(scroll, /overflow-x: auto/);
+    assert.match(scroll, /max-width: 100%/);
+    const focus = rules(css, '.pastel-table-scroll:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+  });
+
+  test('a table fills its width in small text, without double lines', () => {
+    const table = rules(css, '.pastel-table');
+    assert.match(table, /width: 100%/);
+    assert.match(table, /border-collapse: collapse/);
+    assert.match(table, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('the caption sits above, at the start, muted', () => {
+    const caption = rules(css, '.pastel-table caption');
+    assert.match(caption, /caption-side: top/);
+    assert.match(caption, /text-align: start/);
+    assert.match(caption, /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('headers are bold, at the start, over a stronger line', () => {
+    const th = rules(css, '.pastel-table th');
+    assert.match(th, /font-weight: 600/);
+    assert.match(th, /text-align: start/);
+    assert.match(
+      rules(css, '.pastel-table thead th'),
+      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border-strong\)/,
+    );
+  });
+
+  test('cells have room and a thin line under them', () => {
+    const cell = rules(css, '.pastel-table td');
+    assert.match(cell, /padding: var\(--pastel-space-2\) var\(--pastel-space-3\)/);
+    assert.match(
+      cell,
+      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(
+      rules(css, '.pastel-table--compact td'),
+      /padding: var\(--pastel-space-1\) var\(--pastel-space-2\)/,
+    );
+  });
+
+  test('numbers line up at the end', () => {
+    const num = rules(css, '.pastel-table__num');
+    assert.match(num, /text-align: end/);
+    assert.match(num, /font-variant-numeric: tabular-nums/);
+  });
+
+  test('in forced colors, the lines stay visible', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*CanvasText/);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

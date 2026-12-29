@@ -1,0 +1,63 @@
+@layer pastel {
+  /* The region around a table: it scrolls sideways instead of widening the page. */
+  .pastel-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--pastel-radius-field);
+  }
+
+  .pastel-table-scroll:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-table {
+    width: 100%;
+    color: var(--pastel-ink);
+    font-size: var(--pastel-text-sm);
+    border-collapse: collapse;
+  }
+
+  .pastel-table caption {
+    padding-bottom: var(--pastel-space-2);
+    color: var(--pastel-ink-muted);
+    text-align: start;
+    caption-side: top;
+  }
+
+  .pastel-table th,
+  .pastel-table td {
+    padding: var(--pastel-space-2) var(--pastel-space-3);
+    vertical-align: top;
+    border-bottom: var(--pastel-border-width-default) solid var(--pastel-border);
+  }
+
+  .pastel-table th {
+    font-weight: 600;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .pastel-table thead th {
+    border-bottom: var(--pastel-border-width-default) solid var(--pastel-border-strong);
+  }
+
+  .pastel-table--compact th,
+  .pastel-table--compact td {
+    padding: var(--pastel-space-1) var(--pastel-space-2);
+  }
+
+  /* Numbers: at the end, every digit as wide, so they line up. */
+  .pastel-table__num,
+  .pastel-table th.pastel-table__num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .pastel-table th,
+    .pastel-table td {
+      border-bottom-color: CanvasText;
+    }
+  }
+}
