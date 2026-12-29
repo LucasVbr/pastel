@@ -37,6 +37,7 @@ test('every component page and story is in the build', async () => {
     field: ['docs', 'playground', 'sizes', 'hint', 'error', 'disabled'],
     textarea: ['docs', 'playground', 'sizes', 'error'],
     select: ['docs', 'playground', 'sizes', 'error', 'disabled'],
+    checkbox: ['docs', 'playground', 'states', 'error'],
     avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {

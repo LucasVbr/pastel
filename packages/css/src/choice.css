@@ -1,0 +1,70 @@
+@layer pastel {
+  /* A checkbox, radio or switch and its text, side by side. */
+  .pastel-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pastel-space-2);
+    cursor: pointer;
+  }
+
+  .pastel-check:has(:disabled) {
+    color: var(--pastel-ink-muted);
+    cursor: not-allowed;
+  }
+
+  .pastel-checkbox {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: calc(var(--pastel-text-base) * 1.25);
+    height: calc(var(--pastel-text-base) * 1.25);
+    margin: 0;
+    font: inherit;
+    color: var(--pastel-on-accent);
+    background-color: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border-strong);
+    border-radius: calc(var(--pastel-radius-field) / 2);
+    cursor: inherit;
+  }
+
+  /* The tick (or the dash of an indeterminate box), in the text color set above. */
+  .pastel-checkbox::before {
+    content: '';
+    width: calc(var(--pastel-text-base) * 0.75);
+    height: calc(var(--pastel-text-base) * 0.75);
+    background-color: currentColor;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+  }
+
+  .pastel-checkbox:indeterminate::before {
+    clip-path: inset(40% 0);
+  }
+
+  .pastel-checkbox:checked,
+  .pastel-checkbox:indeterminate {
+    background-color: var(--pastel-accent);
+    border-color: var(--pastel-accent);
+  }
+
+  .pastel-checkbox:checked::before,
+  .pastel-checkbox:indeterminate::before {
+    transform: scale(1);
+  }
+
+  .pastel-checkbox[aria-invalid='true'] {
+    border-color: var(--pastel-danger);
+  }
+
+  .pastel-checkbox:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-checkbox:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -220,6 +220,70 @@ describe('field', () => {
   });
 });
 
+describe('choice', () => {
+  let css = '';
+  before(async () => {
+    css = await read('choice.css');
+  });
+
+  test('a check label lines up its control and text', () => {
+    const check = rules(css, '.pastel-check');
+    assert.match(check, /display: inline-flex/);
+    assert.match(check, /align-items: center/);
+    assert.match(check, /gap: var\(--pastel-space-2\)/);
+    assert.match(check, /cursor: pointer/);
+  });
+
+  test('checkbox is drawn from the tokens', () => {
+    const box = rules(css, '.pastel-checkbox');
+    assert.match(box, /appearance: none/);
+    assert.match(box, /width: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(box, /height: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(box, /border-radius: calc\(var\(--pastel-radius-field\) \/ 2\)/);
+    assert.match(
+      box,
+      /border: var\(--pastel-border-width-default\) solid var\(--pastel-border-strong\)/,
+    );
+    assert.match(box, /flex-shrink: 0/);
+  });
+
+  test('a checked or indeterminate box is filled with the accent', () => {
+    for (const state of [':checked', ':indeterminate']) {
+      assert.match(
+        rules(css, `.pastel-checkbox${state}`),
+        /background-color: var\(--pastel-accent\)/,
+        state,
+      );
+    }
+  });
+
+  test('checkbox focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-checkbox:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: var\(--pastel-focus-offset\)/);
+  });
+
+  test('a disabled checkbox is dimmed and its label muted', () => {
+    const box = rules(css, '.pastel-checkbox:disabled');
+    assert.match(box, /opacity: 0\.5/);
+    assert.match(box, /cursor: not-allowed/);
+    const label = rules(css, '.pastel-check:has(:disabled)');
+    assert.match(label, /color: var\(--pastel-ink-muted\)/);
+    assert.match(label, /cursor: not-allowed/);
+  });
+
+  test('an invalid checkbox has a danger border', () => {
+    assert.match(
+      rules(css, ".pastel-checkbox[aria-invalid='true']"),
+      /border-color: var\(--pastel-danger\)/,
+    );
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
