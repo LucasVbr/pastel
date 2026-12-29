@@ -1,0 +1,38 @@
+@layer pastel {
+  /* The size drives the circle and the initials: set --pastel-avatar-size for any other size. */
+  .pastel-avatar {
+    --pastel-avatar-size: var(--pastel-control-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--pastel-avatar-size);
+    height: var(--pastel-avatar-size);
+    overflow: hidden;
+    border: var(--pastel-border-width-default) solid var(--pastel-border);
+    border-radius: var(--pastel-radius-pill);
+    background: var(--pastel-accent-soft);
+    color: var(--pastel-ink);
+    font-size: calc(var(--pastel-avatar-size) * 0.4);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .pastel-avatar--sm {
+    --pastel-avatar-size: var(--pastel-control-sm);
+  }
+
+  .pastel-avatar--lg {
+    --pastel-avatar-size: var(--pastel-control-lg);
+  }
+
+  .pastel-avatar__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

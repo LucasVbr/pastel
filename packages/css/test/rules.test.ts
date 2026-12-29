@@ -5,13 +5,28 @@ import {components, sources} from './helpers.ts';
 
 const withoutComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
+/** The `--pastel-*` variables a file uses that are neither tokens nor declared by the file itself. */
+function unknownVariables(css: string, tokens: string): string[] {
+  const declared = new Set([...css.matchAll(/(--pastel-[\w-]+):/g)].map(([, name]) => name));
+  return [...css.matchAll(/var\((--pastel-[\w-]+)/g)]
+    .map(([, name]) => name)
+    .filter((name) => !declared.has(name) && !tokens.includes(`  ${name}: `));
+}
+
+test('a component may use a variable it declares', () => {
+  const tokens = '  --pastel-space-1: 0.25rem;';
+  const declares = '.a { --pastel-a-size: var(--pastel-space-1); width: var(--pastel-a-size); }';
+  assert.deepEqual(unknownVariables(declares, tokens), []);
+  assert.deepEqual(unknownVariables('.a { width: var(--pastel-a-size); }', tokens), [
+    '--pastel-a-size',
+  ]);
+});
+
 describe('every variable exists in the tokens', async () => {
   const tokens = pastelCss();
   for (const {name, css} of await sources()) {
     test(name, () => {
-      for (const [, variable] of css.matchAll(/var\((--pastel-[\w-]+)/g)) {
-        assert.ok(tokens.includes(`  ${variable}: `), `${variable} is not a token`);
-      }
+      assert.deepEqual(unknownVariables(css, tokens), [], 'not a token nor declared here');
     });
   }
 });
