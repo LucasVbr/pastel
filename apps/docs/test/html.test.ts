@@ -1,4 +1,13 @@
-import {Avatar, Badge, Button, Card, Checkbox, Field, Textarea} from '@lucasvbr/pastel-svelte';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Field,
+  Switch,
+  Textarea,
+} from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
@@ -11,6 +20,7 @@ import {
   fieldHtml,
   radioGroupHtml,
   selectHtml,
+  switchHtml,
   textareaHtml,
 } from '../src/html.ts';
 import FruitGroup from './FruitGroup.svelte';
@@ -186,6 +196,18 @@ describe('radioGroupHtml', () => {
     const {container} = render(FruitGroup, {...args, options});
     const id = container.querySelector('p')?.id.replace(/-(hint|error)$/, '') ?? 'delivery';
     same(radioGroupHtml({...args, id, options}), container);
+  });
+});
+
+describe('switchHtml', () => {
+  test.each([
+    {label: 'Dark mode', id: 'dark'},
+    {label: 'Dark mode', id: 'dark', checked: true},
+    {label: 'Backups', id: 'backups', disabled: true, hint: 'Every night.'},
+    {label: 'Backups', id: 'backups', error: 'Backups need a plan.'},
+  ] as const)('matches Switch %o', (args) => {
+    const {container} = render(Switch, args);
+    same(switchHtml(args), container);
   });
 });
 
