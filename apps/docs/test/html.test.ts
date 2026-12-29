@@ -27,6 +27,7 @@ import {
   checkboxHtml,
   dialogHtml,
   fieldHtml,
+  menuHtml,
   progressHtml,
   radioGroupHtml,
   selectHtml,
@@ -35,6 +36,7 @@ import {
   textareaHtml,
   toastHtml,
 } from '../src/html.ts';
+import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
 
@@ -294,6 +296,30 @@ describe('dialogHtml', () => {
         ?.getAttribute('aria-labelledby')
         ?.replace(/-title$/, '') ?? '';
     same(dialogHtml({id, title, text: content, actions: actions && [...actions]}), container);
+  });
+});
+
+/** In plain HTML the menu is anchored by CSS; the Svelte one places itself. */
+function withoutAnchors(html: string) {
+  const root = parsed(html);
+  for (const el of root.querySelectorAll('[style]')) el.removeAttribute('style');
+  for (const name of ['pastel-anchor', 'pastel-menu--anchored', 'pastel-tooltip--anchored']) {
+    for (const el of root.querySelectorAll(`.${name}`)) el.classList.remove(name);
+  }
+  return root;
+}
+
+describe('menuHtml', () => {
+  test('matches Menu', () => {
+    const {container} = render(ActionsMenu);
+    const id = container.querySelector('[role="menu"]')?.id.replace(/-menu$/, '') ?? '';
+    const html = menuHtml({
+      id,
+      label: 'Actions',
+      items: ['Rename', 'Duplicate', '---', {text: 'Delete', tone: 'danger'}],
+    });
+    expect(canonical(withoutAnchors(html))).toBe(canonical(container));
+    expect(html).toContain(`style="--pastel-anchor: --${id}"`);
   });
 });
 

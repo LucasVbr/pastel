@@ -42,6 +42,7 @@ test('every component page and story is in the build', async () => {
     switch: ['docs', 'playground', 'states', 'error'],
     alert: ['docs', 'playground', 'tones', 'dismissible'],
     dialog: ['docs', 'playground', 'confirm', 'form'],
+    menu: ['docs', 'playground', 'icon', 'danger'],
     toast: ['docs', 'playground'],
     spinner: ['docs', 'playground', 'sizes'],
     progress: ['docs', 'playground', 'indeterminate'],

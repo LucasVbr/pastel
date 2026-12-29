@@ -150,6 +150,19 @@ with `dismissible`:
 </Dialog>
 ```
 
+`Menu`: a button (`label`, or `icon` with a `trigger` snippet) that opens a
+list of `MenuItem` (`onclick`, `tone="danger"`, `disabled`) and
+`MenuSeparator`. The arrows, Home, End and Escape work, and it stays inside
+the window:
+
+```svelte
+<Menu label="Actions">
+  <MenuItem onclick={rename}>Rename</MenuItem>
+  <MenuSeparator />
+  <MenuItem tone="danger" onclick={remove}>Delete</MenuItem>
+</Menu>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte
