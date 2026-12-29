@@ -6,7 +6,7 @@ import * as FieldStories from './Field.stories.svelte';
 
 # Field
 
-A label and its input, linked by an id generated for you (or pass `id`). Bind the text with `bind:value`; other attributes go to the input. `Field` renders the label and the input side by side, without a wrapper: put it in a `<div>` to lay it out in a row.
+A label and its input, linked by an id generated for you (or pass `id`). Bind the text with `bind:value`; other attributes go to the input. `Field` renders a `<div class="pastel-field">` that stacks the label, the input and a hint or an error.
 
 <Canvas of={FieldStories.Playground} />
 <Controls of={FieldStories.Playground} />
@@ -25,6 +25,31 @@ A label and its input, linked by an id generated for you (or pass `id`). Bind th
     fieldHtml({label: 'Medium', id: 'medium'}),
     fieldHtml({label: 'Large', id: 'large', size: 'lg'}),
   ].join('\n\n')}
+/>
+
+## Hint
+
+`hint` shows help under the input, linked with `aria-describedby` so screen readers read it.
+
+<Canvas of={FieldStories.Hint} />
+<Source
+  language="html"
+  code={fieldHtml({label: 'Email', id: 'email', hint: 'We never share it.'})}
+/>
+
+## Error
+
+`error` replaces the hint, turns the border red and marks the input `aria-invalid`. Pastel shows the error you pass: checking the value is up to your app. Say what to do, not only what is wrong.
+
+<Canvas of={FieldStories.Error} />
+<Source
+  language="html"
+  code={fieldHtml({
+    label: 'Email',
+    id: 'email',
+    value: 'lucas@',
+    error: 'Enter a full email address, like name@example.com.',
+  })}
 />
 
 ## Disabled

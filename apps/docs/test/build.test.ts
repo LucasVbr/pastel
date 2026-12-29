@@ -34,7 +34,8 @@ test('every component page and story is in the build', async () => {
     button: ['docs', 'playground', 'variants', 'sizes', 'icon', 'link', 'disabled'],
     badge: ['docs', 'playground', 'tones'],
     card: ['docs', 'playground'],
-    field: ['docs', 'playground', 'sizes', 'disabled'],
+    field: ['docs', 'playground', 'sizes', 'hint', 'error', 'disabled'],
+    textarea: ['docs', 'playground', 'sizes', 'error'],
     avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {

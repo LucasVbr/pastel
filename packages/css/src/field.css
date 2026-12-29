@@ -1,4 +1,11 @@
 @layer pastel {
+  /* A label, its control and a hint or an error, stacked. */
+  .pastel-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pastel-space-1);
+  }
+
   .pastel-label {
     display: block;
     margin-bottom: var(--pastel-space-1);
@@ -6,7 +13,26 @@
     color: var(--pastel-ink-muted);
   }
 
-  .pastel-input {
+  .pastel-field > .pastel-label {
+    margin-bottom: 0;
+  }
+
+  .pastel-hint,
+  .pastel-error {
+    margin: 0;
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-hint {
+    color: var(--pastel-ink-muted);
+  }
+
+  .pastel-error {
+    color: var(--pastel-danger);
+  }
+
+  .pastel-input,
+  .pastel-textarea {
     box-sizing: border-box;
     width: 100%;
     min-height: var(--pastel-control-md);
@@ -30,8 +56,39 @@
     font-size: var(--pastel-text-base);
   }
 
-  .pastel-input:focus-visible {
+  /* Two lines of controls at least, and room between the lines of text. */
+  .pastel-textarea {
+    min-height: calc(var(--pastel-control-md) * 2);
+    padding-block: var(--pastel-space-2);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .pastel-textarea--sm {
+    min-height: calc(var(--pastel-control-sm) * 2);
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-textarea--lg {
+    min-height: calc(var(--pastel-control-lg) * 2);
+    padding-inline: var(--pastel-space-4);
+    font-size: var(--pastel-text-base);
+  }
+
+  .pastel-input[aria-invalid='true'],
+  .pastel-textarea[aria-invalid='true'] {
+    border-color: var(--pastel-danger);
+  }
+
+  .pastel-input:focus-visible,
+  .pastel-textarea:focus-visible {
     outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
     outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-input:disabled,
+  .pastel-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }

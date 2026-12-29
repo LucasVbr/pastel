@@ -15,7 +15,15 @@ type ButtonArgs = {
 type BadgeArgs = {tone?: 'success' | 'warning' | 'danger' | 'info'; text: string};
 type CardArgs = {text: string};
 type AvatarArgs = {src?: string; alt: string; initials: string; size?: Size};
-type FieldArgs = {label: string; size?: Size; disabled?: boolean; id: string; value?: string};
+type Messages = {hint?: string; error?: string};
+type FieldArgs = {
+  label: string;
+  size?: Size;
+  disabled?: boolean;
+  id: string;
+  value?: string;
+} & Messages;
+type TextareaArgs = FieldArgs & {rows?: number};
 
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
@@ -61,10 +69,58 @@ export function cardHtml({text}: CardArgs): string {
   return `<div class="pastel-card">${text}</div>`;
 }
 
-export function fieldHtml({label, size = 'md', disabled, id, value}: FieldArgs): string {
+/** aria-invalid and aria-describedby for a control with a hint or an error. */
+function messageAttributes(id: string, {hint, error}: Messages): string[] {
+  if (error) return ['aria-invalid="true"', `aria-describedby="${id}-error"`];
+  if (hint) return [`aria-describedby="${id}-hint"`];
+  return [];
+}
+
+/** The pastel-field block around a label, its control and the hint or error. */
+function frame(id: string, inner: string, {hint, error}: Messages): string {
+  const message = error
+    ? `\n  <p class="pastel-error" id="${id}-error">${error}</p>`
+    : hint
+      ? `\n  <p class="pastel-hint" id="${id}-hint">${hint}</p>`
+      : '';
+  return `<div class="pastel-field">\n  ${inner}${message}\n</div>`;
+}
+
+export function fieldHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value,
+  ...messages
+}: FieldArgs): string {
   const css = classes('pastel-input', size !== 'md' && `pastel-input--${size}`);
-  const attributes = [`id="${id}"`, `class="${css}"`];
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
   if (value) attributes.push(`value="${value}"`);
   if (disabled) attributes.push('disabled');
-  return `<label class="pastel-label" for="${id}">${label}</label>\n<input ${attributes.join(' ')}>`;
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <input ${attributes.join(' ')}>`,
+    messages,
+  );
+}
+
+export function textareaHtml({
+  label,
+  size = 'md',
+  disabled,
+  id,
+  value = '',
+  rows,
+  ...messages
+}: TextareaArgs): string {
+  const css = classes('pastel-textarea', size !== 'md' && `pastel-textarea--${size}`);
+  const attributes = [`id="${id}"`, `class="${css}"`, ...messageAttributes(id, messages)];
+  if (rows) attributes.push(`rows="${rows}"`);
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <textarea ${attributes.join(' ')}>${value}</textarea>`,
+    messages,
+  );
 }
