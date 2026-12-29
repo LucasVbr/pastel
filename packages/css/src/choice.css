@@ -78,8 +78,9 @@
     transform: scale(1);
   }
 
+  /* A radio group carries aria-invalid itself: ARIA does not allow it on a radio. */
   .pastel-checkbox[aria-invalid='true'],
-  .pastel-radio[aria-invalid='true'] {
+  .pastel-fieldset[aria-invalid='true'] .pastel-radio {
     border-color: var(--pastel-danger);
   }
 

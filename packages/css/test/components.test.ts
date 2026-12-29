@@ -285,8 +285,9 @@ describe('choice', () => {
     assert.match(radio, /border-radius: var\(--pastel-radius-pill\)/);
     assert.match(radio, /width: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
     assert.match(rules(css, '.pastel-radio:checked'), /background-color: var\(--pastel-accent\)/);
+    // The group carries aria-invalid (ARIA does not allow it on a radio).
     assert.match(
-      rules(css, ".pastel-radio[aria-invalid='true']"),
+      rules(css, ".pastel-fieldset[aria-invalid='true'] .pastel-radio"),
       /border-color: var\(--pastel-danger\)/,
     );
     assert.match(

@@ -60,6 +60,17 @@ are in `choice.css`, which needs `field.css` for the hint and the error:
       </label>
     </div>
 
+Radio: `pastel-radio` works like the checkbox. Group the radios in a
+`pastel-fieldset` with `role="radiogroup"`, named by a `pastel-label` legend;
+with an error, put `aria-invalid="true"` and `aria-describedby` on the
+fieldset (ARIA does not allow `aria-invalid` on a radio):
+
+    <fieldset class="pastel-fieldset" role="radiogroup">
+      <legend class="pastel-label">Delivery</legend>
+      <label class="pastel-check"><input class="pastel-radio" type="radio" name="delivery" value="home"> At home</label>
+      <label class="pastel-check"><input class="pastel-radio" type="radio" name="delivery" value="shop"> In a shop</label>
+    </fieldset>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 
