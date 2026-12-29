@@ -1,8 +1,8 @@
-import {Badge, Button, Card, Field} from '@lucasvbr/pastel-svelte';
+import {Avatar, Badge, Button, Card, Field} from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
-import {badgeHtml, buttonHtml, cardHtml, fieldHtml} from '../src/html.ts';
+import {avatarHtml, badgeHtml, buttonHtml, cardHtml, fieldHtml} from '../src/html.ts';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -47,6 +47,22 @@ describe('buttonHtml', () => {
   });
 });
 
+describe('buttonHtml with icon', () => {
+  test.each([
+    {label: 'Close'},
+    {label: 'Close', variant: 'primary', size: 'sm'},
+    {label: 'Settings', variant: 'outline', size: 'lg', href: '/settings'},
+  ] as const)('matches an icon Button %o', ({label, ...props}) => {
+    const {container} = render(Button, {
+      ...props,
+      icon: true,
+      'aria-label': label,
+      children: text('×'),
+    });
+    same(buttonHtml({...props, icon: true, label, text: '×'}), container);
+  });
+});
+
 describe('badgeHtml', () => {
   test.each([
     {text: 'Draft'},
@@ -58,6 +74,20 @@ describe('badgeHtml', () => {
     const {text: label, ...props} = args;
     const {container} = render(Badge, {...props, children: text(label)});
     same(badgeHtml(args), container);
+  });
+});
+
+describe('avatarHtml', () => {
+  test.each([
+    {src: '/lucas.png', alt: 'Lucas', initials: 'LV'},
+    {alt: 'Lucas', initials: 'LV'},
+    {src: '', alt: 'Lucas', initials: 'LV'},
+    {alt: '', initials: 'LV'},
+    {alt: 'Lucas', initials: 'LV', size: 'sm'},
+    {src: '/lucas.png', alt: 'Lucas', initials: 'LV', size: 'lg'},
+  ] as const)('matches Avatar %o', (args) => {
+    const {container} = render(Avatar, args);
+    same(avatarHtml(args), container);
   });
 });
 

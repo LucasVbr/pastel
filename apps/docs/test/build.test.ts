@@ -31,10 +31,11 @@ test('every Foundations page is in the build', async () => {
 test('every component page and story is in the build', async () => {
   const ids = await storyIds();
   const expected = {
-    button: ['docs', 'playground', 'variants', 'sizes', 'link', 'disabled'],
+    button: ['docs', 'playground', 'variants', 'sizes', 'icon', 'link', 'disabled'],
     badge: ['docs', 'playground', 'tones'],
     card: ['docs', 'playground'],
     field: ['docs', 'playground', 'sizes', 'disabled'],
+    avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {
     for (const story of stories) {

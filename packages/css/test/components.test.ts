@@ -66,6 +66,35 @@ describe('button', () => {
   });
 
   sizedControl('pastel-button', () => css);
+
+  test('icon button is a circle as wide as it is tall', () => {
+    assert.match(css, /\.pastel-button--icon \{[^}]*padding: 0/);
+    assert.match(css, /\.pastel-button--icon \{[^}]*width: var\(--pastel-control-md\)/);
+    // A stretching flex or grid parent must not turn the circle into a pill.
+    assert.match(css, /\.pastel-button--icon \{[^}]*height: var\(--pastel-control-md\)/);
+    assert.match(css, /\.pastel-button--icon \{[^}]*overflow: hidden/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-button--icon\\.pastel-button--${size} \\{[^}]*width: var\\(--pastel-control-${size}\\)`,
+        ),
+        size,
+      );
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-button--icon\\.pastel-button--${size} \\{[^}]*height: var\\(--pastel-control-${size}\\)`,
+        ),
+        `${size} height`,
+      );
+    }
+  });
+
+  test('the icon follows the text size', () => {
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*width: 1lh/);
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*height: 1lh/);
+  });
 });
 
 describe('field', () => {
@@ -103,5 +132,49 @@ describe('badge', () => {
 describe('card', () => {
   test('exists', async () => {
     assert.match(await read('card.css'), /\.pastel-card/);
+  });
+});
+
+describe('avatar', () => {
+  let css = '';
+  before(async () => {
+    css = await read('avatar.css');
+  });
+
+  test('is medium by default, with small and large sizes', () => {
+    assert.match(css, /\.pastel-avatar \{[^}]*--pastel-avatar-size: var\(--pastel-control-md\)/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-avatar--${size} \\{[^}]*--pastel-avatar-size: var\\(--pastel-control-${size}\\)`,
+        ),
+        size,
+      );
+    }
+  });
+
+  test('takes its size from the variable', () => {
+    assert.match(css, /width: var\(--pastel-avatar-size\)/);
+    assert.match(css, /height: var\(--pastel-avatar-size\)/);
+  });
+
+  test('initials grow with the avatar', () => {
+    assert.match(css, /font-size: calc\(var\(--pastel-avatar-size\) \* [\d.]+\)/);
+  });
+
+  test('is a circle that keeps its content inside', () => {
+    assert.match(css, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(css, /overflow: hidden/);
+    assert.match(css, /white-space: nowrap/);
+  });
+
+  test('lines up with the text around it, with or without a picture', () => {
+    assert.match(css, /\.pastel-avatar \{[^}]*vertical-align: middle/);
+  });
+
+  test('the image fills the circle', () => {
+    assert.match(css, /\.pastel-avatar__image \{[^}]*object-fit: cover/);
+    assert.match(css, /\.pastel-avatar__image \{[^}]*width: 100%/);
   });
 });
