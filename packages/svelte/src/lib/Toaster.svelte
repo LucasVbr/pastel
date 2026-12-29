@@ -29,6 +29,8 @@
   const urgent = $derived(toasts.list.filter((item) => item.tone === 'danger'));
 
   type Timer = {remaining: number; started: number; handle?: ReturnType<typeof setTimeout>};
+  // Bookkeeping for the effect below, not state: a reactive map would re-run it.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const timers = new Map<string, Timer>();
 
   // Each toast with a finite duration has a timer, stopped while the pointer or
@@ -110,7 +112,6 @@
 {/snippet}
 
 <!-- The two regions are there from the start: one added with its message is not read. -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section
   {...rest}
   bind:this={section}
