@@ -463,6 +463,49 @@ describe('spinner', () => {
   });
 });
 
+describe('progress', () => {
+  let css = '';
+  before(async () => {
+    css = await read('progress.css');
+  });
+
+  test('a progress bar is a thin pill track', () => {
+    const bar = rules(css, '.pastel-progress');
+    assert.match(bar, /appearance: none/);
+    assert.match(bar, /width: 100%/);
+    assert.match(bar, /height: var\(--pastel-space-2\)/);
+    assert.match(bar, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(bar, /background: var\(--pastel-accent-soft\)/);
+  });
+
+  test('the value is drawn in the accent, one rule per engine', () => {
+    // An unknown pseudo-element would drop the whole selector list: keep them apart.
+    for (const pseudo of ['::-webkit-progress-value', '::-moz-progress-bar']) {
+      const rule = rules(css, `.pastel-progress${pseudo}`);
+      assert.match(rule, /background: var\(--pastel-accent\)/, pseudo);
+      assert.doesNotMatch(css, new RegExp(`,\\s*\\.pastel-progress${pseudo}`), pseudo);
+    }
+    assert.match(rules(css, '.pastel-progress::-webkit-progress-bar'), /background: transparent/);
+  });
+
+  test('an indeterminate bar slides, or pulses when the system asks for reduced motion', () => {
+    assert.match(rules(css, '.pastel-progress:indeterminate'), /animation: pastel-progress-slide /);
+    assert.match(css, /@keyframes pastel-progress-slide/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-progress:indeterminate \{\s*animation: pastel-pulse /,
+    );
+    assert.match(css, /@keyframes pastel-pulse/);
+  });
+
+  test('in forced colors, the track is outlined and the value highlighted', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border: var\(--pastel-border-width-default\) solid CanvasText[\s\S]*Highlight/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

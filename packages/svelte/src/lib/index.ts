@@ -8,6 +8,7 @@ export {default as Radio} from './Radio.svelte';
 export {default as Switch} from './Switch.svelte';
 export {default as Alert} from './Alert.svelte';
 export {default as Spinner} from './Spinner.svelte';
+export {default as Progress} from './Progress.svelte';
 export {default as Badge} from './Badge.svelte';
 export {default as Card} from './Card.svelte';
 export {default as Avatar} from './Avatar.svelte';

@@ -117,6 +117,13 @@ An empty `label` makes it decorative, for a button that already says it:
 <Button disabled><Spinner size="sm" label="" /> Saving…</Button>
 ```
 
+`Progress`: a `label`, a `value` out of `max` (100 by default) and a `hint`.
+Leave `value` out while you cannot say how far along it is:
+
+```svelte
+<Progress label="Upload" value={sent} max={files.length} />
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

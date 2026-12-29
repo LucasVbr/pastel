@@ -6,6 +6,7 @@ import {
   Card,
   Checkbox,
   Field,
+  Progress,
   Spinner,
   Switch,
   Textarea,
@@ -21,6 +22,7 @@ import {
   cardHtml,
   checkboxHtml,
   fieldHtml,
+  progressHtml,
   radioGroupHtml,
   selectHtml,
   spinnerHtml,
@@ -52,6 +54,9 @@ function canonical(root: ParentNode): string {
       if (control && el.value) attributes.push(`value="${el.value}"`);
       if (el instanceof HTMLInputElement && el.checked) attributes.push('checked');
       if (el instanceof HTMLOptionElement) attributes.push(`value="${el.value}"`);
+      if (el instanceof HTMLProgressElement) {
+        attributes.push(el.position === -1 ? 'indeterminate' : `value="${el.value}"`);
+      }
       const inner =
         el instanceof HTMLTextAreaElement ? '' : canonical(el) || (el.textContent ?? '').trim();
       return `<${el.localName} ${attributes.join(' ')}>${inner}</${el.localName}>`;
@@ -237,6 +242,17 @@ describe('spinnerHtml', () => {
   );
 });
 
+describe('progressHtml', () => {
+  test.each([
+    {label: 'Upload', id: 'upload', value: 40},
+    {label: 'Steps', id: 'steps', value: 2, max: 5, hint: '2 of 5 steps.'},
+    {label: 'Upload', id: 'upload'},
+  ] as const)('matches Progress %o', (args) => {
+    const {container} = render(Progress, args);
+    same(progressHtml(args), container);
+  });
+});
+
 describe('canonical', () => {
   test('tells apart a different textarea text, chosen option and checked state', () => {
     const differs = (a: string, b: string) =>
@@ -247,5 +263,15 @@ describe('canonical', () => {
       '<select><option>a</option><option>b</option></select>',
     );
     differs('<input type="checkbox" checked>', '<input type="checkbox">');
+  });
+
+  test('tells apart a different progress value, and a bar without one', () => {
+    const differs = (a: string, b: string) =>
+      expect(canonical(parsed(a))).not.toBe(canonical(parsed(b)));
+    differs(
+      '<progress max="100" value="40"></progress>',
+      '<progress max="100" value="50"></progress>',
+    );
+    differs('<progress max="100" value="0"></progress>', '<progress max="100"></progress>');
   });
 });
