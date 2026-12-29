@@ -1,0 +1,85 @@
+@layer pastel {
+  /* A native <dialog> opened with showModal(): a card in the middle of the screen. */
+  .pastel-dialog {
+    box-sizing: border-box;
+    width: min(calc(100% - var(--pastel-space-4) * 2), calc(var(--pastel-space-12) * 11));
+    max-height: calc(100% - var(--pastel-space-4) * 2);
+    padding: 0;
+    color: var(--pastel-ink);
+    background: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border);
+    border-radius: var(--pastel-radius-card);
+    box-shadow: 0 var(--pastel-space-2) var(--pastel-space-8)
+      color-mix(in srgb, black 25%, transparent);
+  }
+
+  .pastel-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: pastel-dialog-in 150ms ease-out;
+  }
+
+  .pastel-dialog::backdrop {
+    background: color-mix(in srgb, black 40%, transparent);
+  }
+
+  .pastel-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pastel-space-3);
+    padding: var(--pastel-space-4) var(--pastel-space-4) 0;
+  }
+
+  .pastel-dialog__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--pastel-text-lg);
+    font-weight: 600;
+  }
+
+  .pastel-dialog__header > .pastel-button {
+    margin-block-start: calc(var(--pastel-space-1) * -1);
+    margin-inline-end: calc(var(--pastel-space-2) * -1);
+  }
+
+  .pastel-dialog__body {
+    overflow: auto;
+    padding: var(--pastel-space-3) var(--pastel-space-4) var(--pastel-space-4);
+  }
+
+  .pastel-dialog__body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .pastel-dialog__body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .pastel-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--pastel-space-2);
+    padding: 0 var(--pastel-space-4) var(--pastel-space-4);
+  }
+
+  @keyframes pastel-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--pastel-space-2));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-dialog[open] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pastel-dialog {
+      border-color: CanvasText;
+    }
+  }
+}
