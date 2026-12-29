@@ -135,6 +135,12 @@ is up to your script:
       <button class="pastel-menu__item" type="button" role="menuitem" tabindex="-1">Rename</button>
     </div>
 
+Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
+its element by `aria-describedby`; showing it on hover and focus is up to your
+script. `pastel-anchor`, `pastel-tooltip--anchored` and the same
+`--pastel-anchor` place it above the element where the browser supports
+anchor positioning. Never put in it something the person needs.
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

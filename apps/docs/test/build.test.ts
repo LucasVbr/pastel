@@ -43,6 +43,7 @@ test('every component page and story is in the build', async () => {
     alert: ['docs', 'playground', 'tones', 'dismissible'],
     dialog: ['docs', 'playground', 'confirm', 'form'],
     menu: ['docs', 'playground', 'icon', 'danger'],
+    tooltip: ['docs', 'playground'],
     toast: ['docs', 'playground'],
     spinner: ['docs', 'playground', 'sizes'],
     progress: ['docs', 'playground', 'indeterminate'],
