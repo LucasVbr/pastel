@@ -60,6 +60,17 @@
     }
   });
 
+  // A toast removed under the pointer gets no pointerout. The toaster lets the
+  // pointer through, so the next move lands on the page: watch it from there.
+  $effect(() => {
+    if (!hovered) return;
+    const follow = (event: PointerEvent) => {
+      hovered = event.target instanceof Node && !!section?.contains(event.target);
+    };
+    document.addEventListener('pointerover', follow);
+    return () => document.removeEventListener('pointerover', follow);
+  });
+
   $effect(() => () => {
     for (const timer of timers.values()) clearTimeout(timer.handle);
     timers.clear();

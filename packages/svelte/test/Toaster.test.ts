@@ -83,6 +83,19 @@ describe('Toaster', () => {
     expect(screen.queryByText('Saved.')).toBeNull();
   });
 
+  test('closing the toast under the pointer, then moving away, starts the countdown again', async () => {
+    render(Toaster);
+    show(() => toast('First.'));
+    await hover(shown());
+    await fireEvent.click(screen.getByRole('button', {name: 'Dismiss'}));
+    flushSync();
+    // The removed toast gets no pointerout: the next move lands on the page.
+    await fireEvent.pointerOver(document.body);
+    show(() => toast('Second.'));
+    advance(5000);
+    expect(screen.queryByText('Second.')).toBeNull();
+  });
+
   test('moving from one toast to another stays paused', async () => {
     render(Toaster);
     show(() => toast('First.'));
