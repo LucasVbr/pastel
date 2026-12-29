@@ -1,0 +1,47 @@
+@layer pastel {
+  /* Toasts are alerts (alert.css) stacked in a corner of the screen. */
+  .pastel-toaster {
+    position: fixed;
+    inset-block-end: var(--pastel-space-4);
+    inset-inline-end: var(--pastel-space-4);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: min(calc(100% - var(--pastel-space-4) * 2), calc(var(--pastel-space-12) * 8));
+    pointer-events: none;
+  }
+
+  .pastel-toaster__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pastel-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Two lists, polite and urgent: space them only when both show toasts. */
+  .pastel-toaster__list:not(:empty) + .pastel-toaster__list:not(:empty) {
+    margin-block-start: var(--pastel-space-2);
+  }
+
+  .pastel-toast {
+    pointer-events: auto;
+    box-shadow: 0 var(--pastel-space-1) var(--pastel-space-3)
+      color-mix(in srgb, var(--pastel-ink) 15%, transparent);
+    animation: pastel-toast-in 200ms ease-out;
+  }
+
+  @keyframes pastel-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--pastel-space-2));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-toast {
+      animation: none;
+    }
+  }
+}

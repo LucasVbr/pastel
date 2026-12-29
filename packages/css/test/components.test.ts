@@ -506,6 +506,51 @@ describe('progress', () => {
   });
 });
 
+describe('toast', () => {
+  let css = '';
+  before(async () => {
+    css = await read('toast.css');
+  });
+
+  test('the toaster is fixed in the bottom corner, toasts stacked', () => {
+    const toaster = rules(css, '.pastel-toaster');
+    assert.match(toaster, /position: fixed/);
+    assert.match(toaster, /inset-block-end: var\(--pastel-space-4\)/);
+    assert.match(toaster, /inset-inline-end: var\(--pastel-space-4\)/);
+    assert.match(toaster, /flex-direction: column/);
+    assert.match(
+      toaster,
+      /width: min\(calc\(100% - var\(--pastel-space-4\) \* 2\), calc\(var\(--pastel-space-12\) \* 8\)\)/,
+    );
+    const list = rules(css, '.pastel-toaster__list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /flex-direction: column/);
+  });
+
+  test('the live regions are never hidden, so they are watched before a toast comes', () => {
+    assert.doesNotMatch(css, /display: none/);
+  });
+
+  test('a toast floats above the page and slides in', () => {
+    const toast = rules(css, '.pastel-toast');
+    assert.match(toast, /box-shadow: /);
+    assert.match(toast, /animation: pastel-toast-in /);
+    assert.match(css, /@keyframes pastel-toast-in/);
+  });
+
+  test('no motion when the system asks for less', () => {
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-toast \{\s*animation: none/,
+    );
+  });
+
+  test('a toast is an alert: it does not restyle the tones', () => {
+    assert.doesNotMatch(css, /--pastel-alert-tone/);
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
