@@ -2,7 +2,8 @@ import {fireEvent, render, screen} from '@testing-library/svelte';
 import {flushSync} from 'svelte';
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
 import Toaster from '../src/lib/Toaster.svelte';
-import {dismissToast, toast} from '../src/lib/toast.svelte.ts';
+import ToastInEffect from './ToastInEffect.svelte';
+import {dismissToast, enterModal, leaveModal, toast} from '../src/lib/toast.svelte.ts';
 
 const show = (fn: () => string) => {
   const id = fn();
@@ -189,5 +190,47 @@ describe('Toaster', () => {
     const items = [...screen.getByRole('status').children].map((li) => li.textContent);
     expect(items[0]).toContain('First.');
     expect(items[1]).toContain('Second.');
+  });
+
+  test('while a dialog is open, the page holds its toasts back and their time stops', () => {
+    render(Toaster);
+    show(() => toast('Saved.'));
+    advance(2000);
+    const modal = enterModal();
+    flushSync();
+    expect(screen.queryByText('Saved.')).toBeNull();
+    expect(screen.getByRole('status')).toBeTruthy();
+    expect(screen.getByRole('alert')).toBeTruthy();
+    advance(10_000);
+    leaveModal(modal);
+    flushSync();
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+    advance(2999);
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+    advance(1);
+    expect(screen.queryByText('Saved.')).toBeNull();
+  });
+
+  test('the toaster of the dialog on top shows them, with the names of the page', () => {
+    render(Toaster, {dismissLabel: 'Fermer', label: 'Avis'});
+    const modal = enterModal();
+    const other = enterModal();
+    const inDialog = render(Toaster, {host: modal});
+    const onTop = render(Toaster, {host: other});
+    show(() => toast('Saved.'));
+    expect(inDialog.container.textContent).not.toContain('Saved.');
+    const shown = onTop.container.querySelector('.pastel-toaster') as HTMLElement;
+    expect(shown.textContent).toContain('Saved.');
+    expect(shown.getAttribute('aria-label')).toBe('Avis');
+    expect(shown.querySelector('button')?.getAttribute('aria-label')).toBe('Fermer');
+    leaveModal(other);
+    leaveModal(modal);
+  });
+
+  test('a toast sent from an effect is shown once', () => {
+    render(Toaster);
+    render(ToastInEffect);
+    flushSync();
+    expect(screen.getAllByText('Welcome back.')).toHaveLength(1);
   });
 });

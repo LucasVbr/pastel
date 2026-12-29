@@ -2,6 +2,8 @@
   import type {Snippet} from 'svelte';
   import type {HTMLDialogAttributes} from 'svelte/elements';
   import CloseButton from './CloseButton.svelte';
+  import Toaster from './Toaster.svelte';
+  import {enterModal, leaveModal, pageToaster} from './toast.svelte.ts';
 
   type Props = {
     open?: boolean;
@@ -36,6 +38,19 @@
   let dialog: HTMLDialogElement | undefined = $state();
   /** The app closed it: its close event is not the person's. */
   let closedByApp = false;
+
+  /** Set while it is open: the page is inert, so this dialog shows the toasts. */
+  let modal: number | undefined = $state();
+
+  $effect(() => {
+    if (!open) return;
+    const id = enterModal();
+    modal = id;
+    return () => {
+      leaveModal(id);
+      modal = undefined;
+    };
+  });
 
   $effect(() => {
     if (!dialog) return;
@@ -79,4 +94,5 @@
   </div>
   <div class="pastel-dialog__body">{@render children?.()}</div>
   {#if actions}<div class="pastel-dialog__actions">{@render actions()}</div>{/if}
+  {#if modal !== undefined && pageToaster.current}<Toaster host={modal} />{/if}
 </dialog>

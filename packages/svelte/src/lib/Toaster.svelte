@@ -2,7 +2,7 @@
   import {flushSync} from 'svelte';
   import type {HTMLAttributes} from 'svelte/elements';
   import CloseButton from './CloseButton.svelte';
-  import {dismissToast, toasts, type Toast} from './toast.svelte.ts';
+  import {dismissToast, modals, pageToaster, toasts, type Toast} from './toast.svelte.ts';
 
   type Props = {
     /** Names the region for assistive tech. */
@@ -10,14 +10,31 @@
     /** Names each close button. */
     dismissLabel?: string;
     class?: string;
+    /** Internal: the Dialog that renders this toaster, which then shows the toasts while it is on top. */
+    host?: number;
   } & Omit<HTMLAttributes<HTMLElement>, 'class' | 'children'>;
 
   let {
-    label = 'Notifications',
-    dismissLabel = 'Dismiss',
+    label: ownLabel = 'Notifications',
+    dismissLabel: ownDismissLabel = 'Dismiss',
     class: className,
+    host,
     ...rest
   }: Props = $props();
+
+  // The page's toaster lends its names to the toasters of dialogs.
+  $effect(() => {
+    if (host !== undefined) return;
+    pageToaster.current = {label: ownLabel, dismissLabel: ownDismissLabel};
+    return () => (pageToaster.current = undefined);
+  });
+
+  const label = $derived(host === undefined ? ownLabel : (pageToaster.current?.label ?? ownLabel));
+  const dismissLabel = $derived(
+    host === undefined ? ownDismissLabel : (pageToaster.current?.dismissLabel ?? ownDismissLabel),
+  );
+  /** Shows the toasts: the page's when no dialog is open, else the top dialog's. */
+  const active = $derived(host === undefined ? modals.top === undefined : modals.top === host);
 
   let section: HTMLElement | undefined = $state();
   let hovered = $state(false);
@@ -25,8 +42,9 @@
   /** Where focus was before it came into the toaster. */
   let before: HTMLElement | null = null;
 
-  const polite = $derived(toasts.list.filter((item) => item.tone !== 'danger'));
-  const urgent = $derived(toasts.list.filter((item) => item.tone === 'danger'));
+  const shown = $derived(active ? toasts.list : []);
+  const polite = $derived(shown.filter((item) => item.tone !== 'danger'));
+  const urgent = $derived(shown.filter((item) => item.tone === 'danger'));
 
   type Timer = {remaining: number; started: number; handle?: ReturnType<typeof setTimeout>};
   // Bookkeeping for the effect below, not state: a reactive map would re-run it.
@@ -37,7 +55,7 @@
   // focus is in the toaster and started again for the time it had left.
   $effect(() => {
     const ids = new Set(toasts.list.map((item) => item.id));
-    const paused = hovered || (focused && !!section?.contains(document.activeElement));
+    const paused = !active || hovered || (focused && !!section?.contains(document.activeElement));
     for (const [id, timer] of timers) {
       if (ids.has(id)) continue;
       clearTimeout(timer.handle);
