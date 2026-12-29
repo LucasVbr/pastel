@@ -533,6 +533,8 @@ describe('toast', () => {
   test('a toast floats above the page and slides in', () => {
     const toast = rules(css, '.pastel-toast');
     assert.match(toast, /box-shadow: /);
+    // The ink is light in the dark theme: a shadow in it would glow.
+    assert.match(toast, /box-shadow: [^;]*color-mix\(in srgb, black /);
     assert.match(toast, /animation: pastel-toast-in /);
     assert.match(css, /@keyframes pastel-toast-in/);
   });

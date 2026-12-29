@@ -25,7 +25,7 @@
   .pastel-toast {
     pointer-events: auto;
     box-shadow: 0 var(--pastel-space-1) var(--pastel-space-3)
-      color-mix(in srgb, var(--pastel-ink) 15%, transparent);
+      color-mix(in srgb, black 20%, transparent);
     animation: pastel-toast-in 200ms ease-out;
   }
 
