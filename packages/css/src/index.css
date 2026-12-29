@@ -1,6 +1,7 @@
 @import './alert.css';
 @import './avatar.css';
 @import './badge.css';
+@import './breadcrumb.css';
 @import './button.css';
 @import './card.css';
 @import './choice.css';
@@ -8,6 +9,7 @@
 @import './field.css';
 @import './link.css';
 @import './menu.css';
+@import './pagination.css';
 @import './progress.css';
 @import './separator.css';
 @import './spinner.css';

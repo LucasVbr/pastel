@@ -835,6 +835,81 @@ describe('tabs', () => {
   });
 });
 
+describe('breadcrumb', () => {
+  let css = '';
+  before(async () => {
+    css = await read('breadcrumb.css');
+  });
+
+  test('a breadcrumb is a row of small links that wraps', () => {
+    const list = rules(css, '.pastel-breadcrumb__list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /margin: 0/);
+    assert.match(list, /padding: 0/);
+    assert.match(list, /display: flex/);
+    assert.match(list, /flex-wrap: wrap/);
+    assert.match(list, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('a slash, not read aloud, goes between the items', () => {
+    const slash = rules(css, '.pastel-breadcrumb__item + .pastel-breadcrumb__item::before');
+    assert.match(slash, /content: '\/' \/ ''/);
+    assert.match(slash, /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('the current page is in the text color', () => {
+    assert.match(
+      rules(css, ".pastel-breadcrumb [aria-current='page']"),
+      /color: var\(--pastel-ink\)/,
+    );
+  });
+});
+
+describe('pagination', () => {
+  let css = '';
+  before(async () => {
+    css = await read('pagination.css');
+  });
+
+  test('pages sit in a row', () => {
+    const list = rules(css, '.pastel-pagination__list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /display: flex/);
+    assert.match(list, /gap: var\(--pastel-space-1\)/);
+  });
+
+  test('a page is a link as big as a control', () => {
+    const link = rules(css, '.pastel-pagination__link');
+    assert.match(link, /min-width: var\(--pastel-control-md\)/);
+    assert.match(link, /min-height: var\(--pastel-control-md\)/);
+    assert.match(link, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(link, /text-decoration: none/);
+    assert.match(
+      rules(css, '.pastel-pagination__link:hover'),
+      /background: var\(--pastel-accent-soft\)/,
+    );
+    const focus = rules(css, '.pastel-pagination__link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+  });
+
+  test('the current page stands out, and an end that goes nowhere is dimmed', () => {
+    const current = rules(css, ".pastel-pagination__link[aria-current='page']");
+    assert.match(current, /background: var\(--pastel-accent-soft\)/);
+    assert.match(current, /font-weight: 600/);
+    const off = rules(css, ".pastel-pagination__link[aria-disabled='true']");
+    assert.match(off, /opacity: 0\.5/);
+    assert.match(off, /pointer-events: none/);
+  });
+
+  test('the gap is muted', () => {
+    assert.match(rules(css, '.pastel-pagination__gap'), /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('in forced colors, the current page keeps an outline', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*aria-current[\s\S]*CanvasText/);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
