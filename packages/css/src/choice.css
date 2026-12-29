@@ -7,6 +7,12 @@
     cursor: pointer;
   }
 
+  /* In a field's column, the label stays as wide as its text: a click far to
+     the right must not toggle the control. */
+  .pastel-field > .pastel-check {
+    align-self: flex-start;
+  }
+
   .pastel-check:has(:disabled) {
     color: var(--pastel-ink-muted);
     cursor: not-allowed;
@@ -156,6 +162,29 @@
   @media (prefers-reduced-motion: reduce) {
     .pastel-switch::before {
       transition: none;
+    }
+  }
+
+  /* Forced colors (Windows High Contrast) replace backgrounds with the system
+     colors: paint the tick, dot and knob in the text color, and mark checked
+     controls with the highlight color. */
+  @media (forced-colors: active) {
+    .pastel-checkbox::before,
+    .pastel-radio::before,
+    .pastel-switch::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .pastel-checkbox:checked,
+    .pastel-checkbox:indeterminate,
+    .pastel-radio:checked,
+    .pastel-switch:checked {
+      border-color: Highlight;
+    }
+
+    .pastel-switch {
+      border: var(--pastel-border-width-default) solid CanvasText;
     }
   }
 }

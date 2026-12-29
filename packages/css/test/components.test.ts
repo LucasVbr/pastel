@@ -199,6 +199,12 @@ describe('field', () => {
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
   });
 
+  test('in forced colors, the select gets its native arrow back', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    assert.match(forced, /\.pastel-select \{[^}]*appearance: auto/);
+    assert.match(forced, /\.pastel-select \{[^}]*background-image: none/);
+  });
+
   test('textarea looks like an input and grows vertically', () => {
     assert.match(rules(css, '.pastel-textarea'), /border-radius: var\(--pastel-radius-field\)/);
     assert.match(rules(css, '.pastel-textarea'), /resize: vertical/);
@@ -332,6 +338,21 @@ describe('choice', () => {
     assert.match(
       css,
       /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.pastel-switch::before \{\s*transition: none/,
+    );
+  });
+
+  test('a check label is only as wide as its content, even in a field', () => {
+    assert.match(rules(css, '.pastel-field > .pastel-check'), /align-self: flex-start/);
+  });
+
+  test('in forced colors, a checked control stays visible', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n  \}/)?.[1] ?? '';
+    assert.match(forced, /forced-color-adjust: none/);
+    assert.match(forced, /background-color: CanvasText/);
+    assert.match(forced, /border-color: Highlight/);
+    assert.match(
+      forced,
+      /\.pastel-switch \{[^}]*border: var\(--pastel-border-width-default\) solid CanvasText/,
     );
   });
 
