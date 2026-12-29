@@ -101,6 +101,17 @@ checkbox with `role="switch"`; bind `checked`. It takes `hint` and `error`:
 <Switch label="Dark mode" bind:checked={dark} />
 ```
 
+`Alert`: a message in a `tone` (`info`, `success`, `warning` or `danger`) with
+an optional `title` and `icon` snippet. `live` announces it when it appears.
+`dismissible` adds a close button (`dismissLabel`); closing sets the bindable
+`open` to `false` and calls `ondismiss`:
+
+```svelte
+<Alert tone="danger" title="Payment declined" dismissible bind:open>
+  Your card has expired.
+</Alert>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

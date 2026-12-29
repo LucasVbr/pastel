@@ -79,6 +79,18 @@ for reduced motion:
       <input class="pastel-switch" type="checkbox" role="switch"> Dark mode
     </label>
 
+Alert: `pastel-alert`, with `--success`, `--warning` or `--danger` (info is
+the default). A thick bar and the title take the tone's color. Add
+`role="status"` (or `role="alert"` for a danger) only when it appears after
+something the person did:
+
+    <div class="pastel-alert pastel-alert--danger">
+      <div class="pastel-alert__content">
+        <p class="pastel-alert__title">Payment declined</p>
+        <div class="pastel-alert__body">Your card has expired.</div>
+      </div>
+    </div>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

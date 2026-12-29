@@ -1,4 +1,5 @@
 import {
+  Alert,
   Avatar,
   Badge,
   Button,
@@ -12,6 +13,7 @@ import {render} from '@testing-library/svelte';
 import {createRawSnippet} from 'svelte';
 import {describe, expect, test} from 'vitest';
 import {
+  alertHtml,
   avatarHtml,
   badgeHtml,
   buttonHtml,
@@ -208,6 +210,18 @@ describe('switchHtml', () => {
   ] as const)('matches Switch %o', (args) => {
     const {container} = render(Switch, args);
     same(switchHtml(args), container);
+  });
+});
+
+describe('alertHtml', () => {
+  test.each([
+    {text: 'Your changes are saved.'},
+    {tone: 'danger', title: 'Payment declined', text: 'Your card has expired.'},
+    {tone: 'warning', live: true, text: 'Your session ends in 5 minutes.'},
+    {tone: 'success', dismissible: true, text: 'Invitation sent.'},
+  ] as const)('matches Alert %o', ({text: content, ...args}) => {
+    const {container} = render(Alert, {...args, children: text(content)});
+    same(alertHtml({...args, text: content}), container);
   });
 });
 

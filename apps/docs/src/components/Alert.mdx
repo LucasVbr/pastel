@@ -1,0 +1,65 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {alertHtml} from '../html.ts';
+import * as AlertStories from './Alert.stories.svelte';
+
+<Meta of={AlertStories} />
+
+# Alert
+
+A message in a tone: `info` (the default), `success`, `warning` or `danger`. A thick bar and the title take the tone's color; the text stays in the ink color so it reads well in every tone.
+
+<Canvas of={AlertStories.Playground} />
+<Controls of={AlertStories.Playground} />
+
+```svelte
+<Alert tone="danger" title="Payment declined">Your card has expired: update it.</Alert>
+```
+
+## Tones
+
+<Canvas of={AlertStories.Tones} />
+<Source
+  language="html"
+  code={[
+    alertHtml({title: 'New version', text: 'Pastel 0.4 adds form controls.'}),
+    alertHtml({tone: 'success', text: 'Your changes are saved.'}),
+    alertHtml({tone: 'warning', text: 'Your session ends in 5 minutes.'}),
+    alertHtml({
+      tone: 'danger',
+      title: 'Payment declined',
+      text: 'Your card has expired: update it.',
+    }),
+  ].join('\n\n')}
+/>
+
+## Announcing it
+
+An alert shown with the page is read like the rest of the page: it has no live role. When it **appears after** something the person did, set `live` so screen readers say it: a `danger` alert gets `role="alert"` and interrupts, the other tones get `role="status"` and wait their turn. In HTML, add that role yourself, and put the element in the page before you fill it in, otherwise some screen readers miss it.
+
+<Source
+  language="html"
+  code={alertHtml({tone: 'warning', live: true, text: 'Your session ends in 5 minutes.'})}
+/>
+
+## Dismissible
+
+`dismissible` adds a close button, named "Dismiss" (change it with `dismissLabel`). Closing sets `open` to `false`, so bind it to show the alert again, and calls `ondismiss`. Pastel does not move focus: if the button had it, send it somewhere useful in `ondismiss`.
+
+<Canvas of={AlertStories.Dismissible} />
+<Source
+  language="html"
+  code={alertHtml({tone: 'success', dismissible: true, text: 'Invitation sent.'})}
+/>
+
+```svelte
+<Alert tone="success" dismissible bind:open ondismiss={() => saveButton.focus()}>
+  Invitation sent.
+</Alert>
+```
+
+An icon goes in the `icon` snippet; it takes the tone's color.
+
+## Import
+
+- Svelte: `import {Alert} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/alert.css`, plus `button.css` for the close button).
