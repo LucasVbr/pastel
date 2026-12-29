@@ -64,6 +64,10 @@
       border-bottom-color: CanvasText;
     }
 
+    .pastel-tabs__tab {
+      border-bottom-color: Canvas;
+    }
+
     .pastel-tabs__tab[aria-selected='true'] {
       border-bottom-color: Highlight;
     }

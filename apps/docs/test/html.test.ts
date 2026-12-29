@@ -37,6 +37,7 @@ import {
   separatorHtml,
   spinnerHtml,
   switchHtml,
+  tabsHtml,
   textareaHtml,
   toastHtml,
   tooltipHtml,
@@ -44,6 +45,7 @@ import {
 import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import SettingsTabs from './SettingsTabs.svelte';
 import SettingsTip from './SettingsTip.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
@@ -145,6 +147,23 @@ describe('separatorHtml', () => {
       same(separatorHtml(args), container);
     },
   );
+});
+
+describe('tabsHtml', () => {
+  test('matches Tabs', () => {
+    const {container} = render(SettingsTabs);
+    const id = container.querySelector('[role="tab"]')?.id.replace(/-tab-profile$/, '') ?? '';
+    const html = tabsHtml({
+      id,
+      label: 'Settings',
+      tabs: [
+        {value: 'profile', label: 'Profile', panel: 'Your name and photo.'},
+        {value: 'security', label: 'Security', panel: 'Your password.'},
+        {value: 'billing', label: 'Billing', panel: 'Your plan.', disabled: true},
+      ],
+    });
+    same(html, container);
+  });
 });
 
 describe('badgeHtml', () => {
