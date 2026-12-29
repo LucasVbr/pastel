@@ -86,11 +86,13 @@ describe('Menu in a browser', () => {
   });
 
   test('a disabled item does nothing', async () => {
-    render(FileMenu);
+    const onmove = vi.fn();
+    render(FileMenu, {onmove});
     await userEvent.click(button());
     await isOpen();
     await userEvent.click(screen.getByRole('menuitem', {name: 'Move'}), {force: true});
     expect(menu().matches(':popover-open')).toBe(true);
+    expect(onmove).not.toHaveBeenCalled();
   });
 
   test('it opens under its button', async () => {
