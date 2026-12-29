@@ -110,6 +110,13 @@ an optional `title` and `icon` snippet. `live` announces it when it appears.
 <Alert tone="danger" title="Payment declined" dismissible bind:open>Your card has expired.</Alert>
 ```
 
+`Spinner`: a status named "Loading" (`label`), in `size` `sm`, `md` or `lg`.
+An empty `label` makes it decorative, for a button that already says it:
+
+```svelte
+<Button disabled><Spinner size="sm" label="" /> Saving…</Button>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

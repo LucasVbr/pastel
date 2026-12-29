@@ -413,6 +413,56 @@ describe('alert', () => {
   });
 });
 
+test('a button spaces out an icon or a spinner from its text', async () => {
+  assert.match(rules(await read('button.css'), '.pastel-button'), /gap: var\(--pastel-space-2\)/);
+});
+
+describe('spinner', () => {
+  let css = '';
+  before(async () => {
+    css = await read('spinner.css');
+  });
+
+  test('a spinner is a ring as big as half a control', () => {
+    const spinner = rules(css, '.pastel-spinner');
+    assert.match(spinner, /--pastel-spinner-size: calc\(var\(--pastel-control-md\) \* 0\.5\)/);
+    assert.match(spinner, /width: var\(--pastel-spinner-size\)/);
+    assert.match(spinner, /height: var\(--pastel-spinner-size\)/);
+    assert.match(spinner, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(spinner, /border-top-color: var\(--pastel-accent\)/);
+    assert.match(
+      spinner,
+      /border: var\(--pastel-border-width-focus\) solid var\(--pastel-accent-soft\)/,
+    );
+    assert.match(spinner, /animation: pastel-spin /);
+  });
+
+  test('sizes follow the control heights', () => {
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-spinner--${size}`),
+        new RegExp(`--pastel-spinner-size: calc\\(var\\(--pastel-control-${size}\\) \\* 0\\.5\\)`),
+      );
+    }
+  });
+
+  test('it turns, or pulses when the system asks for reduced motion', () => {
+    assert.match(css, /@keyframes pastel-spin \{[\s\S]*?rotate\(1turn\)/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-spinner \{\s*animation: pastel-pulse /,
+    );
+    assert.match(css, /@keyframes pastel-pulse \{[\s\S]*?opacity/);
+  });
+
+  test('in forced colors, the ring and its turning part stay visible', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText;[\s\S]*border-top-color: Highlight/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

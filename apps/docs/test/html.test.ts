@@ -6,6 +6,7 @@ import {
   Card,
   Checkbox,
   Field,
+  Spinner,
   Switch,
   Textarea,
 } from '@lucasvbr/pastel-svelte';
@@ -22,6 +23,7 @@ import {
   fieldHtml,
   radioGroupHtml,
   selectHtml,
+  spinnerHtml,
   switchHtml,
   textareaHtml,
 } from '../src/html.ts';
@@ -223,6 +225,16 @@ describe('alertHtml', () => {
     const {container} = render(Alert, {...args, children: text(content)});
     same(alertHtml({...args, text: content}), container);
   });
+});
+
+describe('spinnerHtml', () => {
+  test.each([{}, {size: 'sm'}, {label: 'Sending', size: 'lg'}, {label: ''}] as const)(
+    'matches Spinner %o',
+    (args) => {
+      const {container} = render(Spinner, args);
+      same(spinnerHtml(args), container);
+    },
+  );
 });
 
 describe('canonical', () => {

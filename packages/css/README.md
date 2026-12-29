@@ -91,6 +91,11 @@ something the person did:
       </div>
     </div>
 
+Spinner: `pastel-spinner`, a turning ring (it pulses instead when the system
+asks for reduced motion), with `--sm` or `--lg`. Name it:
+
+    <span class="pastel-spinner" role="status" aria-label="Loading"></span>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

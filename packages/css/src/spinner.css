@@ -1,0 +1,49 @@
+@layer pastel {
+  /* A ring that turns while something loads. Name it with aria-label and role="status". */
+  .pastel-spinner {
+    --pastel-spinner-size: calc(var(--pastel-control-md) * 0.5);
+    display: inline-block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--pastel-spinner-size);
+    height: var(--pastel-spinner-size);
+    vertical-align: middle;
+    border: var(--pastel-border-width-focus) solid var(--pastel-accent-soft);
+    border-top-color: var(--pastel-accent);
+    border-radius: var(--pastel-radius-pill);
+    animation: pastel-spin 0.8s linear infinite;
+  }
+
+  .pastel-spinner--sm {
+    --pastel-spinner-size: calc(var(--pastel-control-sm) * 0.5);
+  }
+
+  .pastel-spinner--lg {
+    --pastel-spinner-size: calc(var(--pastel-control-lg) * 0.5);
+  }
+
+  @keyframes pastel-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes pastel-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-spinner {
+      animation: pastel-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pastel-spinner {
+      border-color: CanvasText;
+      border-top-color: Highlight;
+    }
+  }
+}

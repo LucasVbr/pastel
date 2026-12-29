@@ -1,0 +1,36 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {spinnerHtml} from '../html.ts';
+import * as SpinnerStories from './Spinner.stories.svelte';
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+A ring that turns while something loads and you cannot say how long it will take; when you can, prefer a [Progress](?path=/docs/components-progress--docs) bar. It is a status named "Loading" (change it with `label`), so screen readers say it once. When the system asks for reduced motion, it pulses slowly instead of turning.
+
+<Canvas of={SpinnerStories.Playground} />
+<Controls of={SpinnerStories.Playground} />
+
+```svelte
+<Spinner label="Loading the invoices" />
+```
+
+## Sizes
+
+Half the height of a button of the same size: `sm`, `md` (the default) or `lg`. Inside a button that already says what is happening, give it an empty `label`: it becomes decorative, and the button's text names the wait.
+
+<Canvas of={SpinnerStories.Sizes} />
+<Source
+  language="html"
+  code={[
+    spinnerHtml({size: 'sm'}),
+    spinnerHtml({}),
+    spinnerHtml({size: 'lg'}),
+    `<button class="pastel-button" type="button" disabled>${spinnerHtml({size: 'sm', label: ''})} Saving…</button>`,
+  ].join('\n')}
+/>
+
+## Import
+
+- Svelte: `import {Spinner} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/spinner.css`).
