@@ -783,6 +783,53 @@ describe('separator', () => {
   });
 });
 
+describe('tabs', () => {
+  let css = '';
+  before(async () => {
+    css = await read('tabs.css');
+  });
+
+  test('the tabs sit in a row on a thin line, and scroll when there are many', () => {
+    const list = rules(css, '.pastel-tabs__list');
+    assert.match(list, /display: flex/);
+    assert.match(
+      list,
+      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(list, /overflow-x: auto/);
+  });
+
+  test('a tab is as tall as a control and muted until chosen', () => {
+    const tab = rules(css, '.pastel-tabs__tab');
+    assert.match(tab, /min-height: var\(--pastel-control-md\)/);
+    assert.match(tab, /color: var\(--pastel-ink-muted\)/);
+    assert.match(tab, /white-space: nowrap/);
+    assert.match(rules(css, '.pastel-tabs__tab:hover'), /color: var\(--pastel-accent\)/);
+    const chosen = rules(css, ".pastel-tabs__tab[aria-selected='true']");
+    assert.match(chosen, /color: var\(--pastel-ink\)/);
+    assert.match(chosen, /border-bottom-color: var\(--pastel-accent\)/);
+    assert.match(tab, /border-bottom: var\(--pastel-border-width-focus\) solid transparent/);
+    assert.match(rules(css, '.pastel-tabs__tab:disabled'), /opacity: 0\.5/);
+  });
+
+  test('focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-tabs__tab:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, '.pastel-tabs__panel:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
+
+  test('a panel has room above and below', () => {
+    assert.match(rules(css, '.pastel-tabs__panel'), /padding-block: var\(--pastel-space-4\)/);
+  });
+
+  test('in forced colors, the chosen tab keeps its line', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*border-bottom-color: Highlight/);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
