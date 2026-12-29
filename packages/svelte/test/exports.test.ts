@@ -27,9 +27,16 @@ test('exports every component', () => {
     'Alert',
     'Spinner',
     'Progress',
+    'Toaster',
   ]) {
     expect(index).toContain(`export {default as ${name}} from './${name}.svelte';`);
   }
+});
+
+test('exports the toast functions and types', () => {
+  expect(index).toContain(
+    "export {dismissToast, toast, type Toast, type ToastOptions} from './toast.svelte.ts';",
+  );
 });
 
 test('bundlers may drop the entry point when nothing from it is used', async () => {

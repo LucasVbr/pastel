@@ -1,0 +1,164 @@
+import {fireEvent, render, screen} from '@testing-library/svelte';
+import {flushSync} from 'svelte';
+import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
+import Toaster from '../src/lib/Toaster.svelte';
+import {dismissToast, toast} from '../src/lib/toast.svelte.ts';
+
+const show = (fn: () => string) => {
+  const id = fn();
+  flushSync();
+  return id;
+};
+const advance = (ms: number) => {
+  vi.advanceTimersByTime(ms);
+  flushSync();
+};
+const section = () => screen.getByRole('region', {name: 'Notifications'});
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  dismissToast();
+});
+afterEach(() => vi.useRealTimers());
+
+describe('Toaster', () => {
+  test('both live regions exist before any toast', () => {
+    render(Toaster);
+    expect(section().className).toBe('pastel-toaster');
+    expect(screen.getByRole('status').children).toHaveLength(0);
+    expect(screen.getByRole('alert').children).toHaveLength(0);
+  });
+
+  test('takes another name', () => {
+    render(Toaster, {label: 'Avis'});
+    expect(screen.getByRole('region', {name: 'Avis'})).toBeTruthy();
+  });
+
+  test('an info goes in the polite region, a danger in the alert region', () => {
+    render(Toaster);
+    show(() => toast('Saved.'));
+    show(() => toast.danger('Failed.', {title: 'Payment declined'}));
+    const polite = screen.getByRole('status');
+    expect(polite.textContent).toContain('Saved.');
+    const urgent = screen.getByRole('alert');
+    expect(urgent.textContent).toContain('Failed.');
+    expect(urgent.querySelector('.pastel-alert__title')?.textContent).toBe('Payment declined');
+  });
+
+  test('a toast is an alert in its tone', () => {
+    render(Toaster);
+    show(() => toast.success('Sent.'));
+    const item = screen.getByRole('status').firstElementChild as HTMLElement;
+    expect(item.localName).toBe('div');
+    expect(item.className).toBe('pastel-alert pastel-alert--success pastel-toast');
+  });
+
+  test('disappears after 5 seconds; a danger stays', () => {
+    render(Toaster);
+    show(() => toast('Saved.'));
+    show(() => toast.danger('Failed.'));
+    advance(4999);
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+    advance(1);
+    expect(screen.queryByText('Saved.')).toBeNull();
+    advance(60_000);
+    expect(screen.queryByText('Failed.')).not.toBeNull();
+  });
+
+  test('pauses while hovered, then resumes for the remaining time', async () => {
+    render(Toaster);
+    show(() => toast('Saved.'));
+    advance(3000);
+    await fireEvent.pointerEnter(section());
+    advance(10_000);
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+    await fireEvent.pointerLeave(section());
+    advance(1999);
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+    advance(1);
+    expect(screen.queryByText('Saved.')).toBeNull();
+  });
+
+  test('pauses while focus is inside', async () => {
+    render(Toaster);
+    show(() => toast('Saved.'));
+    screen.getByRole('button', {name: 'Dismiss'}).focus();
+    flushSync();
+    advance(10_000);
+    expect(screen.queryByText('Saved.')).not.toBeNull();
+  });
+
+  test('closing a toast while paused leaves no timer behind', async () => {
+    render(Toaster);
+    const first = show(() => toast('First.'));
+    show(() => toast('Second.'));
+    await fireEvent.pointerEnter(section());
+    dismissToast(first);
+    flushSync();
+    // Only the toast still shown gets its timer back, for the 5 seconds it had left.
+    const timeout = vi.spyOn(globalThis, 'setTimeout');
+    await fireEvent.pointerLeave(section());
+    expect(timeout.mock.calls.filter(([, delay]) => delay === 5000)).toHaveLength(1);
+    advance(5000);
+    expect(screen.queryByText('Second.')).toBeNull();
+    expect(screen.queryByText('First.')).toBeNull();
+  });
+
+  test('a close button named Dismiss, or the given label, closes it', async () => {
+    render(Toaster, {dismissLabel: 'Fermer'});
+    show(() => toast('Saved.'));
+    await fireEvent.click(screen.getByRole('button', {name: 'Fermer'}));
+    flushSync();
+    expect(screen.queryByText('Saved.')).toBeNull();
+  });
+
+  test('Escape closes the focused toast', async () => {
+    render(Toaster);
+    show(() => toast('First.'));
+    show(() => toast('Second.'));
+    const [, second] = screen.getAllByRole('button', {name: 'Dismiss'});
+    second.focus();
+    await fireEvent.keyDown(second, {key: 'Escape'});
+    flushSync();
+    expect(screen.queryByText('Second.')).toBeNull();
+    expect(screen.queryByText('First.')).not.toBeNull();
+  });
+
+  test('closing the focused toast moves focus to the next one, else the previous', async () => {
+    render(Toaster);
+    show(() => toast('First.'));
+    show(() => toast('Second.'));
+    show(() => toast('Third.'));
+    const buttons = () => screen.getAllByRole('button', {name: 'Dismiss'});
+    buttons()[1].focus();
+    await fireEvent.click(buttons()[1]);
+    flushSync();
+    expect(document.activeElement).toBe(buttons()[1]);
+    expect(buttons()[1].closest('.pastel-toast')?.textContent).toContain('Third.');
+    await fireEvent.click(buttons()[1]);
+    flushSync();
+    expect(document.activeElement).toBe(buttons()[0]);
+  });
+
+  test('closing the last focused toast gives focus back to where it was', async () => {
+    const {container} = render(Toaster);
+    const before = document.createElement('button');
+    container.append(before);
+    before.focus();
+    show(() => toast('Saved.'));
+    const close = screen.getByRole('button', {name: 'Dismiss'});
+    close.focus();
+    await fireEvent.click(close);
+    flushSync();
+    expect(document.activeElement).toBe(before);
+  });
+
+  test('the newest toast comes last', () => {
+    render(Toaster);
+    show(() => toast('First.'));
+    show(() => toast('Second.'));
+    const items = [...screen.getByRole('status').children].map((li) => li.textContent);
+    expect(items[0]).toContain('First.');
+    expect(items[1]).toContain('Second.');
+  });
+});
