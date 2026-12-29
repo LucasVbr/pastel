@@ -414,3 +414,54 @@ ${buttons.join('\n')}
 ${panels.join('\n')}
 </div>`;
 }
+
+/** Where the page sits: links to the pages above it, then the current page. */
+export function breadcrumbHtml({items}: {items: {label: string; href?: string}[]}): string {
+  const entries = items.map(({label, href}, index) =>
+    index === items.length - 1
+      ? `    <li class="pastel-breadcrumb__item"><span aria-current="page">${label}</span></li>`
+      : `    <li class="pastel-breadcrumb__item"><a class="pastel-link pastel-link--muted" href="${href}">${label}</a></li>`,
+  );
+  return `<nav class="pastel-breadcrumb" aria-label="Breadcrumb">
+  <ol class="pastel-breadcrumb__list">
+${entries.join('\n')}
+  </ol>
+</nav>`;
+}
+
+/** The pages to show, as the Svelte Pagination works them out. */
+function paginationPages(page: number, count: number): (number | 'gap')[] {
+  const range = (from: number, to: number) =>
+    Array.from({length: to - from + 1}, (_, index) => from + index);
+  if (count <= 7) return range(1, count);
+  if (page <= 4) return [...range(1, 5), 'gap', count];
+  if (page >= count - 3) return [1, 'gap', ...range(count - 4, count)];
+  return [1, 'gap', page - 1, page, page + 1, 'gap', count];
+}
+
+/** Links to the pages of a long list, with Previous and Next at the ends. */
+export function paginationHtml({
+  page,
+  count,
+  href,
+}: {
+  page: number;
+  count: number;
+  href: (page: number) => string;
+}): string {
+  const end = (text: string, to: number) =>
+    to < 1 || to > count
+      ? `<a class="pastel-pagination__link" role="link" aria-disabled="true">${text}</a>`
+      : `<a class="pastel-pagination__link" href="${href(to)}">${text}</a>`;
+  const items = paginationPages(page, count).map((item) =>
+    item === 'gap'
+      ? '<span class="pastel-pagination__gap" aria-hidden="true">…</span>'
+      : `<a class="pastel-pagination__link" href="${href(item)}"${item === page ? ' aria-current="page"' : ''}>${item}</a>`,
+  );
+  const entries = [end('Previous', page - 1), ...items, end('Next', page + 1)];
+  return `<nav class="pastel-pagination" aria-label="Pagination">
+  <ul class="pastel-pagination__list">
+${entries.map((entry) => `    <li>${entry}</li>`).join('\n')}
+  </ul>
+</nav>`;
+}

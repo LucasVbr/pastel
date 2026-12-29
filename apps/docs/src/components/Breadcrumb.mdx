@@ -1,0 +1,36 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {breadcrumbHtml} from '../html.ts';
+import * as BreadcrumbStories from './Breadcrumb.stories.svelte';
+
+<Meta of={BreadcrumbStories} />
+
+# Breadcrumb
+
+Where the page sits, with links to the pages above it. Use it when pages nest at least three levels deep; it does not replace the main navigation.
+
+<Canvas of={BreadcrumbStories.Playground} />
+<Controls of={BreadcrumbStories.Playground} />
+
+`items` go from the top page down. The last one is the current page: it is not a link, and screen readers hear "current page". The slashes between items are drawn, not read.
+
+## Long
+
+It wraps onto the next line instead of overflowing.
+
+<Canvas of={BreadcrumbStories.Long} />
+
+## HTML
+
+It uses the [Link](?path=/docs/components-link--docs) styles: import `link.css` too if you import the files one by one.
+
+<Source
+  language="html"
+  code={breadcrumbHtml({
+    items: [{label: 'Home', href: '/'}, {label: 'Projects', href: '/projects'}, {label: 'Pastel'}],
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Breadcrumb} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/link.css` and `@lucasvbr/pastel-css/breadcrumb.css`).

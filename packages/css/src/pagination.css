@@ -1,0 +1,64 @@
+@layer pastel {
+  /* Links to the pages of a long list, with Previous and Next at the ends. */
+  .pastel-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pastel-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pastel-pagination__link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--pastel-control-md);
+    min-height: var(--pastel-control-md);
+    padding: 0 var(--pastel-space-2);
+    color: var(--pastel-ink);
+    font-size: var(--pastel-text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: var(--pastel-radius-field);
+  }
+
+  .pastel-pagination__link:hover {
+    color: var(--pastel-accent);
+    background: var(--pastel-accent-soft);
+  }
+
+  .pastel-pagination__link:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-pagination__link[aria-current='page'] {
+    color: var(--pastel-accent);
+    font-weight: 600;
+    background: var(--pastel-accent-soft);
+  }
+
+  /* Previous on the first page, Next on the last: shown, going nowhere. */
+  .pastel-pagination__link[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .pastel-pagination__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--pastel-control-sm);
+    color: var(--pastel-ink-muted);
+  }
+
+  @media (forced-colors: active) {
+    .pastel-pagination__link[aria-current='page'] {
+      outline: var(--pastel-border-width-default) solid CanvasText;
+    }
+  }
+}

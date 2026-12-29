@@ -39,6 +39,8 @@ test('exports every component', () => {
     'TabList',
     'Tab',
     'TabPanel',
+    'Breadcrumb',
+    'Pagination',
   ]) {
     expect(index).toContain(`export {default as ${name}} from './${name}.svelte';`);
   }

@@ -2,12 +2,14 @@ import {
   Alert,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
   Checkbox,
   Dialog,
   Field,
   Link,
+  Pagination,
   Progress,
   Separator,
   Spinner,
@@ -24,6 +26,7 @@ import {
   alertHtml,
   avatarHtml,
   badgeHtml,
+  breadcrumbHtml,
   buttonHtml,
   cardHtml,
   checkboxHtml,
@@ -31,6 +34,7 @@ import {
   fieldHtml,
   linkHtml,
   menuHtml,
+  paginationHtml,
   progressHtml,
   radioGroupHtml,
   selectHtml,
@@ -163,6 +167,31 @@ describe('tabsHtml', () => {
       ],
     });
     same(html, container);
+  });
+});
+
+describe('breadcrumbHtml', () => {
+  test('matches Breadcrumb', () => {
+    const items = [
+      {label: 'Home', href: '/'},
+      {label: 'Projects', href: '/projects'},
+      {label: 'Pastel'},
+    ];
+    const {container} = render(Breadcrumb, {items});
+    same(breadcrumbHtml({items}), container);
+  });
+});
+
+describe('paginationHtml', () => {
+  const href = (page: number) => `?page=${page}`;
+  test.each([
+    [1, 3],
+    [5, 10],
+    [10, 10],
+    [2, 8],
+  ])('matches Pagination at page %i of %i', (page, count) => {
+    const {container} = render(Pagination, {page, count, href});
+    same(paginationHtml({page, count, href}), container);
   });
 });
 

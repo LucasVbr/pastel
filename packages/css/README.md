@@ -149,6 +149,17 @@ Tabs: `pastel-tabs` around a `pastel-tabs__list` (`role="tablist"`) of
 and their `pastel-tabs__panel` (`role="tabpanel"`, `hidden` when not chosen).
 Choosing a tab, and the arrow keys, are up to your script.
 
+Breadcrumb: `<nav class="pastel-breadcrumb" aria-label="Breadcrumb">` around
+an `<ol class="pastel-breadcrumb__list">` of `pastel-breadcrumb__item`; the
+links are `pastel-link pastel-link--muted` and the last item is
+`<span aria-current="page">`.
+
+Pagination: `<nav class="pastel-pagination" aria-label="Pagination">` around a
+`<ul class="pastel-pagination__list">` of `pastel-pagination__link` links; the
+current page has `aria-current="page"`, "…" is a `pastel-pagination__gap`
+with `aria-hidden="true"`, and Previous or Next at an end has no `href` and
+`aria-disabled="true"`.
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same
