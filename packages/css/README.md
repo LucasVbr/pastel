@@ -71,6 +71,14 @@ fieldset (ARIA does not allow `aria-invalid` on a radio):
       <label class="pastel-check"><input class="pastel-radio" type="radio" name="delivery" value="shop"> In a shop</label>
     </fieldset>
 
+Switch: `pastel-switch` on a checkbox with `role="switch"`, which screen
+readers announce as on or off. The knob does not slide when the system asks
+for reduced motion:
+
+    <label class="pastel-check">
+      <input class="pastel-switch" type="checkbox" role="switch"> Dark mode
+    </label>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

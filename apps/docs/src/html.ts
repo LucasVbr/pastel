@@ -200,3 +200,20 @@ export function radioGroupHtml({
       : '';
   return `<fieldset ${attributes.join(' ')}>\n  <legend class="pastel-label">${legend}</legend>${radios.join('')}${message}\n</fieldset>`;
 }
+
+export function switchHtml({label, id, checked, disabled, ...messages}: CheckArgs): string {
+  const attributes = [
+    'class="pastel-switch"',
+    'type="checkbox"',
+    'role="switch"',
+    `id="${id}"`,
+    ...messageAttributes(id, messages),
+  ];
+  if (checked) attributes.push('checked');
+  if (disabled) attributes.push('disabled');
+  return frame(
+    id,
+    `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
+    messages,
+  );
+}

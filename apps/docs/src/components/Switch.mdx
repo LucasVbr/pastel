@@ -1,0 +1,45 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {switchHtml} from '../html.ts';
+import * as SwitchStories from './Switch.stories.svelte';
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+An on/off setting that takes effect at once, such as dark mode. For a choice confirmed later with a button, prefer a [Checkbox](?path=/docs/components-checkbox--docs). It is a native checkbox with `role="switch"`, so screen readers say "on" or "off"; bind `checked`. The knob does not slide when the system asks for reduced motion.
+
+<Canvas of={SwitchStories.Playground} />
+<Controls of={SwitchStories.Playground} />
+
+```svelte
+<Switch label="Dark mode" bind:checked={dark} />
+```
+
+## States
+
+<Canvas of={SwitchStories.States} />
+<Source
+  language="html"
+  code={[
+    switchHtml({label: 'Off', id: 'off'}),
+    switchHtml({label: 'On', id: 'on', checked: true}),
+    switchHtml({label: 'Disabled', id: 'disabled', disabled: true}),
+  ].join('\n\n')}
+/>
+
+## Error
+
+<Canvas of={SwitchStories.Error} />
+<Source
+  language="html"
+  code={switchHtml({
+    label: 'Nightly backups',
+    id: 'backups',
+    error: 'Backups need a paid plan: upgrade or turn them off.',
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Switch} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).

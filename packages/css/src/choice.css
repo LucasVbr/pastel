@@ -7,6 +7,12 @@
     cursor: pointer;
   }
 
+  /* In a field's column, the label stays as wide as its text: a click far to
+     the right must not toggle the control. */
+  .pastel-field > .pastel-check {
+    align-self: flex-start;
+  }
+
   .pastel-check:has(:disabled) {
     color: var(--pastel-ink-muted);
     cursor: not-allowed;
@@ -99,5 +105,86 @@
   .pastel-radio:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  /* A switch: a checkbox with role="switch", drawn as a track and a knob. */
+  .pastel-switch {
+    --pastel-switch-size: calc(var(--pastel-text-base) * 1.25);
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: calc(var(--pastel-switch-size) * 2);
+    height: var(--pastel-switch-size);
+    margin: 0;
+    padding: calc(var(--pastel-switch-size) * 0.125);
+    font: inherit;
+    color: var(--pastel-surface);
+    background-color: var(--pastel-border-strong);
+    border-radius: var(--pastel-radius-pill);
+    cursor: inherit;
+  }
+
+  .pastel-switch::before {
+    content: '';
+    width: calc(var(--pastel-switch-size) * 0.75);
+    height: calc(var(--pastel-switch-size) * 0.75);
+    background-color: currentColor;
+    border-radius: var(--pastel-radius-pill);
+    transition: transform 150ms ease;
+  }
+
+  .pastel-switch:checked {
+    color: var(--pastel-on-accent);
+    background-color: var(--pastel-accent);
+  }
+
+  .pastel-switch:checked::before {
+    transform: translateX(var(--pastel-switch-size));
+  }
+
+  .pastel-switch[aria-invalid='true'] {
+    outline: var(--pastel-border-width-default) solid var(--pastel-danger);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-switch::before {
+      transition: none;
+    }
+  }
+
+  /* Forced colors (Windows High Contrast) replace backgrounds with the system
+     colors: paint the tick, dot and knob in the text color, and mark checked
+     controls with the highlight color. */
+  @media (forced-colors: active) {
+    .pastel-checkbox::before,
+    .pastel-radio::before,
+    .pastel-switch::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .pastel-checkbox:checked,
+    .pastel-checkbox:indeterminate,
+    .pastel-radio:checked,
+    .pastel-switch:checked {
+      border-color: Highlight;
+    }
+
+    .pastel-switch {
+      border: var(--pastel-border-width-default) solid CanvasText;
+    }
   }
 }

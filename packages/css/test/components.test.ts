@@ -199,6 +199,12 @@ describe('field', () => {
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
   });
 
+  test('in forced colors, the select gets its native arrow back', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
+    assert.match(forced, /\.pastel-select \{[^}]*appearance: auto/);
+    assert.match(forced, /\.pastel-select \{[^}]*background-image: none/);
+  });
+
   test('textarea looks like an input and grows vertically', () => {
     assert.match(rules(css, '.pastel-textarea'), /border-radius: var\(--pastel-radius-field\)/);
     assert.match(rules(css, '.pastel-textarea'), /resize: vertical/);
@@ -305,6 +311,49 @@ describe('choice', () => {
     assert.match(fieldset, /min-width: 0/);
     assert.match(fieldset, /flex-direction: column/);
     assert.match(fieldset, /gap: var\(--pastel-space-2\)/);
+  });
+
+  test('switch is a pill twice as wide as tall', () => {
+    const track = rules(css, '.pastel-switch');
+    assert.match(track, /--pastel-switch-size: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(track, /appearance: none/);
+    assert.match(track, /width: calc\(var\(--pastel-switch-size\) \* 2\)/);
+    assert.match(track, /height: var\(--pastel-switch-size\)/);
+    assert.match(track, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(track, /background-color: var\(--pastel-border-strong\)/);
+    assert.match(rules(css, '.pastel-switch:checked'), /background-color: var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, '.pastel-switch:focus-visible'),
+      /outline-offset: var\(--pastel-focus-offset\)/,
+    );
+    assert.match(rules(css, '.pastel-switch:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, ".pastel-switch[aria-invalid='true']"),
+      /outline: var\(--pastel-border-width-default\) solid var\(--pastel-danger\)/,
+    );
+  });
+
+  test('the switch knob slides, unless motion is reduced', () => {
+    assert.match(rules(css, '.pastel-switch::before'), /transition: /);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.pastel-switch::before \{\s*transition: none/,
+    );
+  });
+
+  test('a check label is only as wide as its content, even in a field', () => {
+    assert.match(rules(css, '.pastel-field > .pastel-check'), /align-self: flex-start/);
+  });
+
+  test('in forced colors, a checked control stays visible', () => {
+    const forced = css.match(/@media \(forced-colors: active\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
+    assert.match(forced, /forced-color-adjust: none/);
+    assert.match(forced, /background-color: CanvasText/);
+    assert.match(forced, /border-color: Highlight/);
+    assert.match(
+      forced,
+      /\.pastel-switch \{[^}]*border: var\(--pastel-border-width-default\) solid CanvasText/,
+    );
   });
 
   test('the legend lines up with the options', () => {

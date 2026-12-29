@@ -123,4 +123,12 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  /* Forced colors remove gradient backgrounds: use the native arrow instead. */
+  @media (forced-colors: active) {
+    .pastel-select {
+      appearance: auto;
+      background-image: none;
+    }
+  }
 }

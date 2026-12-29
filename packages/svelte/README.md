@@ -94,6 +94,13 @@ and `error`:
 </RadioGroup>
 ```
 
+`Switch`: an on/off setting that applies at once, such as dark mode. It is a
+checkbox with `role="switch"`; bind `checked`. It takes `hint` and `error`:
+
+```svelte
+<Switch label="Dark mode" bind:checked={dark} />
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte
