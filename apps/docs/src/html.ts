@@ -314,3 +314,30 @@ export function dialogHtml({
     : '';
   return `<dialog class="pastel-dialog" aria-labelledby="${id}-title">\n  <div class="pastel-dialog__header">\n    <h2 class="pastel-dialog__title" id="${id}-title">${title}</h2>\n    ${closeButtonHtml('Close')}\n  </div>\n  <div class="pastel-dialog__body">${text}</div>${row}\n</dialog>`;
 }
+
+type MenuEntry = string | {text: string; tone?: 'danger'};
+
+/** A menu button and its menu, tied by `--pastel-anchor`. `'---'` is a separator. */
+export function menuHtml({
+  id,
+  label,
+  items,
+}: {
+  id: string;
+  label: string;
+  items: MenuEntry[];
+}): string {
+  const anchor = `style="--pastel-anchor: --${id}"`;
+  const entries = items.map((entry) => {
+    if (entry === '---') return '<hr class="pastel-menu__separator">';
+    const {text, tone} = typeof entry === 'string' ? {text: entry, tone: undefined} : entry;
+    const css = classes('pastel-menu__item', tone && `pastel-menu__item--${tone}`);
+    return `<button class="${css}" type="button" role="menuitem" tabindex="-1">${text}</button>`;
+  });
+  return [
+    `<button class="pastel-button pastel-anchor" type="button" id="${id}-button" popovertarget="${id}-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" ${anchor}>${label}</button>`,
+    `<div class="pastel-menu pastel-menu--anchored" id="${id}-menu" popover="auto" role="menu" tabindex="-1" aria-labelledby="${id}-button" ${anchor}>`,
+    ...entries.map((entry) => `  ${entry}`),
+    '</div>',
+  ].join('\n');
+}
