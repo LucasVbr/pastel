@@ -111,6 +111,36 @@ errors). A toast is an alert with `pastel-toast` (`toast.css` needs
 `alert.css`); showing, timing and announcing them is up to your script, or use
 the Svelte `Toaster`.
 
+Dialog: `pastel-dialog` on a native `<dialog>`, opened with `showModal()`: a
+title, a body that scrolls and a row of actions, over a dimmed page:
+
+    <dialog class="pastel-dialog" aria-labelledby="delete-title">
+      <div class="pastel-dialog__header">
+        <h2 class="pastel-dialog__title" id="delete-title">Delete the project?</h2>
+      </div>
+      <div class="pastel-dialog__body"><p>This cannot be undone.</p></div>
+      <div class="pastel-dialog__actions">…buttons…</div>
+    </dialog>
+
+Menu: `pastel-menu` on a popover of `pastel-menu__item` buttons (with
+`--danger`) and `pastel-menu__separator`. Give the button `pastel-anchor`, the
+menu `pastel-menu--anchored` and both the same `--pastel-anchor` to open it
+under the button where the browser supports anchor positioning; the keyboard
+is up to your script:
+
+    <button class="pastel-button pastel-anchor" popovertarget="project-menu"
+      aria-haspopup="menu" aria-expanded="false" style="--pastel-anchor: --project">Project</button>
+    <div class="pastel-menu pastel-menu--anchored" id="project-menu" popover role="menu"
+      style="--pastel-anchor: --project">
+      <button class="pastel-menu__item" type="button" role="menuitem" tabindex="-1">Rename</button>
+    </div>
+
+Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
+its element by `aria-describedby`; showing it on hover and focus is up to your
+script. `pastel-anchor`, `pastel-tooltip--anchored` and the same
+`--pastel-anchor` place it above the element where the browser supports
+anchor positioning. Never put in it something the person needs.
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 

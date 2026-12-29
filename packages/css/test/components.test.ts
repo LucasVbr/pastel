@@ -552,6 +552,149 @@ describe('toast', () => {
   });
 });
 
+describe('dialog', () => {
+  let css = '';
+  before(async () => {
+    css = await read('dialog.css');
+  });
+
+  test('a dialog is a card that fits the screen', () => {
+    const dialog = rules(css, '.pastel-dialog');
+    assert.match(dialog, /background: var\(--pastel-surface\)/);
+    assert.match(dialog, /color: var\(--pastel-ink\)/);
+    assert.match(
+      dialog,
+      /border: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(dialog, /border-radius: var\(--pastel-radius-card\)/);
+    assert.match(dialog, /padding: 0/);
+    assert.match(
+      dialog,
+      /width: min\(calc\(100% - var\(--pastel-space-4\) \* 2\), calc\(var\(--pastel-space-12\) \* 11\)\)/,
+    );
+    assert.match(dialog, /max-height: calc\(100% - var\(--pastel-space-4\) \* 2\)/);
+    assert.match(dialog, /box-shadow: [^;]*color-mix\(in srgb, black /);
+  });
+
+  test('the body scrolls, the actions line up at the end', () => {
+    assert.match(rules(css, '.pastel-dialog__body'), /overflow: auto/);
+    const actions = rules(css, '.pastel-dialog__actions');
+    assert.match(actions, /justify-content: flex-end/);
+    assert.match(actions, /flex-wrap: wrap/);
+    assert.match(actions, /gap: var\(--pastel-space-2\)/);
+    assert.match(rules(css, '.pastel-dialog__title'), /font-size: var\(--pastel-text-lg\)/);
+  });
+
+  test('the page behind is dimmed', () => {
+    assert.match(
+      rules(css, '.pastel-dialog::backdrop'),
+      /background: color-mix\(in srgb, black 40%, transparent\)/,
+    );
+  });
+
+  test('it fades in, except when the system asks for less motion', () => {
+    assert.match(rules(css, '.pastel-dialog[open]'), /animation: pastel-dialog-in /);
+    assert.match(css, /@keyframes pastel-dialog-in/);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.pastel-dialog\[open\] \{\s*animation: none/,
+    );
+  });
+
+  test('in forced colors, the box keeps an outline', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText/);
+  });
+});
+
+describe('menu', () => {
+  let css = '';
+  before(async () => {
+    css = await read('menu.css');
+  });
+
+  test('a menu is a small floating card, free of the popover defaults', () => {
+    const menu = rules(css, '.pastel-menu');
+    assert.match(menu, /margin: 0/);
+    assert.match(menu, /inset: auto/);
+    assert.match(menu, /background: var\(--pastel-surface\)/);
+    assert.match(menu, /border: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/);
+    assert.match(menu, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(menu, /padding: var\(--pastel-space-1\)/);
+    assert.match(menu, /min-width: calc\(var\(--pastel-space-12\) \* 3\.5\)/);
+    assert.match(menu, /box-shadow: [^;]*color-mix\(in srgb, black /);
+  });
+
+  test('items fill the width, are as tall as a small control and light up on focus', () => {
+    const item = rules(css, '.pastel-menu__item');
+    assert.match(item, /width: 100%/);
+    assert.match(item, /min-height: var\(--pastel-control-sm\)/);
+    assert.match(item, /text-align: start/);
+    assert.match(
+      rules(css, '.pastel-menu__item:focus-visible'),
+      /background: var\(--pastel-accent-soft\)/,
+    );
+    assert.match(rules(css, '.pastel-menu__item:hover'), /background: var\(--pastel-accent-soft\)/);
+    assert.match(rules(css, '.pastel-menu__item--danger'), /color: var\(--pastel-danger\)/);
+    assert.match(rules(css, '.pastel-menu__item:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, '.pastel-menu__separator'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+  });
+
+  test('in plain HTML, an anchored menu sits under its trigger where the browser can', () => {
+    assert.match(
+      css,
+      /@supports \(position-area: block-end\) \{[\s\S]*\.pastel-menu--anchored \{[\s\S]*position-anchor: var\(--pastel-anchor\)/,
+    );
+    assert.match(css, /position-try-fallbacks: flip-block, flip-inline/);
+    assert.match(css, /anchor-name: var\(--pastel-anchor\)/);
+  });
+
+  test('in forced colors, the menu keeps an outline and the focused item shows', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText[\s\S]*Highlight/,
+    );
+  });
+});
+
+describe('tooltip', () => {
+  let css = '';
+  before(async () => {
+    css = await read('tooltip.css');
+  });
+
+  test('a tooltip is a small dark label, free of the popover defaults', () => {
+    const tip = rules(css, '.pastel-tooltip');
+    assert.match(tip, /margin: 0/);
+    assert.match(tip, /inset: auto/);
+    assert.match(tip, /border: 0/);
+    assert.match(tip, /background: var\(--pastel-ink\)/);
+    assert.match(tip, /color: var\(--pastel-surface\)/);
+    assert.match(tip, /font-size: var\(--pastel-text-sm\)/);
+    assert.match(tip, /padding: var\(--pastel-space-1\) var\(--pastel-space-2\)/);
+    assert.match(tip, /max-width: calc\(var\(--pastel-space-12\) \* 5\.5\)/);
+    assert.match(tip, /border-radius: calc\(var\(--pastel-radius-field\) \/ 2\)/);
+    assert.match(tip, /pointer-events: none/);
+  });
+
+  test('in plain HTML, an anchored tooltip sits above its element where the browser can', () => {
+    assert.match(
+      css,
+      /@supports \(position-area: block-start\) \{[\s\S]*\.pastel-tooltip--anchored \{[\s\S]*position-anchor: var\(--pastel-anchor\)/,
+    );
+    assert.match(css, /position-area: block-start/);
+  });
+
+  test('in forced colors, it keeps an outline in the system colors', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*background: Canvas[\s\S]*color: CanvasText[\s\S]*CanvasText/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');

@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Checkbox,
+  Dialog,
   Field,
   Progress,
   Spinner,
@@ -24,7 +25,9 @@ import {
   buttonHtml,
   cardHtml,
   checkboxHtml,
+  dialogHtml,
   fieldHtml,
+  menuHtml,
   progressHtml,
   radioGroupHtml,
   selectHtml,
@@ -32,9 +35,12 @@ import {
   switchHtml,
   textareaHtml,
   toastHtml,
+  tooltipHtml,
 } from '../src/html.ts';
+import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import SettingsTip from './SettingsTip.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -273,6 +279,64 @@ describe('toastHtml', () => {
     shown.append(item);
     same(toastHtml({tone, title, text: message}), shown);
     dismissToast();
+  });
+});
+
+describe('dialogHtml', () => {
+  test.each([
+    {title: 'Delete the project?', text: 'This cannot be undone.'},
+    {title: 'Delete the project?', text: 'This cannot be undone.', actions: ['Delete']},
+  ] as const)('matches Dialog %o', ({actions, text: content, title}) => {
+    const {container} = render(Dialog, {
+      title,
+      children: text(content),
+      actions: actions && createRawSnippet(() => ({render: () => buttonHtml({text: actions[0]})})),
+    });
+    const id =
+      container
+        .querySelector('dialog')
+        ?.getAttribute('aria-labelledby')
+        ?.replace(/-title$/, '') ?? '';
+    same(dialogHtml({id, title, text: content, actions: actions && [...actions]}), container);
+  });
+});
+
+/** In plain HTML the menu is anchored by CSS; the Svelte one places itself. */
+function withoutAnchors(html: string) {
+  const root = parsed(html);
+  for (const el of root.querySelectorAll('[style]')) el.removeAttribute('style');
+  for (const name of ['pastel-anchor', 'pastel-menu--anchored', 'pastel-tooltip--anchored']) {
+    for (const el of root.querySelectorAll(`.${name}`)) el.classList.remove(name);
+  }
+  return root;
+}
+
+describe('menuHtml', () => {
+  test('matches Menu', () => {
+    const {container} = render(ActionsMenu);
+    const id = container.querySelector('[role="menu"]')?.id.replace(/-menu$/, '') ?? '';
+    const html = menuHtml({
+      id,
+      label: 'Actions',
+      items: ['Rename', 'Duplicate', '---', {text: 'Delete', tone: 'danger'}],
+    });
+    expect(canonical(withoutAnchors(html))).toBe(canonical(container));
+    expect(html).toContain(`style="--pastel-anchor: --${id}"`);
+  });
+});
+
+describe('tooltipHtml', () => {
+  test('matches Tooltip', () => {
+    const {container} = render(SettingsTip);
+    const id = container.querySelector('[role="tooltip"]')?.id.replace(/-tooltip$/, '') ?? '';
+    const button = buttonHtml({icon: true, label: 'Settings', text: '⚙'})
+      .replace(
+        'class="pastel-button pastel-button--icon"',
+        'class="pastel-button pastel-button--icon pastel-anchor"',
+      )
+      .replace('>⚙', ` aria-describedby="${id}-tooltip" style="--pastel-anchor: --${id}">⚙`);
+    const html = `${button}\n${tooltipHtml({id, text: 'Account settings'})}`;
+    expect(canonical(withoutAnchors(html))).toBe(canonical(container));
   });
 });
 

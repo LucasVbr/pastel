@@ -138,6 +138,43 @@ const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
 dismissToast(id);
 ```
 
+`Dialog`: a modal window with a `title`, its content and an `actions`
+snippet. Bind `open`; Escape, the × (`closeLabel`) and a `<form
+method="dialog">` close it and call `onclose`. A click behind closes it only
+with `dismissible`:
+
+```svelte
+<Dialog title="Delete the project?" bind:open>
+  <p>This cannot be undone.</p>
+  {#snippet actions()}<Button onclick={() => (open = false)}>Cancel</Button>{/snippet}
+</Dialog>
+```
+
+`Menu`: a button (`label`, or `icon` with a `trigger` snippet) that opens a
+list of `MenuItem` (`onclick`, `tone="danger"`, `disabled`) and
+`MenuSeparator`. The arrows, Home, End and Escape work, and it stays inside
+the window:
+
+```svelte
+<Menu label="Actions">
+  <MenuItem onclick={rename}>Rename</MenuItem>
+  <MenuSeparator />
+  <MenuItem tone="danger" onclick={remove}>Delete</MenuItem>
+</Menu>
+```
+
+`Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
+what its `children` snippet gets on one focusable element; it describes the
+element, which keeps its own name:
+
+```svelte
+<Tooltip text="Copy the link">
+  {#snippet children(target)}
+    <Button icon aria-label="Copy" {...target}><CopyIcon /></Button>
+  {/snippet}
+</Tooltip>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

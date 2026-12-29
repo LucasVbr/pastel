@@ -296,3 +296,53 @@ export function toastHtml({
   const heading = title ? `\n    <p class="pastel-alert__title">${title}</p>` : '';
   return `<div class="${css}">\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>\n  ${closeButtonHtml()}\n</div>`;
 }
+
+/** A dialog: open it with showModal(). `id` names its title, `actions` are button texts. */
+export function dialogHtml({
+  id,
+  title,
+  text,
+  actions,
+}: {
+  id: string;
+  title: string;
+  text: string;
+  actions?: string[];
+}): string {
+  const row = actions?.length
+    ? `\n  <div class="pastel-dialog__actions">\n    ${actions.map((action) => buttonHtml({text: action})).join('\n    ')}\n  </div>`
+    : '';
+  return `<dialog class="pastel-dialog" aria-labelledby="${id}-title">\n  <div class="pastel-dialog__header">\n    <h2 class="pastel-dialog__title" id="${id}-title">${title}</h2>\n    ${closeButtonHtml('Close')}\n  </div>\n  <div class="pastel-dialog__body">${text}</div>${row}\n</dialog>`;
+}
+
+type MenuEntry = string | {text: string; tone?: 'danger'};
+
+/** A menu button and its menu, tied by `--pastel-anchor`. `'---'` is a separator. */
+export function menuHtml({
+  id,
+  label,
+  items,
+}: {
+  id: string;
+  label: string;
+  items: MenuEntry[];
+}): string {
+  const anchor = `style="--pastel-anchor: --${id}"`;
+  const entries = items.map((entry) => {
+    if (entry === '---') return '<hr class="pastel-menu__separator">';
+    const {text, tone} = typeof entry === 'string' ? {text: entry, tone: undefined} : entry;
+    const css = classes('pastel-menu__item', tone && `pastel-menu__item--${tone}`);
+    return `<button class="${css}" type="button" role="menuitem" tabindex="-1">${text}</button>`;
+  });
+  return [
+    `<button class="pastel-button pastel-anchor" type="button" id="${id}-button" popovertarget="${id}-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" ${anchor}>${label}</button>`,
+    `<div class="pastel-menu pastel-menu--anchored" id="${id}-menu" popover="auto" role="menu" tabindex="-1" aria-labelledby="${id}-button" ${anchor}>`,
+    ...entries.map((entry) => `  ${entry}`),
+    '</div>',
+  ].join('\n');
+}
+
+/** A tooltip, tied to its element by `aria-describedby` and `--pastel-anchor`. */
+export function tooltipHtml({id, text}: {id: string; text: string}): string {
+  return `<div class="pastel-tooltip pastel-tooltip--anchored" id="${id}-tooltip" role="tooltip" popover="manual" style="--pastel-anchor: --${id}">${text}</div>`;
+}
