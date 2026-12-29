@@ -42,7 +42,7 @@ export function badgeHtml({tone, text}: BadgeArgs): string {
 
 export function avatarHtml({src, alt, initials, size = 'md'}: AvatarArgs): string {
   const css = classes('pastel-avatar', size !== 'md' && `pastel-avatar--${size}`);
-  if (src !== undefined) {
+  if (src) {
     return `<span class="${css}"><img class="pastel-avatar__image" src="${src}" alt="${alt}"></span>`;
   }
   // Without a picture, the initials stand for it: name them, or hide a decorative avatar.

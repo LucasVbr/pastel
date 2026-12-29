@@ -3,6 +3,7 @@
   .pastel-avatar {
     --pastel-avatar-size: var(--pastel-control-md);
     display: inline-flex;
+    vertical-align: middle;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;

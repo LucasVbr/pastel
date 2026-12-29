@@ -16,7 +16,7 @@
 
   // Remember which picture failed: a new src gets its own try.
   let failed = $state<string>();
-  const showImage = $derived(src !== undefined && src !== failed);
+  const showImage = $derived(!!src && src !== failed);
 
   const named = $derived(!showImage && alt !== '');
   const a11y = $derived(

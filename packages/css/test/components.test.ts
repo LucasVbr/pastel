@@ -140,6 +140,10 @@ describe('avatar', () => {
     assert.match(css, /white-space: nowrap/);
   });
 
+  test('lines up with the text around it, with or without a picture', () => {
+    assert.match(css, /\.pastel-avatar \{[^}]*vertical-align: middle/);
+  });
+
   test('the image fills the circle', () => {
     assert.match(css, /\.pastel-avatar__image \{[^}]*object-fit: cover/);
     assert.match(css, /\.pastel-avatar__image \{[^}]*width: 100%/);

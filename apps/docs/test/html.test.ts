@@ -65,6 +65,7 @@ describe('avatarHtml', () => {
   test.each([
     {src: '/lucas.png', alt: 'Lucas', initials: 'LV'},
     {alt: 'Lucas', initials: 'LV'},
+    {src: '', alt: 'Lucas', initials: 'LV'},
     {alt: '', initials: 'LV'},
     {alt: 'Lucas', initials: 'LV', size: 'sm'},
     {src: '/lucas.png', alt: 'Lucas', initials: 'LV', size: 'lg'},

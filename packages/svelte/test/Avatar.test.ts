@@ -22,6 +22,12 @@ describe('Avatar', () => {
     expect(avatar.textContent).toBe('LV');
   });
 
+  test('an empty src counts as no picture', () => {
+    render(Avatar, {...base, src: ''});
+    expect(document.querySelector('img')).toBeNull();
+    expect(screen.getByRole('img', {name: 'Avatar of Lucas'}).textContent).toBe('LV');
+  });
+
   test('falls back to the initials when the image fails', async () => {
     render(Avatar, {...base, src: 'broken.png'});
     await fireEvent.error(screen.getByAltText('Avatar of Lucas'));
