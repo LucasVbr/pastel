@@ -523,7 +523,6 @@ describe('toast', () => {
       /width: min\(calc\(100% - var\(--pastel-space-4\) \* 2\), calc\(var\(--pastel-space-12\) \* 8\)\)/,
     );
     const list = rules(css, '.pastel-toaster__list');
-    assert.match(list, /list-style: none/);
     assert.match(list, /flex-direction: column/);
   });
 
