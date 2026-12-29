@@ -240,3 +240,15 @@ export function alertHtml({tone = 'info', title, live, dismissible, text}: Alert
   const close = dismissible ? `\n  ${closeButtonHtml()}` : '';
   return `<div class="${css}"${role}>\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>${close}\n</div>`;
 }
+
+export function spinnerHtml({
+  label = 'Loading',
+  size = 'md',
+}: {
+  label?: string;
+  size?: Size;
+}): string {
+  const css = classes('pastel-spinner', size !== 'md' && `pastel-spinner--${size}`);
+  const name = label ? `role="status" aria-label="${label}"` : 'aria-hidden="true"';
+  return `<span class="${css}" ${name}></span>`;
+}
