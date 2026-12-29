@@ -8,7 +8,7 @@ Pick the package for your setup. Each one brings the layers below it.
 
 | Your setup                      | Install                                            | You get                                               |
 | ------------------------------- | -------------------------------------------------- | ----------------------------------------------------- |
-| Svelte 5                        | `@lucasvbr/pastel-svelte`                          | Components, with the tokens and styles loaded for you |
+| Svelte 5                        | `@lucasvbr/pastel-svelte`                          | Components, drawn by the tokens and styles you import |
 | Any HTML, no framework          | `@lucasvbr/pastel-css` + `@lucasvbr/pastel-tokens` | The `pastel-*` classes                                |
 | Only the colors, sizes and type | `@lucasvbr/pastel-tokens`                          | The `--pastel-*` CSS variables                        |
 
@@ -16,7 +16,13 @@ Pick the package for your setup. Each one brings the layers below it.
 
 <Source language="bash" code="npm install @lucasvbr/pastel-svelte" />
 
-Importing the package loads the Pastel tokens and styles: there is no CSS to import yourself.
+The package brings the tokens and the styles but does not load them: import them once in your app's CSS, before any component, so your `@layer` order stays yours. With Tailwind 4, declare the layer order first: see [Overriding styles](?path=/docs/usage-overriding-styles--docs).
+
+<Source
+  language="css"
+  code={`@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';`}
+/>
 
 <Source
   language="svelte"

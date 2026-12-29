@@ -24,9 +24,7 @@
     "dist"
   ],
   "sideEffects": [
-    "**/*.css",
-    "./dist/src/index.js",
-    "./src/lib/index.ts"
+    "**/*.css"
   ],
   "publishConfig": {
     "access": "public"
@@ -39,7 +37,7 @@
     "@lucasvbr/pastel-tokens": "^0.2.0"
   },
   "scripts": {
-    "build": "svelte-package -i src/lib -o dist && node scripts/clean-types.ts",
+    "build": "svelte-package -i src/lib -o dist",
     "test": "vitest run",
     "check": "svelte-check",
     "prepublishOnly": "npm run build"
