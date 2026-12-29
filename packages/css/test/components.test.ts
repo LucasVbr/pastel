@@ -413,6 +413,10 @@ describe('alert', () => {
   });
 });
 
+test('a button spaces out an icon or a spinner from its text', async () => {
+  assert.match(rules(await read('button.css'), '.pastel-button'), /gap: var\(--pastel-space-2\)/);
+});
+
 describe('spinner', () => {
   let css = '';
   before(async () => {
@@ -426,6 +430,10 @@ describe('spinner', () => {
     assert.match(spinner, /height: var\(--pastel-spinner-size\)/);
     assert.match(spinner, /border-radius: var\(--pastel-radius-pill\)/);
     assert.match(spinner, /border-top-color: var\(--pastel-accent\)/);
+    assert.match(
+      spinner,
+      /border: var\(--pastel-border-width-focus\) solid var\(--pastel-accent-soft\)/,
+    );
     assert.match(spinner, /animation: pastel-spin /);
   });
 
