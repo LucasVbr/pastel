@@ -341,3 +341,8 @@ export function menuHtml({
     '</div>',
   ].join('\n');
 }
+
+/** A tooltip, tied to its element by `aria-describedby` and `--pastel-anchor`. */
+export function tooltipHtml({id, text}: {id: string; text: string}): string {
+  return `<div class="pastel-tooltip pastel-tooltip--anchored" id="${id}-tooltip" role="tooltip" popover="manual" style="--pastel-anchor: --${id}">${text}</div>`;
+}

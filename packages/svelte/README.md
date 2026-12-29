@@ -163,6 +163,18 @@ the window:
 </Menu>
 ```
 
+`Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
+what its `children` snippet gets on one focusable element; it describes the
+element, which keeps its own name:
+
+```svelte
+<Tooltip text="Copy the link">
+  {#snippet children(target)}
+    <Button icon aria-label="Copy" {...target}><CopyIcon /></Button>
+  {/snippet}
+</Tooltip>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte

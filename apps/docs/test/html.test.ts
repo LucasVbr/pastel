@@ -35,10 +35,12 @@ import {
   switchHtml,
   textareaHtml,
   toastHtml,
+  tooltipHtml,
 } from '../src/html.ts';
 import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import SettingsTip from './SettingsTip.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -320,6 +322,21 @@ describe('menuHtml', () => {
     });
     expect(canonical(withoutAnchors(html))).toBe(canonical(container));
     expect(html).toContain(`style="--pastel-anchor: --${id}"`);
+  });
+});
+
+describe('tooltipHtml', () => {
+  test('matches Tooltip', () => {
+    const {container} = render(SettingsTip);
+    const id = container.querySelector('[role="tooltip"]')?.id.replace(/-tooltip$/, '') ?? '';
+    const button = buttonHtml({icon: true, label: 'Settings', text: '⚙'})
+      .replace(
+        'class="pastel-button pastel-button--icon"',
+        'class="pastel-button pastel-button--icon pastel-anchor"',
+      )
+      .replace('>⚙', ` aria-describedby="${id}-tooltip" style="--pastel-anchor: --${id}">⚙`);
+    const html = `${button}\n${tooltipHtml({id, text: 'Account settings'})}`;
+    expect(canonical(withoutAnchors(html))).toBe(canonical(container));
   });
 });
 
