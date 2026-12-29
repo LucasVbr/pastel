@@ -35,6 +35,7 @@ test('every component page and story is in the build', async () => {
     badge: ['docs', 'playground', 'tones'],
     card: ['docs', 'playground'],
     field: ['docs', 'playground', 'sizes', 'disabled'],
+    avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {
     for (const story of stories) {

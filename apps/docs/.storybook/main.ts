@@ -20,7 +20,7 @@ const config: StorybookConfig = {
         'Foundations',
         ['Colors', 'Radii', 'Spaces', 'Typography', 'Borders & focus', 'Control heights'],
         'Components',
-        ['Button', 'Badge', 'Card', 'Field'],
+        ['Button', 'Badge', 'Card', 'Field', 'Avatar'],
       ],
     },
   ],
