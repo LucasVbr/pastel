@@ -307,6 +307,10 @@ describe('choice', () => {
     assert.match(fieldset, /gap: var\(--pastel-space-2\)/);
   });
 
+  test('the legend lines up with the options', () => {
+    assert.match(rules(css, '.pastel-fieldset > .pastel-label'), /padding: 0/);
+  });
+
   test('no hard-coded color', () => {
     assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
   });

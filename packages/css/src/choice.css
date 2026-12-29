@@ -23,6 +23,11 @@
     border: 0;
   }
 
+  /* A legend has some inline padding of its own. */
+  .pastel-fieldset > .pastel-label {
+    padding: 0;
+  }
+
   .pastel-checkbox,
   .pastel-radio {
     appearance: none;
