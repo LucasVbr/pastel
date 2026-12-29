@@ -2,6 +2,8 @@
   import type {Snippet} from 'svelte';
   import type {HTMLDialogAttributes} from 'svelte/elements';
   import CloseButton from './CloseButton.svelte';
+  import Toaster from './Toaster.svelte';
+  import {enterModal, leaveModal, pageToaster} from './toast.svelte.ts';
 
   type Props = {
     open?: boolean;
@@ -37,6 +39,19 @@
   /** The app closed it: its close event is not the person's. */
   let closedByApp = false;
 
+  /** Set while it is open: the page is inert, so this dialog shows the toasts. */
+  let modal: number | undefined = $state();
+
+  $effect(() => {
+    if (!open) return;
+    const id = enterModal();
+    modal = id;
+    return () => {
+      leaveModal(id);
+      modal = undefined;
+    };
+  });
+
   $effect(() => {
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
@@ -52,16 +67,29 @@
     else onclose?.();
   }
 
-  function onclick(event: MouseEvent) {
-    if (!dismissible || !dialog || event.target !== dialog) return;
-    // A click on the backdrop lands on the dialog itself, outside its box.
+  /** Whether the press was on the backdrop: a drag out of the box is not a backdrop click. */
+  let pressedBackdrop = false;
+
+  function onbackdrop(event: MouseEvent): boolean {
+    if (!dialog || event.target !== dialog) return false;
+    // A press on the backdrop lands on the dialog itself, outside its box.
     const box = dialog.getBoundingClientRect();
-    const inside =
-      event.clientX >= box.left &&
-      event.clientX <= box.right &&
-      event.clientY >= box.top &&
-      event.clientY <= box.bottom;
-    if (!inside) dialog.close();
+    return (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    );
+  }
+
+  function onpointerdown(event: PointerEvent) {
+    pressedBackdrop = onbackdrop(event);
+  }
+
+  function onclick(event: MouseEvent) {
+    const backdrop = pressedBackdrop && onbackdrop(event);
+    pressedBackdrop = false;
+    if (dismissible && backdrop) dialog?.close();
   }
 </script>
 
@@ -71,6 +99,7 @@
   class={['pastel-dialog', className]}
   aria-labelledby="{uid}-title"
   onclose={onclosed}
+  {onpointerdown}
   {onclick}
 >
   <div class="pastel-dialog__header">
@@ -79,4 +108,5 @@
   </div>
   <div class="pastel-dialog__body">{@render children?.()}</div>
   {#if actions}<div class="pastel-dialog__actions">{@render actions()}</div>{/if}
+  {#if modal !== undefined && pageToaster.current}<Toaster host={modal} />{/if}
 </dialog>

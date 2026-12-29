@@ -1,5 +1,12 @@
 import {beforeEach, describe, expect, test, vi} from 'vitest';
-import {dismissToast, toast, toasts} from '../src/lib/toast.svelte.ts';
+import {
+  dismissToast,
+  enterModal,
+  leaveModal,
+  modals,
+  toast,
+  toasts,
+} from '../src/lib/toast.svelte.ts';
 
 beforeEach(() => dismissToast());
 
@@ -60,5 +67,29 @@ describe('dismissToast()', () => {
     toast('b');
     dismissToast();
     expect(toasts.list).toEqual([]);
+  });
+});
+
+describe('modals', () => {
+  test('the newest open modal is on top, and leaving it uncovers the one below', () => {
+    expect(modals.top).toBeUndefined();
+    const first = enterModal();
+    const second = enterModal();
+    expect(first).not.toBe(second);
+    expect(modals.top).toBe(second);
+    leaveModal(second);
+    expect(modals.top).toBe(first);
+    leaveModal(first);
+    expect(modals.top).toBeUndefined();
+  });
+
+  test('leaving twice, or out of order, is harmless', () => {
+    const first = enterModal();
+    const second = enterModal();
+    leaveModal(first);
+    leaveModal(first);
+    expect(modals.top).toBe(second);
+    leaveModal(second);
+    expect(modals.top).toBeUndefined();
   });
 });
