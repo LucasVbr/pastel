@@ -31,7 +31,7 @@ test('every Foundations page is in the build', async () => {
 test('every component page and story is in the build', async () => {
   const ids = await storyIds();
   const expected = {
-    button: ['docs', 'playground', 'variants', 'sizes', 'link', 'disabled'],
+    button: ['docs', 'playground', 'variants', 'sizes', 'icon', 'link', 'disabled'],
     badge: ['docs', 'playground', 'tones'],
     card: ['docs', 'playground'],
     field: ['docs', 'playground', 'sizes', 'disabled'],

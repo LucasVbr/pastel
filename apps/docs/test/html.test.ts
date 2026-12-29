@@ -47,6 +47,22 @@ describe('buttonHtml', () => {
   });
 });
 
+describe('buttonHtml with icon', () => {
+  test.each([
+    {label: 'Close'},
+    {label: 'Close', variant: 'primary', size: 'sm'},
+    {label: 'Settings', variant: 'outline', size: 'lg', href: '/settings'},
+  ] as const)('matches an icon Button %o', ({label, ...props}) => {
+    const {container} = render(Button, {
+      ...props,
+      icon: true,
+      'aria-label': label,
+      children: text('×'),
+    });
+    same(buttonHtml({...props, icon: true, label, text: '×'}), container);
+  });
+});
+
 describe('badgeHtml', () => {
   test.each([
     {text: 'Draft'},

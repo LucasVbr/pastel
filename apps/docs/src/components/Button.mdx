@@ -39,6 +39,20 @@ Sizes match the [field's](?path=/docs/components-field--docs), so a button and a
   ].join('\n')}
 />
 
+## Icon
+
+With `icon`, the button shows only an icon, in a circle at the control height, in every variant and size. The icon is as tall as a line of the button's text. Name the button with `aria-label`: in Svelte, TypeScript asks for it.
+
+<Canvas of={ButtonStories.Icon} />
+<Source
+  language="html"
+  code={buttonHtml({
+    icon: true,
+    label: 'Close',
+    text: '<svg viewBox="0 0 24 24" aria-hidden="true">…</svg>',
+  })}
+/>
+
 ## Link
 
 <Canvas of={ButtonStories.Link} />

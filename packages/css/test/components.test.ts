@@ -66,6 +66,35 @@ describe('button', () => {
   });
 
   sizedControl('pastel-button', () => css);
+
+  test('icon button is a circle as wide as it is tall', () => {
+    assert.match(css, /\.pastel-button--icon \{[^}]*padding: 0/);
+    assert.match(css, /\.pastel-button--icon \{[^}]*width: var\(--pastel-control-md\)/);
+    // A stretching flex or grid parent must not turn the circle into a pill.
+    assert.match(css, /\.pastel-button--icon \{[^}]*height: var\(--pastel-control-md\)/);
+    assert.match(css, /\.pastel-button--icon \{[^}]*overflow: hidden/);
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-button--icon\\.pastel-button--${size} \\{[^}]*width: var\\(--pastel-control-${size}\\)`,
+        ),
+        size,
+      );
+      assert.match(
+        css,
+        new RegExp(
+          `\\.pastel-button--icon\\.pastel-button--${size} \\{[^}]*height: var\\(--pastel-control-${size}\\)`,
+        ),
+        `${size} height`,
+      );
+    }
+  });
+
+  test('the icon follows the text size', () => {
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*width: 1lh/);
+    assert.match(css, /\.pastel-button--icon svg \{[^}]*height: 1lh/);
+  });
 });
 
 describe('field', () => {
