@@ -1,0 +1,92 @@
+@layer pastel {
+  /* A list of actions in a popover, opened by a button. */
+  .pastel-menu {
+    box-sizing: border-box;
+    min-width: calc(var(--pastel-space-12) * 3.5);
+    margin: 0;
+    inset: auto;
+    padding: var(--pastel-space-1);
+    color: var(--pastel-ink);
+    background: var(--pastel-surface);
+    border: var(--pastel-border-width-default) solid var(--pastel-border);
+    border-radius: var(--pastel-radius-field);
+    box-shadow: 0 var(--pastel-space-1) var(--pastel-space-3)
+      color-mix(in srgb, black 20%, transparent);
+  }
+
+  .pastel-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pastel-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--pastel-space-2);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--pastel-control-sm);
+    padding: 0 var(--pastel-space-3);
+    font: inherit;
+    font-size: var(--pastel-text-sm);
+    text-align: start;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: calc(var(--pastel-radius-field) / 2);
+    cursor: pointer;
+  }
+
+  .pastel-menu__item:hover {
+    background: var(--pastel-accent-soft);
+  }
+
+  .pastel-menu__item:focus-visible {
+    outline: none;
+    background: var(--pastel-accent-soft);
+  }
+
+  .pastel-menu__item--danger {
+    color: var(--pastel-danger);
+  }
+
+  .pastel-menu__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: none;
+  }
+
+  .pastel-menu__separator {
+    width: 100%;
+    margin: var(--pastel-space-1) 0;
+    border: 0;
+    border-top: var(--pastel-border-width-default) solid var(--pastel-border);
+  }
+
+  /* Plain HTML: put `--pastel-anchor: --a-name` in the style of the trigger (with
+     the class pastel-anchor) and of the menu (with pastel-menu--anchored). The
+     Svelte Menu places itself instead. */
+  .pastel-anchor {
+    --pastel-anchor: none;
+    anchor-name: var(--pastel-anchor);
+  }
+
+  @supports (position-area: block-end) {
+    .pastel-menu--anchored {
+      position-anchor: var(--pastel-anchor);
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline;
+      margin-block: var(--pastel-space-1);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pastel-menu {
+      border-color: CanvasText;
+    }
+
+    .pastel-menu__item:focus-visible {
+      outline: var(--pastel-border-width-focus) solid Highlight;
+    }
+  }
+}

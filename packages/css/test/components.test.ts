@@ -606,6 +606,59 @@ describe('dialog', () => {
   });
 });
 
+describe('menu', () => {
+  let css = '';
+  before(async () => {
+    css = await read('menu.css');
+  });
+
+  test('a menu is a small floating card, free of the popover defaults', () => {
+    const menu = rules(css, '.pastel-menu');
+    assert.match(menu, /margin: 0/);
+    assert.match(menu, /inset: auto/);
+    assert.match(menu, /background: var\(--pastel-surface\)/);
+    assert.match(menu, /border: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/);
+    assert.match(menu, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(menu, /padding: var\(--pastel-space-1\)/);
+    assert.match(menu, /min-width: calc\(var\(--pastel-space-12\) \* 3\.5\)/);
+    assert.match(menu, /box-shadow: [^;]*color-mix\(in srgb, black /);
+  });
+
+  test('items fill the width, are as tall as a small control and light up on focus', () => {
+    const item = rules(css, '.pastel-menu__item');
+    assert.match(item, /width: 100%/);
+    assert.match(item, /min-height: var\(--pastel-control-sm\)/);
+    assert.match(item, /text-align: start/);
+    assert.match(
+      rules(css, '.pastel-menu__item:focus-visible'),
+      /background: var\(--pastel-accent-soft\)/,
+    );
+    assert.match(rules(css, '.pastel-menu__item:hover'), /background: var\(--pastel-accent-soft\)/);
+    assert.match(rules(css, '.pastel-menu__item--danger'), /color: var\(--pastel-danger\)/);
+    assert.match(rules(css, '.pastel-menu__item:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, '.pastel-menu__separator'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+  });
+
+  test('in plain HTML, an anchored menu sits under its trigger where the browser can', () => {
+    assert.match(
+      css,
+      /@supports \(position-area: block-end\) \{[\s\S]*\.pastel-menu--anchored \{[\s\S]*position-anchor: var\(--pastel-anchor\)/,
+    );
+    assert.match(css, /position-try-fallbacks: flip-block, flip-inline/);
+    assert.match(css, /anchor-name: var\(--pastel-anchor\)/);
+  });
+
+  test('in forced colors, the menu keeps an outline and the focused item shows', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-color: CanvasText[\s\S]*Highlight/,
+    );
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
