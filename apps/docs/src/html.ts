@@ -465,3 +465,23 @@ ${entries.map((entry) => `    <li>${entry}</li>`).join('\n')}
   </ul>
 </nav>`;
 }
+
+/** Rows of the same kind; `start` and `end` are HTML, `href` makes the whole row a link. */
+export function listHtml({
+  items,
+}: {
+  items: {title: string; description?: string; href?: string; start?: string; end?: string}[];
+}): string {
+  const rows = items.map(({title, description, href, start, end}) => {
+    const parts = [
+      start && `<div class="pastel-list__start">${start}</div>`,
+      `<div class="pastel-list__content"><p class="pastel-list__title">${title}</p>${description ? `<p class="pastel-list__description">${description}</p>` : ''}</div>`,
+      end && `<div class="pastel-list__end">${end}</div>`,
+    ].filter(Boolean);
+    const row = href
+      ? `<a class="pastel-list__row pastel-list__link" href="${href}">${parts.join('')}</a>`
+      : `<div class="pastel-list__row">${parts.join('')}</div>`;
+    return `  <li class="pastel-list__item">${row}</li>`;
+  });
+  return `<ul class="pastel-list">\n${rows.join('\n')}\n</ul>`;
+}

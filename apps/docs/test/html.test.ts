@@ -33,6 +33,7 @@ import {
   dialogHtml,
   fieldHtml,
   linkHtml,
+  listHtml,
   menuHtml,
   paginationHtml,
   progressHtml,
@@ -51,6 +52,7 @@ import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
 import SettingsTabs from './SettingsTabs.svelte';
 import SettingsTip from './SettingsTip.svelte';
+import TeamList from './TeamList.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
@@ -192,6 +194,24 @@ describe('paginationHtml', () => {
   ])('matches Pagination at page %i of %i', (page, count) => {
     const {container} = render(Pagination, {page, count, href});
     same(paginationHtml({page, count, href}), container);
+  });
+});
+
+describe('listHtml', () => {
+  test('matches List', () => {
+    const {container} = render(TeamList);
+    const html = listHtml({
+      items: [
+        {
+          title: 'Ada Lovelace',
+          description: 'ada@example.com',
+          start: '<span class="pastel-avatar">AL</span>',
+          end: badgeHtml({tone: 'success', text: 'Owner'}),
+        },
+        {title: 'Billing', description: 'Your plan and invoices', href: '/billing'},
+      ],
+    });
+    same(html, container);
   });
 });
 

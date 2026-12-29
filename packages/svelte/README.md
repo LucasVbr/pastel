@@ -191,6 +191,10 @@ is the current page.
 links to the pages, seven items at most; `previousLabel` and `nextLabel`
 translate the ends.
 
+`List` and `ListItem`: rows with a `title`, a `description`, and `start` and
+`end` snippets for an avatar, a badge or a button. With `href` the whole row
+is a link; then put no button or link in `end`.
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:

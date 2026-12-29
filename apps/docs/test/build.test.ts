@@ -52,6 +52,7 @@ test('every component page and story is in the build', async () => {
     tabs: ['docs', 'playground', 'disabled', 'many-tabs'],
     breadcrumb: ['docs', 'playground', 'long'],
     pagination: ['docs', 'playground', 'long'],
+    list: ['docs', 'playground', 'settings', 'links'],
     avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {
