@@ -792,11 +792,16 @@ describe('tabs', () => {
   test('the tabs sit in a row on a thin line, and scroll when there are many', () => {
     const list = rules(css, '.pastel-tabs__list');
     assert.match(list, /display: flex/);
+    assert.match(list, /overflow-x: auto/);
+    // A line drawn inside the list: the chosen tab's line covers it without overflowing.
     assert.match(
       list,
-      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+      /box-shadow: inset 0 calc\(var\(--pastel-border-width-default\) \* -1\) 0 var\(--pastel-border\)/,
     );
-    assert.match(list, /overflow-x: auto/);
+    // Forced colors drop shadows: only there does the list get a border.
+    const main = css.match(/\.pastel-tabs__list \{[^}]*\}/)?.[0] ?? '';
+    assert.doesNotMatch(main, /border-bottom/);
+    assert.doesNotMatch(rules(css, '.pastel-tabs__tab'), /margin-bottom/);
   });
 
   test('a tab is as tall as a control and muted until chosen', () => {
