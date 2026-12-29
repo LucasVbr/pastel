@@ -13,6 +13,8 @@ export {default as Dialog} from './Dialog.svelte';
 export {default as Menu} from './Menu.svelte';
 export {default as MenuItem} from './MenuItem.svelte';
 export {default as MenuSeparator} from './MenuSeparator.svelte';
+export {default as Tooltip} from './Tooltip.svelte';
+export type {TooltipTarget} from './Tooltip.svelte';
 export {default as Toaster} from './Toaster.svelte';
 export {dismissToast, toast, type Toast, type ToastOptions} from './toast.svelte.ts';
 export {default as Badge} from './Badge.svelte';
