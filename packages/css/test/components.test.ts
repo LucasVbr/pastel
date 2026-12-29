@@ -6,6 +6,16 @@ async function read(file: string): Promise<string> {
   return (await components()).find(({name}) => name === file)?.css ?? '';
 }
 
+/** Body of every rule whose selector list contains `selector`, joined. */
+function rules(css: string, selector: string): string {
+  const bodies: string[] = [];
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, selectors, body] of bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (selectors.split(',').some((s) => s.trim() === selector)) bodies.push(body);
+  }
+  return bodies.join('\n');
+}
+
 /** Shared by button and field: three sizes and a focus ring built from tokens. */
 function sizedControl(name: string, getCss: () => string): void {
   test('is medium by default, with small and large sizes', () => {
@@ -118,6 +128,64 @@ describe('field', () => {
   });
 
   sizedControl('pastel-input', () => css);
+
+  test('a field stacks label, control and message', () => {
+    const field = rules(css, '.pastel-field');
+    assert.match(field, /display: flex/);
+    assert.match(field, /flex-direction: column/);
+    assert.match(field, /gap: var\(--pastel-space-1\)/);
+    assert.match(rules(css, '.pastel-field > .pastel-label'), /margin-bottom: 0/);
+  });
+
+  test('hint is muted and error is danger, both small', () => {
+    for (const [name, color] of [
+      ['.pastel-hint', 'ink-muted'],
+      ['.pastel-error', 'danger'],
+    ]) {
+      const body = rules(css, name);
+      assert.match(body, new RegExp(`color: var\\(--pastel-${color}\\)`), name);
+      assert.match(body, /font-size: var\(--pastel-text-sm\)/, name);
+      assert.match(body, /margin: 0/, name);
+    }
+  });
+
+  test('an invalid input or textarea has a danger border', () => {
+    for (const control of ['.pastel-input', '.pastel-textarea']) {
+      assert.match(
+        rules(css, `${control}[aria-invalid='true']`),
+        /border-color: var\(--pastel-danger\)/,
+        control,
+      );
+    }
+  });
+
+  test('a disabled input or textarea is dimmed', () => {
+    for (const control of ['.pastel-input', '.pastel-textarea']) {
+      const body = rules(css, `${control}:disabled`);
+      assert.match(body, /opacity: 0\.5/, control);
+      assert.match(body, /cursor: not-allowed/, control);
+    }
+  });
+
+  test('textarea looks like an input and grows vertically', () => {
+    assert.match(rules(css, '.pastel-textarea'), /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(rules(css, '.pastel-textarea'), /resize: vertical/);
+    assert.match(
+      rules(css, '.pastel-textarea'),
+      /min-height: calc\(var\(--pastel-control-md\) \* 2\)/,
+    );
+    for (const size of ['sm', 'lg']) {
+      assert.match(
+        rules(css, `.pastel-textarea--${size}`),
+        new RegExp(`min-height: calc\\(var\\(--pastel-control-${size}\\) \\* 2\\)`),
+        size,
+      );
+    }
+    assert.match(
+      rules(css, '.pastel-textarea:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
 });
 
 describe('badge', () => {
