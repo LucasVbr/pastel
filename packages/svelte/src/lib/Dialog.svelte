@@ -29,6 +29,7 @@
     closeLabel = 'Close',
     dismissible = false,
     onclose,
+    onclick: ownclick,
     actions,
     class: className,
     children,
@@ -86,7 +87,8 @@
     pressedBackdrop = onbackdrop(event);
   }
 
-  function onclick(event: MouseEvent) {
+  function onclick(event: MouseEvent & {currentTarget: HTMLDialogElement}) {
+    ownclick?.(event);
     const backdrop = pressedBackdrop && onbackdrop(event);
     pressedBackdrop = false;
     if (dismissible && backdrop) dialog?.close();
