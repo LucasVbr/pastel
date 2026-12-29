@@ -19,10 +19,27 @@ Button:
     <button class="pastel-button pastel-button--outline">Cancel</button>
     <a class="pastel-button" href="/">Link</a>
 
-Field:
+Field: `pastel-field` stacks the label, the input and a hint or an error.
+Link the message with `aria-describedby`; with an error, add
+`aria-invalid="true"` to the input and use `pastel-error` instead of
+`pastel-hint`:
 
-    <label class="pastel-label" for="name">Project title</label>
-    <input class="pastel-input" id="name" value="Pastel">
+    <div class="pastel-field">
+      <label class="pastel-label" for="email">Email</label>
+      <input class="pastel-input" id="email" aria-describedby="email-hint">
+      <p class="pastel-hint" id="email-hint">Never shared.</p>
+    </div>
+
+    <div class="pastel-field">
+      <label class="pastel-label" for="email">Email</label>
+      <input class="pastel-input" id="email" aria-invalid="true" aria-describedby="email-error">
+      <p class="pastel-error" id="email-error">Enter an email address.</p>
+    </div>
+
+Textarea: the same with `pastel-textarea`, which is at least two control
+heights tall and grows vertically. It has its own `--sm` and `--lg`:
+
+    <textarea class="pastel-textarea" id="message" rows="5"></textarea>
 
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:

@@ -47,8 +47,21 @@ Other attributes go to the input.
 <Field label="Project title" bind:value={title} required />
 ```
 
-`Field` renders the label and the input side by side, without a wrapper: put it
-in a `<div>` to lay it out in a row.
+`hint` shows help under the input; `error` replaces it, turns the border red
+and marks the input `aria-invalid`. Both are linked to the input, so screen
+readers read them. Pastel shows the error you pass: checking the value is up to
+your app. `Field` renders a `<div class="pastel-field">` around the label, the
+input and the message.
+
+```svelte
+<Field label="Email" type="email" bind:value={email} hint="Never shared." error={emailError} />
+```
+
+`Textarea` works like `Field`, for several lines:
+
+```svelte
+<Textarea label="Message" bind:value={message} rows={5} />
+```
 
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
