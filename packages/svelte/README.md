@@ -184,6 +184,13 @@ Home and End move between tabs:
 </Tabs>
 ```
 
+`Breadcrumb`: `items` from the top page down, `{label, href}`; the last one
+is the current page.
+
+`Pagination`: `page`, `count` and `href={(page) => `?page=${page}`}` build
+links to the pages, seven items at most; `previousLabel` and `nextLabel`
+translate the ends.
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:
