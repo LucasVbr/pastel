@@ -25,6 +25,7 @@ export {default as Breadcrumb} from './Breadcrumb.svelte';
 export {default as Pagination} from './Pagination.svelte';
 export {default as List} from './List.svelte';
 export {default as ListItem} from './ListItem.svelte';
+export {default as Table} from './Table.svelte';
 export {default as Toaster} from './Toaster.svelte';
 export {dismissToast, toast, type Toast, type ToastOptions} from './toast.svelte.ts';
 export {default as Badge} from './Badge.svelte';
