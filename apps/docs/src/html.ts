@@ -25,6 +25,15 @@ type FieldArgs = {
 } & Messages;
 type TextareaArgs = FieldArgs & {rows?: number};
 type CheckArgs = {label: string; id: string; checked?: boolean; disabled?: boolean} & Messages;
+type RadioGroupArgs = {
+  legend: string;
+  /** Used for the ids of the hint and the error. */
+  id: string;
+  name: string;
+  options: {value: string; label: string}[];
+  value?: string;
+  disabled?: boolean;
+} & Messages;
 /** Each option's value is its text. */
 type SelectArgs = FieldArgs & {options: string[]};
 
@@ -164,4 +173,30 @@ export function checkboxHtml({label, id, checked, disabled, ...messages}: CheckA
     `<label class="pastel-check">\n    <input ${attributes.join(' ')}> ${label}\n  </label>`,
     messages,
   );
+}
+
+export function radioGroupHtml({
+  legend,
+  id,
+  name,
+  options,
+  value,
+  disabled,
+  hint,
+  error,
+}: RadioGroupArgs): string {
+  const attributes = ['class="pastel-fieldset"', 'role="radiogroup"'];
+  if (error) attributes.push(`aria-describedby="${id}-error"`, 'aria-invalid="true"');
+  else if (hint) attributes.push(`aria-describedby="${id}-hint"`);
+  if (disabled) attributes.push('disabled');
+  const radios = options.map(
+    (option) =>
+      `\n  <label class="pastel-check"><input class="pastel-radio" type="radio" name="${name}" value="${option.value}"${option.value === value ? ' checked' : ''}> ${option.label}</label>`,
+  );
+  const message = error
+    ? `\n  <p class="pastel-error" id="${id}-error">${error}</p>`
+    : hint
+      ? `\n  <p class="pastel-hint" id="${id}-hint">${hint}</p>`
+      : '';
+  return `<fieldset ${attributes.join(' ')}>\n  <legend class="pastel-label">${legend}</legend>${radios.join('')}${message}\n</fieldset>`;
 }

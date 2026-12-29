@@ -9,9 +9,11 @@ import {
   cardHtml,
   checkboxHtml,
   fieldHtml,
+  radioGroupHtml,
   selectHtml,
   textareaHtml,
 } from '../src/html.ts';
+import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
@@ -166,6 +168,24 @@ describe('checkboxHtml', () => {
   ] as const)('matches Checkbox %o', (args) => {
     const {container} = render(Checkbox, args);
     same(checkboxHtml(args), container);
+  });
+});
+
+describe('radioGroupHtml', () => {
+  // The group needs a generated id: read it from the rendered fieldset.
+  const options = [
+    {value: 'home', label: 'At home'},
+    {value: 'shop', label: 'In a shop'},
+  ];
+  test.each([
+    {legend: 'Delivery', name: 'delivery'},
+    {legend: 'Delivery', name: 'delivery', value: 'shop'},
+    {legend: 'Delivery', name: 'delivery', disabled: true, hint: 'Free either way.'},
+    {legend: 'Delivery', name: 'delivery', error: 'Choose where to deliver.'},
+  ] as const)('matches RadioGroup %o', (args) => {
+    const {container} = render(FruitGroup, {...args, options});
+    const id = container.querySelector('p')?.id.replace(/-(hint|error)$/, '') ?? 'delivery';
+    same(radioGroupHtml({...args, id, options}), container);
   });
 });
 

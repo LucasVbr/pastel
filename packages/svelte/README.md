@@ -82,6 +82,18 @@ takes `hint` and `error`, for a box that must be checked:
 <Checkbox label="I accept the terms" bind:checked={accepted} error={termsError} />
 ```
 
+`RadioGroup` and `Radio`: the group is a `<fieldset>` named by its `legend`; it
+binds the chosen value and shares a `name` with its radios (generated when you
+leave it out). `disabled` on the group disables every radio. It takes `hint`
+and `error`:
+
+```svelte
+<RadioGroup legend="Delivery" bind:value={delivery}>
+  <Radio value="home" label="At home" />
+  <Radio value="shop" label="In a shop" />
+</RadioGroup>
+```
+
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:
 
 ```svelte
