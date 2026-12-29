@@ -63,3 +63,13 @@ body,
 #storybook-docs .docblock-argstable td:not(:last-child) span {
   color: var(--pastel-ink-muted);
 }
+
+/* Color palette: names and variables, then swatch captions in a muted tone. */
+#storybook-docs .docblock-colorpalette div {
+  color: var(--pastel-ink);
+}
+
+#storybook-docs .docblock-colorpalette div:has(> div):not(:has(div div)) > div + div,
+#storybook-docs .docblock-colorpalette [title] ~ div {
+  color: var(--pastel-ink-muted);
+}
