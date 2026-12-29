@@ -329,7 +329,7 @@ export function menuHtml({
 }): string {
   const anchor = `style="--pastel-anchor: --${id}"`;
   const entries = items.map((entry) => {
-    if (entry === '---') return '<hr class="pastel-menu__separator">';
+    if (entry === '---') return '<hr class="pastel-separator pastel-menu__separator">';
     const {text, tone} = typeof entry === 'string' ? {text: entry, tone: undefined} : entry;
     const css = classes('pastel-menu__item', tone && `pastel-menu__item--${tone}`);
     return `<button class="${css}" type="button" role="menuitem" tabindex="-1">${text}</button>`;
@@ -345,4 +345,41 @@ export function menuHtml({
 /** A tooltip, tied to its element by `aria-describedby` and `--pastel-anchor`. */
 export function tooltipHtml({id, text}: {id: string; text: string}): string {
   return `<div class="pastel-tooltip pastel-tooltip--anchored" id="${id}-tooltip" role="tooltip" popover="manual" style="--pastel-anchor: --${id}">${text}</div>`;
+}
+
+/** The arrow after an external link, as Link draws it. */
+const externalArrow =
+  '<svg class="pastel-link__external" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"></path></svg>';
+
+/** A text link; `external` opens in a new tab and says so to assistive tech. */
+export function linkHtml({
+  href,
+  text,
+  muted,
+  external,
+}: {
+  href: string;
+  text: string;
+  muted?: boolean;
+  external?: boolean;
+}): string {
+  const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const after = external
+    ? ` ${externalArrow}<span class="pastel-link__hint">(opens in a new tab)</span>`
+    : '';
+  return `<a class="${classes('pastel-link', muted && 'pastel-link--muted')}" href="${href}"${target}>${text}${after}</a>`;
+}
+
+/** A line between two parts: an <hr>, a vertical line, or a word between two lines. */
+export function separatorHtml({
+  orientation,
+  label,
+}: {orientation?: 'horizontal' | 'vertical'; label?: string} = {}): string {
+  if (label) {
+    return `<div class="pastel-separator pastel-separator--label" role="separator">${label}</div>`;
+  }
+  if (orientation === 'vertical') {
+    return '<div class="pastel-separator pastel-separator--vertical" role="separator" aria-orientation="vertical"></div>';
+  }
+  return '<hr class="pastel-separator">';
 }

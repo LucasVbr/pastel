@@ -135,6 +135,15 @@ is up to your script:
       <button class="pastel-menu__item" type="button" role="menuitem" tabindex="-1">Rename</button>
     </div>
 
+Link: `pastel-link` on an `<a>`, underlined in the accent color;
+`pastel-link--muted` in the text color. An external link adds
+`<svg class="pastel-link__external" aria-hidden="true">` and
+`<span class="pastel-link__hint">(opens in a new tab)</span>`.
+
+Separator: `pastel-separator` on an `<hr>`; `pastel-separator--vertical` on
+`<div role="separator" aria-orientation="vertical">`; `pastel-separator--label`
+on `<div role="separator">` with a short word such as "or".
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same

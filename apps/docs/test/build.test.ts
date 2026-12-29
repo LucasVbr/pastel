@@ -47,6 +47,8 @@ test('every component page and story is in the build', async () => {
     toast: ['docs', 'playground'],
     spinner: ['docs', 'playground', 'sizes'],
     progress: ['docs', 'playground', 'indeterminate'],
+    link: ['docs', 'playground', 'muted', 'external', 'in-a-paragraph'],
+    separator: ['docs', 'playground', 'vertical', 'label'],
     avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
   };
   for (const [component, stories] of Object.entries(expected)) {

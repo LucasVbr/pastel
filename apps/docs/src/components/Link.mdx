@@ -1,0 +1,41 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {linkHtml} from '../html.ts';
+import * as LinkStories from './Link.stories.svelte';
+
+<Meta of={LinkStories} />
+
+# Link
+
+A text link, in a sentence or on its own. For an action that looks like a button, use [Button](?path=/docs/components-button--docs) with `href`.
+
+<Canvas of={LinkStories.Playground} />
+<Controls of={LinkStories.Playground} />
+
+## In a paragraph
+
+It is underlined, so it stands out by more than its color.
+
+<Canvas of={LinkStories.InAParagraph} />
+<Source language="html" code={linkHtml({href: '/guide', text: 'Read the guide'})} />
+
+## Muted
+
+In the text color, accent on hover: for lists of links, breadcrumbs and footers, where many links sit together.
+
+<Canvas of={LinkStories.Muted} />
+<Source language="html" code={linkHtml({href: '/privacy', text: 'Privacy', muted: true})} />
+
+## External
+
+`external` opens the link in a new tab, with an arrow, and adds "(opens in a new tab)" for screen readers only (`externalLabel` translates it). Keep it for links that leave your site and where losing the page would hurt, such as in the middle of a form.
+
+<Canvas of={LinkStories.External} />
+<Source
+  language="html"
+  code={linkHtml({href: 'https://svelte.dev', text: 'Svelte', external: true})}
+/>
+
+## Import
+
+- Svelte: `import {Link} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/link.css`).
