@@ -365,6 +365,54 @@ describe('choice', () => {
   });
 });
 
+describe('alert', () => {
+  let css = '';
+  before(async () => {
+    css = await read('alert.css');
+  });
+
+  test('an alert is a row with a thick bar in its tone', () => {
+    const alert = rules(css, '.pastel-alert');
+    assert.match(alert, /display: flex/);
+    assert.match(alert, /--pastel-alert-tone: var\(--pastel-accent\)/);
+    assert.match(
+      alert,
+      /border-inline-start: calc\(var\(--pastel-border-width-focus\) \* 2\) solid var\(--pastel-alert-tone\)/,
+    );
+    assert.match(alert, /background: var\(--pastel-surface\)/);
+    assert.match(alert, /border-radius: var\(--pastel-radius-field\)/);
+  });
+
+  test('each tone sets the tone color', () => {
+    for (const tone of ['success', 'warning', 'danger']) {
+      assert.match(
+        rules(css, `.pastel-alert--${tone}`),
+        new RegExp(`--pastel-alert-tone: var\\(--pastel-${tone}\\)`),
+        tone,
+      );
+    }
+  });
+
+  test('the title takes the tone color and the content can shrink', () => {
+    const title = rules(css, '.pastel-alert__title');
+    assert.match(title, /color: var\(--pastel-alert-tone\)/);
+    assert.match(title, /font-weight: 600/);
+    assert.match(rules(css, '.pastel-alert__content'), /min-width: 0/);
+    assert.match(rules(css, '.pastel-alert__icon'), /color: var\(--pastel-alert-tone\)/);
+  });
+
+  test('in forced colors, the bar stays visible', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*border-inline-start-color: CanvasText/,
+    );
+  });
+
+  test('no hard-coded color', () => {
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  });
+});
+
 describe('badge', () => {
   test('has the four tones', async () => {
     const css = await read('badge.css');
