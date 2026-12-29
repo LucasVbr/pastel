@@ -32,16 +32,21 @@
   /* Icon only: a circle at the control height. Name it with aria-label. */
   .pastel-button--icon {
     width: var(--pastel-control-md);
+    height: var(--pastel-control-md);
     padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
     flex-shrink: 0;
   }
 
   .pastel-button--icon.pastel-button--sm {
     width: var(--pastel-control-sm);
+    height: var(--pastel-control-sm);
   }
 
   .pastel-button--icon.pastel-button--lg {
     width: var(--pastel-control-lg);
+    height: var(--pastel-control-lg);
   }
 
   .pastel-button--icon svg {
