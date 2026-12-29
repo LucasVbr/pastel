@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm ci
+      # The Svelte tests also run in Chromium, for modals and popovers.
+      - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build
       - uses: changesets/action@v1
