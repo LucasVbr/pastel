@@ -1,1 +1,1 @@
-<hr class="pastel-menu__separator" />
+<hr class="pastel-separator pastel-menu__separator" />

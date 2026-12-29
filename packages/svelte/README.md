@@ -163,6 +163,41 @@ the window:
 </Menu>
 ```
 
+`Link`: a text link (`href`, `muted`). `external` opens it in a new tab with
+an arrow and a hint for screen readers (`externalLabel`).
+
+`Separator`: an `<hr>`, or `orientation="vertical"`, or a `label` such as "or"
+between two lines.
+
+`Tabs`: `Tabs` holds the chosen tab (`bind:value`), `TabList` names the row,
+and each `Tab` goes with the `TabPanel` of the same `value`. The arrow keys,
+Home and End move between tabs:
+
+```svelte
+<Tabs bind:value>
+  <TabList label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="security">Security</Tab>
+  </TabList>
+  <TabPanel value="profile">…</TabPanel>
+  <TabPanel value="security">…</TabPanel>
+</Tabs>
+```
+
+`Breadcrumb`: `items` from the top page down, `{label, href}`; the last one
+is the current page.
+
+`Pagination`: `page`, `count` and `href={(page) => `?page=${page}`}` build
+links to the pages, seven items at most; `previousLabel` and `nextLabel`
+translate the ends.
+
+`List` and `ListItem`: rows with a `title`, a `description`, and `start` and
+`end` snippets for an avatar, a badge or a button. With `href` the whole row
+is a link; then put no button or link in `end`.
+
+`Table`: a `caption` names it, `compact` tightens it; write the `thead` and
+`tbody` inside. A wide table scrolls sideways in its own region.
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:

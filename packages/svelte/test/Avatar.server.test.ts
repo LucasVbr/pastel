@@ -1,4 +1,3 @@
-// @vitest-environment node
 import {render} from 'svelte/server';
 import {expect, test} from 'vitest';
 import Avatar from '../src/lib/Avatar.svelte';

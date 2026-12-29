@@ -1,0 +1,31 @@
+@layer pastel {
+  /* Where the page sits: a row of links to the pages above it. */
+  .pastel-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pastel-space-1) var(--pastel-space-2);
+    margin: 0;
+    padding: 0;
+    color: var(--pastel-ink-muted);
+    font-size: var(--pastel-text-sm);
+    list-style: none;
+  }
+
+  .pastel-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pastel-space-2);
+  }
+
+  /* The slash is drawn, not written: screen readers do not read it. */
+  .pastel-breadcrumb__item + .pastel-breadcrumb__item::before {
+    content: '/' / '';
+    color: var(--pastel-ink-muted);
+  }
+
+  .pastel-breadcrumb [aria-current='page'] {
+    color: var(--pastel-ink);
+    font-weight: 500;
+  }
+}

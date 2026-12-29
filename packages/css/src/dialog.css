@@ -67,7 +67,8 @@
   @keyframes pastel-dialog-in {
     from {
       opacity: 0;
-      transform: translateY(var(--pastel-space-2));
+      /* Not transform: it would make the dialog hold its fixed toaster inside it. */
+      top: calc(var(--pastel-space-2) * 2);
     }
   }
 

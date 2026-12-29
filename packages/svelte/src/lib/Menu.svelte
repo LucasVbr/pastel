@@ -1,5 +1,6 @@
 <script lang="ts">
   import type {Snippet} from 'svelte';
+  import type {HTMLAttributes} from 'svelte/elements';
   import Button from './Button.svelte';
   import {setMenu} from './menu-context.ts';
   import {follow} from './position.ts';
@@ -16,9 +17,19 @@
     trigger?: Snippet;
     class?: string;
     children: Snippet;
-  };
+  } & Omit<HTMLAttributes<HTMLElement>, 'class' | 'children' | 'id' | 'popover'>;
 
-  let {label, icon = false, variant, size, trigger, class: className, children}: Props = $props();
+  let {
+    label,
+    icon = false,
+    variant,
+    size,
+    trigger,
+    class: className,
+    children,
+    onkeydown: ownkeydown,
+    ...rest
+  }: Props = $props();
 
   const uid = $props.id();
   let menu: HTMLElement | undefined = $state();
@@ -54,7 +65,9 @@
 
   $effect(() => () => unfollow?.());
 
-  function onbuttonkeydown(event: KeyboardEvent) {
+  function onbuttonkeydown(event: KeyboardEvent & {currentTarget: EventTarget & HTMLElement}) {
+    ownkeydown?.(event);
+    if (event.defaultPrevented) return;
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     event.preventDefault();
     start = event.key === 'ArrowUp' ? 'last' : 'first';
@@ -78,6 +91,7 @@
 
 {#if icon}
   <Button
+    {...rest}
     id="{uid}-button"
     icon
     aria-label={label}
@@ -94,6 +108,7 @@
   </Button>
 {:else}
   <Button
+    {...rest}
     id="{uid}-button"
     {variant}
     {size}

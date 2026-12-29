@@ -1,0 +1,66 @@
+import {Canvas, Controls, Meta, Source} from '@storybook/addon-docs/blocks';
+import {tabsHtml} from '../html.ts';
+import * as TabsStories from './Tabs.stories.svelte';
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Several panels in the same place, one at a time: the settings of an account, the parts of a project. Use them for content at the same level that people do not need side by side; for steps in order, or for going to another page, use links instead.
+
+<Canvas of={TabsStories.Playground} />
+<Controls of={TabsStories.Playground} />
+
+Four parts work together: `Tabs` holds the chosen tab (`bind:value`), `TabList` names the row, each `Tab` and `TabPanel` with the same `value` go together.
+
+```svelte
+<Tabs bind:value>
+  <TabList label="Settings">
+    <Tab value="profile">Profile</Tab>
+    <Tab value="security">Security</Tab>
+  </TabList>
+  <TabPanel value="profile">…</TabPanel>
+  <TabPanel value="security">…</TabPanel>
+</Tabs>
+```
+
+Without a `value`, the first tab that can be chosen is, also when the page is rendered on the server.
+
+## Keyboard
+
+- Tab goes to the chosen tab, then to its panel: the other tabs are not in the tab order.
+- ← and → choose the previous or next tab, wrapping around and skipping disabled tabs (reversed in right-to-left pages).
+- Home and End choose the first and the last.
+
+## Disabled
+
+A disabled tab is shown but cannot be chosen, and the arrows skip it. Say why somewhere else on the page: a disabled tab cannot show a tooltip.
+
+<Canvas of={TabsStories.Disabled} />
+
+## Many tabs
+
+When they do not fit, the row scrolls sideways. Past five or six tabs, a [Select](?path=/docs/components-select--docs) or a menu is often easier to use.
+
+<Canvas of={TabsStories.ManyTabs} />
+
+## HTML
+
+Choosing a tab on click and with the arrow keys is up to your script: set `aria-selected`, `tabindex` and `hidden` as Svelte does.
+
+<Source
+  language="html"
+  code={tabsHtml({
+    id: 'settings',
+    label: 'Settings',
+    tabs: [
+      {value: 'profile', label: 'Profile', panel: 'Your name and photo.'},
+      {value: 'security', label: 'Security', panel: 'Your password.'},
+    ],
+  })}
+/>
+
+## Import
+
+- Svelte: `import {Tab, TabList, TabPanel, Tabs} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/tabs.css`).

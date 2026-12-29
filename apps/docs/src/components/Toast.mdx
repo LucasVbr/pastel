@@ -48,7 +48,7 @@ const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
 
 ## Over a dialog
 
-While a [Dialog](?path=/docs/components-dialog--docs) is open, the rest of the page cannot be used: the dialog on top shows the toasts itself, with the names you gave the `Toaster`, so they can still be read and closed. Meanwhile the page's toasts wait, their time stopped, and they come back when the dialog closes. This needs a `Toaster` in the page; a native `<dialog>` that is not a Pastel `Dialog` does not do it.
+While a [Dialog](?path=/docs/components-dialog--docs) is open, the rest of the page cannot be used: the dialog on top shows the toasts itself, with the names you gave the `Toaster`, so they can still be read and closed. The toasts already shown move into the dialog, where their time starts again. Meanwhile the page's own timers are stopped: when the dialog closes, the toasts left come back to the page with the time they had left there. This needs a `Toaster` in the page; a native `<dialog>` that is not a Pastel `Dialog` does not do it.
 
 ## On the server
 

@@ -6,11 +6,12 @@
   type Props = {
     onrename?: () => void;
     ondelete?: () => void;
+    onmove?: () => void;
     icon?: boolean;
     style?: string;
   };
 
-  let {onrename, ondelete, icon = false, style}: Props = $props();
+  let {onrename, ondelete, onmove, icon = false, style}: Props = $props();
 </script>
 
 <div {style}>
@@ -22,7 +23,7 @@
   {:else}
     <Menu label="Actions">
       <MenuItem onclick={onrename}>Rename</MenuItem>
-      <MenuItem disabled>Move</MenuItem>
+      <MenuItem disabled onclick={onmove}>Move</MenuItem>
       <MenuItem>Duplicate</MenuItem>
       <MenuSeparator />
       <MenuItem tone="danger" onclick={ondelete}>Delete</MenuItem>

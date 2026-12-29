@@ -640,6 +640,11 @@ describe('menu', () => {
       rules(css, '.pastel-menu__separator'),
       /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
     );
+    // It also has pastel-separator: inside a menu, its own margin wins.
+    assert.match(
+      rules(css, '.pastel-menu .pastel-menu__separator'),
+      /margin: var\(--pastel-space-1\) 0/,
+    );
   });
 
   test('in plain HTML, an anchored menu sits under its trigger where the browser can', () => {
@@ -692,6 +697,343 @@ describe('tooltip', () => {
       css,
       /@media \(forced-colors: active\)[\s\S]*background: Canvas[\s\S]*color: CanvasText[\s\S]*CanvasText/,
     );
+  });
+});
+
+describe('link', () => {
+  let css = '';
+  before(async () => {
+    css = await read('link.css');
+  });
+
+  test('a link is in the accent color, underlined a little below the text', () => {
+    const link = rules(css, '.pastel-link');
+    assert.match(link, /color: var\(--pastel-accent\)/);
+    assert.match(link, /text-decoration-line: underline/);
+    assert.match(link, /text-underline-offset: calc\(var\(--pastel-space-1\) \/ 2\)/);
+    assert.match(rules(css, '.pastel-link:hover'), /color: var\(--pastel-accent-hover\)/);
+  });
+
+  test('a visited link keeps its color', () => {
+    assert.match(rules(css, '.pastel-link:visited'), /color: var\(--pastel-accent\)/);
+  });
+
+  test('focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: var\(--pastel-focus-offset\)/);
+  });
+
+  test('a muted link is in the text color, accent on hover', () => {
+    assert.match(rules(css, '.pastel-link--muted'), /color: var\(--pastel-ink\)/);
+    assert.match(rules(css, '.pastel-link--muted:hover'), /color: var\(--pastel-accent-hover\)/);
+  });
+
+  test('an external link has a small arrow and a hint only assistive tech reads', () => {
+    assert.match(rules(css, '.pastel-link__external'), /width: var\(--pastel-text-sm\)/);
+    const hint = rules(css, '.pastel-link__hint');
+    assert.match(hint, /position: absolute/);
+    assert.match(hint, /clip-path: inset\(50%\)/);
+    assert.match(hint, /white-space: nowrap/);
+  });
+});
+
+describe('separator', () => {
+  let css = '';
+  before(async () => {
+    css = await read('separator.css');
+  });
+
+  test('a separator is a thin line with room around it', () => {
+    const line = rules(css, '.pastel-separator');
+    assert.match(line, /border: 0/);
+    assert.match(
+      line,
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(line, /margin: var\(--pastel-space-4\) 0/);
+  });
+
+  test('a vertical separator stands as tall as its row', () => {
+    const vertical = rules(css, '.pastel-separator--vertical');
+    assert.match(vertical, /border-top: 0/);
+    assert.match(
+      vertical,
+      /border-left: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(vertical, /align-self: stretch/);
+    assert.match(vertical, /margin: 0 var\(--pastel-space-3\)/);
+  });
+
+  test('a labelled separator puts small muted text between two lines', () => {
+    const label = rules(css, '.pastel-separator--label');
+    assert.match(label, /display: flex/);
+    assert.match(label, /border-top: 0/);
+    assert.match(label, /color: var\(--pastel-ink-muted\)/);
+    assert.match(label, /font-size: var\(--pastel-text-sm\)/);
+    assert.match(
+      rules(css, '.pastel-separator--label::before'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(rules(css, '.pastel-separator--label::after'), /flex: 1/);
+  });
+
+  test('in forced colors, the line stays visible', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*CanvasText/);
+  });
+});
+
+describe('tabs', () => {
+  let css = '';
+  before(async () => {
+    css = await read('tabs.css');
+  });
+
+  test('the tabs sit in a row on a thin line, and scroll when there are many', () => {
+    const list = rules(css, '.pastel-tabs__list');
+    assert.match(list, /display: flex/);
+    assert.match(list, /overflow-x: auto/);
+    // A line drawn inside the list: the chosen tab's line covers it without overflowing.
+    assert.match(
+      list,
+      /box-shadow: inset 0 calc\(var\(--pastel-border-width-default\) \* -1\) 0 var\(--pastel-border\)/,
+    );
+    // Forced colors drop shadows: only there does the list get a border.
+    const main = css.match(/\.pastel-tabs__list \{[^}]*\}/)?.[0] ?? '';
+    assert.doesNotMatch(main, /border-bottom/);
+    assert.doesNotMatch(rules(css, '.pastel-tabs__tab'), /margin-bottom/);
+  });
+
+  test('a tab is as tall as a control and muted until chosen', () => {
+    const tab = rules(css, '.pastel-tabs__tab');
+    assert.match(tab, /min-height: var\(--pastel-control-md\)/);
+    assert.match(tab, /color: var\(--pastel-ink-muted\)/);
+    assert.match(tab, /white-space: nowrap/);
+    assert.match(rules(css, '.pastel-tabs__tab:hover'), /color: var\(--pastel-accent\)/);
+    const chosen = rules(css, ".pastel-tabs__tab[aria-selected='true']");
+    assert.match(chosen, /color: var\(--pastel-ink\)/);
+    assert.match(chosen, /border-bottom-color: var\(--pastel-accent\)/);
+    assert.match(tab, /border-bottom: var\(--pastel-border-width-focus\) solid transparent/);
+    assert.match(rules(css, '.pastel-tabs__tab:disabled'), /opacity: 0\.5/);
+  });
+
+  test('focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-tabs__tab:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, '.pastel-tabs__panel:focus-visible'),
+      /outline: var\(--pastel-border-width-focus\)/,
+    );
+  });
+
+  test('a panel has room above and below', () => {
+    assert.match(rules(css, '.pastel-tabs__panel'), /padding-block: var\(--pastel-space-4\)/);
+  });
+
+  test('in forced colors, the chosen tab keeps its line', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*border-bottom-color: Highlight/);
+    // Forced colors paint a transparent border too: the other tabs hide theirs in the background.
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*\.pastel-tabs__tab \{\s*border-bottom-color: Canvas;/,
+    );
+  });
+});
+
+describe('breadcrumb', () => {
+  let css = '';
+  before(async () => {
+    css = await read('breadcrumb.css');
+  });
+
+  test('a breadcrumb is a row of small links that wraps', () => {
+    const list = rules(css, '.pastel-breadcrumb__list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /margin: 0/);
+    assert.match(list, /padding: 0/);
+    assert.match(list, /display: flex/);
+    assert.match(list, /flex-wrap: wrap/);
+    assert.match(list, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('a slash, not read aloud, goes between the items', () => {
+    const slash = rules(css, '.pastel-breadcrumb__item + .pastel-breadcrumb__item::before');
+    assert.match(slash, /content: '\/' \/ ''/);
+    assert.match(slash, /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('the current page is in the text color', () => {
+    assert.match(
+      rules(css, ".pastel-breadcrumb [aria-current='page']"),
+      /color: var\(--pastel-ink\)/,
+    );
+  });
+});
+
+describe('pagination', () => {
+  let css = '';
+  before(async () => {
+    css = await read('pagination.css');
+  });
+
+  test('pages sit in a row', () => {
+    const list = rules(css, '.pastel-pagination__list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /display: flex/);
+    assert.match(list, /gap: var\(--pastel-space-1\)/);
+  });
+
+  test('a page is a link as big as a control', () => {
+    const link = rules(css, '.pastel-pagination__link');
+    assert.match(link, /min-width: var\(--pastel-control-md\)/);
+    assert.match(link, /min-height: var\(--pastel-control-md\)/);
+    assert.match(link, /border-radius: var\(--pastel-radius-field\)/);
+    assert.match(link, /text-decoration: none/);
+    assert.match(
+      rules(css, '.pastel-pagination__link:hover'),
+      /background: var\(--pastel-accent-soft\)/,
+    );
+    const focus = rules(css, '.pastel-pagination__link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+  });
+
+  test('the current page stands out, and an end that goes nowhere is dimmed', () => {
+    const current = rules(css, ".pastel-pagination__link[aria-current='page']");
+    assert.match(current, /background: var\(--pastel-accent-soft\)/);
+    assert.match(current, /font-weight: 600/);
+    const off = rules(css, ".pastel-pagination__link[aria-disabled='true']");
+    assert.match(off, /opacity: 0\.5/);
+    assert.match(off, /pointer-events: none/);
+  });
+
+  test('the gap is muted', () => {
+    assert.match(rules(css, '.pastel-pagination__gap'), /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('in forced colors, the current page keeps an outline', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*aria-current[\s\S]*CanvasText/);
+  });
+});
+
+describe('list', () => {
+  let css = '';
+  before(async () => {
+    css = await read('list.css');
+  });
+
+  test('a list has no bullets, and a line between its rows', () => {
+    const list = rules(css, '.pastel-list');
+    assert.match(list, /list-style: none/);
+    assert.match(list, /margin: 0/);
+    assert.match(list, /padding: 0/);
+    assert.match(
+      rules(css, '.pastel-list__item + .pastel-list__item'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+  });
+
+  test('a row puts its start, its text and its end side by side', () => {
+    // Flex, not a grid: a row without a start or an end leaves no empty gap.
+    const row = rules(css, '.pastel-list__row');
+    assert.match(row, /display: flex/);
+    assert.match(row, /align-items: center/);
+    assert.match(row, /gap: var\(--pastel-space-3\)/);
+    assert.match(row, /padding: var\(--pastel-space-3\)/);
+    const content = rules(css, '.pastel-list__content');
+    assert.match(content, /flex: 1/);
+    assert.match(content, /min-width: 0/);
+    assert.match(rules(css, '.pastel-list__end'), /flex: none/);
+    assert.match(rules(css, '.pastel-list__start'), /flex: none/);
+  });
+
+  test('a title, and a smaller muted description', () => {
+    const title = rules(css, '.pastel-list__title');
+    assert.match(title, /color: var\(--pastel-ink\)/);
+    assert.match(title, /margin: 0/);
+    const description = rules(css, '.pastel-list__description');
+    assert.match(description, /color: var\(--pastel-ink-muted\)/);
+    assert.match(description, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('a row that is a link fills the row and lights up', () => {
+    const link = rules(css, '.pastel-list__link');
+    assert.match(link, /color: inherit/);
+    assert.match(link, /text-decoration: none/);
+    assert.match(rules(css, '.pastel-list__link:hover'), /background: var\(--pastel-accent-soft\)/);
+    const focus = rules(css, '.pastel-list__link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: calc\(var\(--pastel-border-width-focus\) \* -1\)/);
+  });
+
+  test('in forced colors, a hovered row keeps an outline', () => {
+    assert.match(
+      css,
+      /@media \(forced-colors: active\)[\s\S]*\.pastel-list__link:hover[\s\S]*Highlight/,
+    );
+  });
+});
+
+describe('table', () => {
+  let css = '';
+  before(async () => {
+    css = await read('table.css');
+  });
+
+  test('a wide table scrolls sideways in its region, which takes focus', () => {
+    const scroll = rules(css, '.pastel-table-scroll');
+    assert.match(scroll, /overflow-x: auto/);
+    assert.match(scroll, /max-width: 100%/);
+    const focus = rules(css, '.pastel-table-scroll:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+  });
+
+  test('a table fills its width in small text, without double lines', () => {
+    const table = rules(css, '.pastel-table');
+    assert.match(table, /width: 100%/);
+    assert.match(table, /border-collapse: collapse/);
+    assert.match(table, /font-size: var\(--pastel-text-sm\)/);
+  });
+
+  test('the caption sits above, at the start, muted', () => {
+    const caption = rules(css, '.pastel-table caption');
+    assert.match(caption, /caption-side: top/);
+    assert.match(caption, /text-align: start/);
+    assert.match(caption, /color: var\(--pastel-ink-muted\)/);
+  });
+
+  test('headers are bold, at the start, over a stronger line', () => {
+    const th = rules(css, '.pastel-table th');
+    assert.match(th, /font-weight: 600/);
+    assert.match(th, /text-align: start/);
+    assert.match(
+      rules(css, '.pastel-table thead th'),
+      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border-strong\)/,
+    );
+  });
+
+  test('cells have room and a thin line under them', () => {
+    const cell = rules(css, '.pastel-table td');
+    // Text, badges and buttons in a row line up on their first line.
+    assert.match(cell, /vertical-align: baseline/);
+    assert.match(cell, /padding: var\(--pastel-space-2\) var\(--pastel-space-3\)/);
+    assert.match(
+      cell,
+      /border-bottom: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(
+      rules(css, '.pastel-table--compact td'),
+      /padding: var\(--pastel-space-1\) var\(--pastel-space-2\)/,
+    );
+  });
+
+  test('numbers line up at the end', () => {
+    const num = rules(css, '.pastel-table__num');
+    assert.match(num, /text-align: end/);
+    assert.match(num, /font-variant-numeric: tabular-nums/);
+  });
+
+  test('in forced colors, the lines stay visible', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*CanvasText/);
   });
 });
 

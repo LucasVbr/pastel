@@ -2,12 +2,16 @@ import {
   Alert,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
   Checkbox,
   Dialog,
   Field,
+  Link,
+  Pagination,
   Progress,
+  Separator,
   Spinner,
   Switch,
   Textarea,
@@ -22,17 +26,24 @@ import {
   alertHtml,
   avatarHtml,
   badgeHtml,
+  breadcrumbHtml,
   buttonHtml,
   cardHtml,
   checkboxHtml,
   dialogHtml,
   fieldHtml,
+  linkHtml,
+  listHtml,
   menuHtml,
+  paginationHtml,
   progressHtml,
   radioGroupHtml,
   selectHtml,
+  separatorHtml,
   spinnerHtml,
   switchHtml,
+  tableHtml,
+  tabsHtml,
   textareaHtml,
   toastHtml,
   tooltipHtml,
@@ -40,14 +51,24 @@ import {
 import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import PlansTable from './PlansTable.svelte';
+import SettingsTabs from './SettingsTabs.svelte';
 import SettingsTip from './SettingsTip.svelte';
+import TeamList from './TeamList.svelte';
 
 const text = (value: string) => createRawSnippet(() => ({render: () => `<span>${value}</span>`}));
 
 /** Tag, sorted attributes, input value and text of every element: what a reader of the HTML sees. */
 function canonical(root: ParentNode): string {
-  return [...root.children]
-    .map((el) => {
+  return [...root.childNodes]
+    .map((node) => {
+      // Text next to elements counts too, such as a link's text before its arrow.
+      if (node.nodeType === Node.TEXT_NODE) {
+        const value = (node.textContent ?? '').trim();
+        return value && root.children.length ? value : '';
+      }
+      if (!(node instanceof Element)) return '';
+      const el = node;
       // The test snippet wraps children in a bare <span>: read it as text.
       if (el.localName === 'span' && !el.attributes.length) return el.textContent ?? '';
       // Svelte sets value, checked and the chosen option as properties, not
@@ -111,6 +132,113 @@ describe('buttonHtml with icon', () => {
       children: text('×'),
     });
     same(buttonHtml({...props, icon: true, label, text: '×'}), container);
+  });
+});
+
+describe('linkHtml', () => {
+  test.each([
+    {href: '/docs', text: 'Docs'},
+    {href: '/', text: 'Home', muted: true},
+    {href: 'https://svelte.dev', text: 'Svelte', external: true},
+  ])('matches Link %o', (args) => {
+    const {text: label, ...props} = args;
+    const {container} = render(Link, {...props, children: text(label)});
+    same(linkHtml(args), container);
+  });
+});
+
+describe('separatorHtml', () => {
+  test.each([{}, {orientation: 'vertical'}, {label: 'or'}] as const)(
+    'matches Separator %o',
+    (args) => {
+      const {container} = render(Separator, args);
+      same(separatorHtml(args), container);
+    },
+  );
+});
+
+describe('tabsHtml', () => {
+  test('matches Tabs', () => {
+    const {container} = render(SettingsTabs);
+    const id = container.querySelector('[role="tab"]')?.id.replace(/-tab-profile$/, '') ?? '';
+    const html = tabsHtml({
+      id,
+      label: 'Settings',
+      tabs: [
+        {value: 'profile', label: 'Profile', panel: 'Your name and photo.'},
+        {value: 'security', label: 'Security', panel: 'Your password.'},
+        {value: 'billing', label: 'Billing', panel: 'Your plan.', disabled: true},
+      ],
+    });
+    same(html, container);
+  });
+});
+
+describe('breadcrumbHtml', () => {
+  test('matches Breadcrumb', () => {
+    const items = [
+      {label: 'Home', href: '/'},
+      {label: 'Projects', href: '/projects'},
+      {label: 'Pastel'},
+    ];
+    const {container} = render(Breadcrumb, {items});
+    same(breadcrumbHtml({items}), container);
+  });
+
+  test('matches Breadcrumb with an item above that has no address', () => {
+    const items = [{label: 'Home', href: '/'}, {label: 'Archive'}, {label: 'Post'}];
+    const {container} = render(Breadcrumb, {items});
+    same(breadcrumbHtml({items}), container);
+  });
+});
+
+describe('paginationHtml', () => {
+  const href = (page: number) => `?page=${page}`;
+  test.each([
+    [1, 3],
+    [5, 10],
+    [10, 10],
+    [2, 8],
+  ])('matches Pagination at page %i of %i', (page, count) => {
+    const {container} = render(Pagination, {page, count, href});
+    same(paginationHtml({page, count, href}), container);
+  });
+});
+
+describe('listHtml', () => {
+  test('matches List', () => {
+    const {container} = render(TeamList);
+    const html = listHtml({
+      items: [
+        {
+          title: 'Ada Lovelace',
+          description: 'ada@example.com',
+          start: '<span class="pastel-avatar">AL</span>',
+          end: badgeHtml({tone: 'success', text: 'Owner'}),
+        },
+        {title: 'Billing', description: 'Your plan and invoices', href: '/billing'},
+      ],
+    });
+    same(html, container);
+  });
+});
+
+describe('tableHtml', () => {
+  test('matches Table', () => {
+    const {container} = render(PlansTable);
+    const id = container.querySelector('caption')?.id.replace(/-caption$/, '') ?? '';
+    const html = tableHtml({
+      id,
+      caption: 'Plans',
+      head: ['Plan', 'Price'],
+      rows: [
+        ['Hobby', '0'],
+        ['Pro', '20'],
+      ],
+      numeric: [1],
+      compact: true,
+    });
+    same(html, container);
   });
 });
 

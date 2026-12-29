@@ -135,6 +135,42 @@ is up to your script:
       <button class="pastel-menu__item" type="button" role="menuitem" tabindex="-1">Rename</button>
     </div>
 
+Link: `pastel-link` on an `<a>`, underlined in the accent color;
+`pastel-link--muted` in the text color. An external link adds
+`<svg class="pastel-link__external" aria-hidden="true">` and
+`<span class="pastel-link__hint">(opens in a new tab)</span>`.
+
+Separator: `pastel-separator` on an `<hr>`; `pastel-separator--vertical` on
+`<div role="separator" aria-orientation="vertical">`; `pastel-separator--label`
+on `<div role="separator">` with a short word such as "or".
+
+Tabs: `pastel-tabs` around a `pastel-tabs__list` (`role="tablist"`) of
+`pastel-tabs__tab` buttons (`role="tab"`, `aria-selected`, `aria-controls`)
+and their `pastel-tabs__panel` (`role="tabpanel"`, `hidden` when not chosen).
+Choosing a tab, and the arrow keys, are up to your script.
+
+Breadcrumb: `<nav class="pastel-breadcrumb" aria-label="Breadcrumb">` around
+an `<ol class="pastel-breadcrumb__list">` of `pastel-breadcrumb__item`; the
+links are `pastel-link pastel-link--muted` and the last item is
+`<span aria-current="page">`.
+
+Pagination: `<nav class="pastel-pagination" aria-label="Pagination">` around a
+`<ul class="pastel-pagination__list">` of `pastel-pagination__link` links; the
+current page has `aria-current="page"`, "…" is a `pastel-pagination__gap`
+with `aria-hidden="true"`, and Previous or Next at an end has no `href` and
+`aria-disabled="true"`.
+
+List: `<ul class="pastel-list">` of `pastel-list__item`; each holds a
+`pastel-list__row` (a `<div>`, or an `<a>` with `pastel-list__link` to make
+the whole row a link) with an optional `pastel-list__start`, a
+`pastel-list__content` (`pastel-list__title`, `pastel-list__description`) and
+an optional `pastel-list__end`.
+
+Table: `<div class="pastel-table-scroll" role="region" aria-labelledby
+tabindex="0">` around a `<table class="pastel-table">` with a `<caption>`;
+`pastel-table__num` puts numbers at the end of a column, and
+`pastel-table--compact` leaves less room in the cells.
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same

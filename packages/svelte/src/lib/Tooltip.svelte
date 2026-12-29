@@ -63,7 +63,12 @@
       timer = setTimeout(() => show(anchor), delay);
     },
     onpointerleave: hide,
-    onfocus: (event) => show(event.currentTarget as Element),
+    onfocus: (event) => {
+      const anchor = event.currentTarget as Element;
+      // Focus may come back while a menu or a dialog is still closing: show it just after.
+      clearTimeout(timer);
+      timer = setTimeout(() => show(anchor));
+    },
     onblur: hide,
   };
 </script>

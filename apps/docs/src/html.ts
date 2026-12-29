@@ -329,7 +329,7 @@ export function menuHtml({
 }): string {
   const anchor = `style="--pastel-anchor: --${id}"`;
   const entries = items.map((entry) => {
-    if (entry === '---') return '<hr class="pastel-menu__separator">';
+    if (entry === '---') return '<hr class="pastel-separator pastel-menu__separator">';
     const {text, tone} = typeof entry === 'string' ? {text: entry, tone: undefined} : entry;
     const css = classes('pastel-menu__item', tone && `pastel-menu__item--${tone}`);
     return `<button class="${css}" type="button" role="menuitem" tabindex="-1">${text}</button>`;
@@ -345,4 +345,182 @@ export function menuHtml({
 /** A tooltip, tied to its element by `aria-describedby` and `--pastel-anchor`. */
 export function tooltipHtml({id, text}: {id: string; text: string}): string {
   return `<div class="pastel-tooltip pastel-tooltip--anchored" id="${id}-tooltip" role="tooltip" popover="manual" style="--pastel-anchor: --${id}">${text}</div>`;
+}
+
+/** The arrow after an external link, as Link draws it. */
+const externalArrow =
+  '<svg class="pastel-link__external" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"></path></svg>';
+
+/** A text link; `external` opens in a new tab and says so to assistive tech. */
+export function linkHtml({
+  href,
+  text,
+  muted,
+  external,
+}: {
+  href: string;
+  text: string;
+  muted?: boolean;
+  external?: boolean;
+}): string {
+  const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const after = external
+    ? `&nbsp;${externalArrow}<span class="pastel-link__hint">(opens in a new tab)</span>`
+    : '';
+  return `<a class="${classes('pastel-link', muted && 'pastel-link--muted')}" href="${href}"${target}>${text}${after}</a>`;
+}
+
+/** A line between two parts: an <hr>, a vertical line, or a word between two lines. */
+export function separatorHtml({
+  orientation,
+  label,
+}: {orientation?: 'horizontal' | 'vertical'; label?: string} = {}): string {
+  if (label) {
+    return `<div class="pastel-separator pastel-separator--label" role="separator">${label}</div>`;
+  }
+  if (orientation === 'vertical') {
+    return '<div class="pastel-separator pastel-separator--vertical" role="separator" aria-orientation="vertical"></div>';
+  }
+  return '<hr class="pastel-separator">';
+}
+
+/**
+ * Tabs: each tab names its panel, and only the chosen tab is in the tab order.
+ * The arrow keys are up to your script.
+ */
+export function tabsHtml({
+  id,
+  label,
+  tabs,
+  selected = 0,
+}: {
+  id: string;
+  label: string;
+  tabs: {value: string; label: string; panel: string; disabled?: boolean}[];
+  selected?: number;
+}): string {
+  const buttons = tabs.map(({value, label: text, disabled}, index) => {
+    const chosen = index === selected;
+    return `    <button type="button" class="pastel-tabs__tab" role="tab" id="${id}-tab-${value}" aria-selected="${chosen}" aria-controls="${id}-panel-${value}" tabindex="${chosen ? 0 : -1}"${disabled ? ' disabled' : ''}>${text}</button>`;
+  });
+  const panels = tabs.map(
+    ({value, panel}, index) =>
+      `  <div class="pastel-tabs__panel" role="tabpanel" id="${id}-panel-${value}" aria-labelledby="${id}-tab-${value}" tabindex="0"${index === selected ? '' : ' hidden'}>${panel}</div>`,
+  );
+  return `<div class="pastel-tabs">
+  <div class="pastel-tabs__list" role="tablist" aria-label="${label}">
+${buttons.join('\n')}
+  </div>
+${panels.join('\n')}
+</div>`;
+}
+
+/** Where the page sits: links to the pages above it, then the current page. */
+export function breadcrumbHtml({items}: {items: {label: string; href?: string}[]}): string {
+  const entries = items.map(({label, href}, index) =>
+    index === items.length - 1
+      ? `    <li class="pastel-breadcrumb__item"><span aria-current="page">${label}</span></li>`
+      : href
+        ? `    <li class="pastel-breadcrumb__item"><a class="pastel-link pastel-link--muted" href="${href}">${label}</a></li>`
+        : `    <li class="pastel-breadcrumb__item"><span>${label}</span></li>`,
+  );
+  return `<nav class="pastel-breadcrumb" aria-label="Breadcrumb">
+  <ol class="pastel-breadcrumb__list">
+${entries.join('\n')}
+  </ol>
+</nav>`;
+}
+
+/** The pages to show, as the Svelte Pagination works them out. */
+function paginationPages(page: number, count: number): (number | 'gap')[] {
+  const range = (from: number, to: number) =>
+    Array.from({length: to - from + 1}, (_, index) => from + index);
+  if (count <= 7) return range(1, count);
+  if (page <= 4) return [...range(1, 5), 'gap', count];
+  if (page >= count - 3) return [1, 'gap', ...range(count - 4, count)];
+  return [1, 'gap', page - 1, page, page + 1, 'gap', count];
+}
+
+/** Links to the pages of a long list, with Previous and Next at the ends. */
+export function paginationHtml({
+  page,
+  count,
+  href,
+}: {
+  page: number;
+  count: number;
+  href: (page: number) => string;
+}): string {
+  const end = (text: string, to: number) =>
+    to < 1 || to > count
+      ? `<a class="pastel-pagination__link" role="link" aria-disabled="true">${text}</a>`
+      : `<a class="pastel-pagination__link" href="${href(to)}">${text}</a>`;
+  const items = paginationPages(page, count).map((item) =>
+    item === 'gap'
+      ? '<span class="pastel-pagination__gap" aria-hidden="true">…</span>'
+      : `<a class="pastel-pagination__link" href="${href(item)}"${item === page ? ' aria-current="page"' : ''}>${item}</a>`,
+  );
+  const entries = [end('Previous', page - 1), ...items, end('Next', page + 1)];
+  return `<nav class="pastel-pagination" aria-label="Pagination">
+  <ul class="pastel-pagination__list">
+${entries.map((entry) => `    <li>${entry}</li>`).join('\n')}
+  </ul>
+</nav>`;
+}
+
+/** Rows of the same kind; `start` and `end` are HTML, `href` makes the whole row a link. */
+export function listHtml({
+  items,
+}: {
+  items: {title: string; description?: string; href?: string; start?: string; end?: string}[];
+}): string {
+  const rows = items.map(({title, description, href, start, end}) => {
+    const parts = [
+      start && `<div class="pastel-list__start">${start}</div>`,
+      `<div class="pastel-list__content"><p class="pastel-list__title">${title}</p>${description ? `<p class="pastel-list__description">${description}</p>` : ''}</div>`,
+      end && `<div class="pastel-list__end">${end}</div>`,
+    ].filter(Boolean);
+    const row = href
+      ? `<a class="pastel-list__row pastel-list__link" href="${href}">${parts.join('')}</a>`
+      : `<div class="pastel-list__row">${parts.join('')}</div>`;
+    return `  <li class="pastel-list__item">${row}</li>`;
+  });
+  return `<ul class="pastel-list">\n${rows.join('\n')}\n</ul>`;
+}
+
+/** A table in a region that scrolls it sideways; `numeric` lists the columns of numbers. */
+export function tableHtml({
+  id,
+  caption,
+  head,
+  rows,
+  numeric = [],
+  compact,
+}: {
+  id: string;
+  caption: string;
+  head: string[];
+  rows: string[][];
+  numeric?: number[];
+  compact?: boolean;
+}): string {
+  const num = (index: number) => (numeric.includes(index) ? ' class="pastel-table__num"' : '');
+  const header = head.map((text, index) => `<th scope="col"${num(index)}>${text}</th>`).join('');
+  const body = rows
+    .map(
+      (cells) =>
+        `      <tr>${cells.map((text, index) => `<td${num(index)}>${text}</td>`).join('')}</tr>`,
+    )
+    .join('\n');
+  return `<div class="pastel-table-scroll" role="region" aria-labelledby="${id}-caption" tabindex="0">
+  <table class="${classes('pastel-table', compact && 'pastel-table--compact')}">
+    <caption id="${id}-caption">${caption}</caption>
+    <thead>
+      <tr>${header}</tr>
+    </thead>
+    <tbody>
+${body}
+    </tbody>
+  </table>
+</div>`;
 }
