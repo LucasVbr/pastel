@@ -72,4 +72,17 @@ describe('Dialog in a browser', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(onclose).not.toHaveBeenCalled();
   });
+
+  test('a drag that starts inside a dismissible dialog and ends on the backdrop leaves it open', async () => {
+    await opened({dismissible: true});
+    const text = screen.getByText('This cannot be undone.');
+    const box = text.getBoundingClientRect();
+    // Chrome sends the click to the common ancestor of where the press and the release were.
+    text.dispatchEvent(
+      new PointerEvent('pointerdown', {bubbles: true, clientX: box.left + 2, clientY: box.top + 2}),
+    );
+    dialog().dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: 2, clientY: 2}));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(dialog().open).toBe(true);
+  });
 });

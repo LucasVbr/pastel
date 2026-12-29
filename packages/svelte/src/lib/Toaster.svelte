@@ -129,7 +129,11 @@
   function onkeydown(event: KeyboardEvent) {
     if (event.key !== 'Escape' || !(event.target instanceof Element)) return;
     const id = event.target.closest<HTMLElement>('[data-toast]')?.dataset.toast;
-    if (id) close(id);
+    if (!id) return;
+    // Escape closes the toast only: a dialog around it stays open.
+    event.preventDefault();
+    event.stopPropagation();
+    close(id);
   }
 </script>
 

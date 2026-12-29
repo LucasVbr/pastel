@@ -67,16 +67,29 @@
     else onclose?.();
   }
 
-  function onclick(event: MouseEvent) {
-    if (!dismissible || !dialog || event.target !== dialog) return;
-    // A click on the backdrop lands on the dialog itself, outside its box.
+  /** Whether the press was on the backdrop: a drag out of the box is not a backdrop click. */
+  let pressedBackdrop = false;
+
+  function onbackdrop(event: MouseEvent): boolean {
+    if (!dialog || event.target !== dialog) return false;
+    // A press on the backdrop lands on the dialog itself, outside its box.
     const box = dialog.getBoundingClientRect();
-    const inside =
-      event.clientX >= box.left &&
-      event.clientX <= box.right &&
-      event.clientY >= box.top &&
-      event.clientY <= box.bottom;
-    if (!inside) dialog.close();
+    return (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    );
+  }
+
+  function onpointerdown(event: PointerEvent) {
+    pressedBackdrop = onbackdrop(event);
+  }
+
+  function onclick(event: MouseEvent) {
+    const backdrop = pressedBackdrop && onbackdrop(event);
+    pressedBackdrop = false;
+    if (dismissible && backdrop) dialog?.close();
   }
 </script>
 
@@ -86,6 +99,7 @@
   class={['pastel-dialog', className]}
   aria-labelledby="{uid}-title"
   onclose={onclosed}
+  {onpointerdown}
   {onclick}
 >
   <div class="pastel-dialog__header">

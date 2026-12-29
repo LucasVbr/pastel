@@ -39,4 +39,17 @@ describe('Toasts and dialogs in a browser', () => {
     await vi.waitFor(() => expect(dialog().open).toBe(false));
     await vi.waitFor(() => expect(toastsIn(outside())).toEqual(['Before.']));
   });
+
+  test('Escape on a toast in the dialog closes the toast only', async () => {
+    render(DialogWithToasts);
+    await userEvent.click(screen.getByRole('button', {name: 'Open'}));
+    await vi.waitFor(() => expect(dialog().matches(':modal')).toBe(true));
+    await userEvent.click(screen.getByRole('button', {name: 'Save'}));
+    await vi.waitFor(() => expect(toastsIn(dialog())).toEqual(['Saved.']));
+    screen.getByRole('button', {name: 'Dismiss'}).focus();
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(toastsIn(dialog())).toEqual([]));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(dialog().open).toBe(true);
+  });
 });
