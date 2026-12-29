@@ -1,5 +1,22 @@
 # @lucasvbr/pastel-svelte
 
+## 0.5.0
+
+### Minor Changes
+
+- 9846009: Add the alert: `pastel-alert` shows a message in a tone (`info`, `success`, `warning`, `danger`) with a thick bar and a title in that tone's color. In Svelte, `<Alert tone title live dismissible bind:open>` announces itself only with `live` and can be closed and shown again.
+- 8759b2c: Add the progress bar: `pastel-progress` styles a native `<progress>` as a thin track with its value in the accent, and a sliding band when it has no value (a pulse when the system asks for reduced motion). In Svelte, `<Progress label value max hint>`.
+- 0f09937: Add the spinner: `pastel-spinner` is a turning ring in three sizes that pulses instead when the system asks for reduced motion. In Svelte, `<Spinner label size>` is a status named "Loading"; an empty `label` makes it decorative. Buttons now leave `--pastel-space-2` between an icon or a spinner and their text.
+- 266fc6f: Add toasts: `pastel-toaster` stacks alerts marked `pastel-toast` in the bottom corner. In Svelte, put `<Toaster />` once and call `toast()`, `toast.success()`, `toast.warning()`, `toast.danger()` or `dismissToast()` from anywhere. Toasts are announced without taking focus, last 5 seconds (a danger stays until closed), pause while hovered or focused, and close with Escape.
+
+### Patch Changes
+
+- Updated dependencies [9846009]
+- Updated dependencies [8759b2c]
+- Updated dependencies [0f09937]
+- Updated dependencies [266fc6f]
+  - @lucasvbr/pastel-css@0.4.0
+
 ## 0.4.0
 
 ### Minor Changes
