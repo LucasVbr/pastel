@@ -163,6 +163,12 @@ the window:
 </Menu>
 ```
 
+`Link`: a text link (`href`, `muted`). `external` opens it in a new tab with
+an arrow and a hint for screen readers (`externalLabel`).
+
+`Separator`: an `<hr>`, or `orientation="vertical"`, or a `label` such as "or"
+between two lines.
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:

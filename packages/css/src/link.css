@@ -1,0 +1,45 @@
+@layer pastel {
+  /* A text link, in a sentence or on its own. */
+  .pastel-link,
+  .pastel-link:visited {
+    color: var(--pastel-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--pastel-border-width-default);
+    text-underline-offset: calc(var(--pastel-space-1) / 2);
+    border-radius: calc(var(--pastel-radius-field) / 4);
+  }
+
+  /* Quieter, in the text color: lists of links, breadcrumbs, footers. */
+  .pastel-link--muted,
+  .pastel-link--muted:visited {
+    color: var(--pastel-ink);
+  }
+
+  .pastel-link:hover,
+  .pastel-link--muted:hover {
+    color: var(--pastel-accent-hover);
+  }
+
+  .pastel-link:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  /* The arrow after a link that opens in a new tab. */
+  .pastel-link__external {
+    display: inline-block;
+    width: var(--pastel-text-sm);
+    height: var(--pastel-text-sm);
+    vertical-align: baseline;
+  }
+
+  /* Read by assistive tech only: "(opens in a new tab)". */
+  .pastel-link__hint {
+    position: absolute;
+    width: var(--pastel-border-width-default);
+    height: var(--pastel-border-width-default);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

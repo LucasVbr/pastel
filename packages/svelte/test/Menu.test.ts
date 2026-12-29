@@ -35,7 +35,7 @@ describe('Menu', () => {
     expect(items[0].className).toBe('pastel-menu__item');
     expect(items[1].disabled).toBe(true);
     expect(items[3].classList).toContain('pastel-menu__item--danger');
-    expect(menu().querySelector('hr.pastel-menu__separator')).not.toBeNull();
+    expect(menu().querySelector('hr.pastel-separator.pastel-menu__separator')).not.toBeNull();
   });
 
   test('an icon trigger is named by the label', () => {

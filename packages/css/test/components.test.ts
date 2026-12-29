@@ -640,6 +640,11 @@ describe('menu', () => {
       rules(css, '.pastel-menu__separator'),
       /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
     );
+    // It also has pastel-separator: inside a menu, its own margin wins.
+    assert.match(
+      rules(css, '.pastel-menu .pastel-menu__separator'),
+      /margin: var\(--pastel-space-1\) 0/,
+    );
   });
 
   test('in plain HTML, an anchored menu sits under its trigger where the browser can', () => {
@@ -692,6 +697,89 @@ describe('tooltip', () => {
       css,
       /@media \(forced-colors: active\)[\s\S]*background: Canvas[\s\S]*color: CanvasText[\s\S]*CanvasText/,
     );
+  });
+});
+
+describe('link', () => {
+  let css = '';
+  before(async () => {
+    css = await read('link.css');
+  });
+
+  test('a link is in the accent color, underlined a little below the text', () => {
+    const link = rules(css, '.pastel-link');
+    assert.match(link, /color: var\(--pastel-accent\)/);
+    assert.match(link, /text-decoration-line: underline/);
+    assert.match(link, /text-underline-offset: calc\(var\(--pastel-space-1\) \/ 2\)/);
+    assert.match(rules(css, '.pastel-link:hover'), /color: var\(--pastel-accent-hover\)/);
+  });
+
+  test('a visited link keeps its color', () => {
+    assert.match(rules(css, '.pastel-link:visited'), /color: var\(--pastel-accent\)/);
+  });
+
+  test('focus ring uses the tokens', () => {
+    const focus = rules(css, '.pastel-link:focus-visible');
+    assert.match(focus, /outline: var\(--pastel-border-width-focus\) solid var\(--pastel-accent\)/);
+    assert.match(focus, /outline-offset: var\(--pastel-focus-offset\)/);
+  });
+
+  test('a muted link is in the text color, accent on hover', () => {
+    assert.match(rules(css, '.pastel-link--muted'), /color: var\(--pastel-ink\)/);
+    assert.match(rules(css, '.pastel-link--muted:hover'), /color: var\(--pastel-accent-hover\)/);
+  });
+
+  test('an external link has a small arrow and a hint only assistive tech reads', () => {
+    assert.match(rules(css, '.pastel-link__external'), /width: var\(--pastel-text-sm\)/);
+    const hint = rules(css, '.pastel-link__hint');
+    assert.match(hint, /position: absolute/);
+    assert.match(hint, /clip-path: inset\(50%\)/);
+    assert.match(hint, /white-space: nowrap/);
+  });
+});
+
+describe('separator', () => {
+  let css = '';
+  before(async () => {
+    css = await read('separator.css');
+  });
+
+  test('a separator is a thin line with room around it', () => {
+    const line = rules(css, '.pastel-separator');
+    assert.match(line, /border: 0/);
+    assert.match(
+      line,
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(line, /margin: var\(--pastel-space-4\) 0/);
+  });
+
+  test('a vertical separator stands as tall as its row', () => {
+    const vertical = rules(css, '.pastel-separator--vertical');
+    assert.match(vertical, /border-top: 0/);
+    assert.match(
+      vertical,
+      /border-left: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(vertical, /align-self: stretch/);
+    assert.match(vertical, /margin: 0 var\(--pastel-space-3\)/);
+  });
+
+  test('a labelled separator puts small muted text between two lines', () => {
+    const label = rules(css, '.pastel-separator--label');
+    assert.match(label, /display: flex/);
+    assert.match(label, /border-top: 0/);
+    assert.match(label, /color: var\(--pastel-ink-muted\)/);
+    assert.match(label, /font-size: var\(--pastel-text-sm\)/);
+    assert.match(
+      rules(css, '.pastel-separator--label::before'),
+      /border-top: var\(--pastel-border-width-default\) solid var\(--pastel-border\)/,
+    );
+    assert.match(rules(css, '.pastel-separator--label::after'), /flex: 1/);
+  });
+
+  test('in forced colors, the line stays visible', () => {
+    assert.match(css, /@media \(forced-colors: active\)[\s\S]*CanvasText/);
   });
 });
 
