@@ -1,0 +1,47 @@
+@layer pastel {
+  /* A thin line between two parts: an <hr>, or role="separator". */
+  .pastel-separator {
+    box-sizing: border-box;
+    width: auto;
+    height: 0;
+    margin: var(--pastel-space-4) 0;
+    border: 0;
+    border-top: var(--pastel-border-width-default) solid var(--pastel-border);
+  }
+
+  /* Between items in a row, as tall as the row. */
+  .pastel-separator--vertical {
+    width: 0;
+    height: auto;
+    margin: 0 var(--pastel-space-3);
+    border-top: 0;
+    border-left: var(--pastel-border-width-default) solid var(--pastel-border);
+    align-self: stretch;
+  }
+
+  /* A short word between two lines, like "or". */
+  .pastel-separator--label {
+    display: flex;
+    align-items: center;
+    gap: var(--pastel-space-3);
+    height: auto;
+    border-top: 0;
+    color: var(--pastel-ink-muted);
+    font-size: var(--pastel-text-sm);
+  }
+
+  .pastel-separator--label::before,
+  .pastel-separator--label::after {
+    content: '';
+    flex: 1;
+    border-top: var(--pastel-border-width-default) solid var(--pastel-border);
+  }
+
+  @media (forced-colors: active) {
+    .pastel-separator,
+    .pastel-separator--label::before,
+    .pastel-separator--label::after {
+      border-color: CanvasText;
+    }
+  }
+}

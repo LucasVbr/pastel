@@ -56,7 +56,9 @@
     background: none;
   }
 
-  .pastel-menu__separator {
+  /* Also a pastel-separator: inside a menu, its own margin wins. */
+  .pastel-menu__separator,
+  .pastel-menu .pastel-menu__separator {
     width: 100%;
     margin: var(--pastel-space-1) 0;
     border: 0;
