@@ -10,9 +10,12 @@ import {
   Spinner,
   Switch,
   Textarea,
+  Toaster,
+  dismissToast,
+  toast,
 } from '@lucasvbr/pastel-svelte';
 import {render} from '@testing-library/svelte';
-import {createRawSnippet} from 'svelte';
+import {createRawSnippet, flushSync} from 'svelte';
 import {describe, expect, test} from 'vitest';
 import {
   alertHtml,
@@ -28,6 +31,7 @@ import {
   spinnerHtml,
   switchHtml,
   textareaHtml,
+  toastHtml,
 } from '../src/html.ts';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
@@ -250,6 +254,25 @@ describe('progressHtml', () => {
   ] as const)('matches Progress %o', (args) => {
     const {container} = render(Progress, args);
     same(progressHtml(args), container);
+  });
+});
+
+describe('toastHtml', () => {
+  test.each([
+    {text: 'Saved.'},
+    {tone: 'danger', title: 'Payment declined', text: 'Your card has expired.'},
+  ] as const)('matches a toast of the Toaster %o', ({tone, title, text: message}) => {
+    dismissToast();
+    const {container} = render(Toaster);
+    (tone ? toast[tone] : toast)(message, {title});
+    flushSync();
+    // data-toast is the Toaster's own bookkeeping, not something to write by hand.
+    const shown = document.createElement('div');
+    const item = container.querySelector('.pastel-toast')?.cloneNode(true) as HTMLElement;
+    item.removeAttribute('data-toast');
+    shown.append(item);
+    same(toastHtml({tone, title, text: message}), shown);
+    dismissToast();
   });
 });
 

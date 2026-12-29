@@ -281,3 +281,18 @@ export function progressHtml({
     {hint},
   );
 }
+
+/** One toast as the Toaster shows it: an alert with a close button. */
+export function toastHtml({
+  tone = 'info',
+  title,
+  text,
+}: {
+  tone?: 'info' | 'success' | 'warning' | 'danger';
+  title?: string;
+  text: string;
+}): string {
+  const css = classes('pastel-alert', tone !== 'info' && `pastel-alert--${tone}`, 'pastel-toast');
+  const heading = title ? `\n    <p class="pastel-alert__title">${title}</p>` : '';
+  return `<div class="${css}">\n  <div class="pastel-alert__content">${heading}\n    <div class="pastel-alert__body">${text}</div>\n  </div>\n  ${closeButtonHtml()}\n</div>`;
+}

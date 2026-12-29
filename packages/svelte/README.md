@@ -107,9 +107,7 @@ an optional `title` and `icon` snippet. `live` announces it when it appears.
 `open` to `false` and calls `ondismiss`:
 
 ```svelte
-<Alert tone="danger" title="Payment declined" dismissible bind:open>
-  Your card has expired.
-</Alert>
+<Alert tone="danger" title="Payment declined" dismissible bind:open>Your card has expired.</Alert>
 ```
 
 `Spinner`: a status named "Loading" (`label`), in `size` `sm`, `md` or `lg`.
@@ -124,6 +122,19 @@ Leave `value` out while you cannot say how far along it is:
 
 ```svelte
 <Progress label="Upload" value={sent} max={files.length} />
+```
+
+Toasts: put `<Toaster />` once in your layout, then call `toast()` anywhere. A
+toast lasts 5 seconds (`duration`), a `danger` stays until closed, and the
+countdown stops while the pointer or focus is on them. `toast()` does nothing
+during server rendering:
+
+```ts
+import {dismissToast, toast} from '@lucasvbr/pastel-svelte';
+
+toast.success('Invitation sent.');
+const id = toast.danger('Your card has expired.', {title: 'Payment declined'});
+dismissToast(id);
 ```
 
 Badge (`tone`: `success`, `warning`, `danger` or `info`) and Card:

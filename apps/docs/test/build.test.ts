@@ -41,6 +41,7 @@ test('every component page and story is in the build', async () => {
     radio: ['docs', 'playground', 'disabled', 'error'],
     switch: ['docs', 'playground', 'states', 'error'],
     alert: ['docs', 'playground', 'tones', 'dismissible'],
+    toast: ['docs', 'playground'],
     spinner: ['docs', 'playground', 'sizes'],
     progress: ['docs', 'playground', 'indeterminate'],
     avatar: ['docs', 'playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
