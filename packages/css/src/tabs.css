@@ -4,14 +4,14 @@
     display: flex;
     gap: var(--pastel-space-1);
     overflow-x: auto;
-    border-bottom: var(--pastel-border-width-default) solid var(--pastel-border);
+    /* Inside the list, so the chosen tab's line covers it instead of overflowing. */
+    box-shadow: inset 0 calc(var(--pastel-border-width-default) * -1) 0 var(--pastel-border);
     scrollbar-width: thin;
   }
 
   .pastel-tabs__tab {
     box-sizing: border-box;
     min-height: var(--pastel-control-md);
-    margin-bottom: calc(var(--pastel-border-width-default) * -1);
     padding: 0 var(--pastel-space-3);
     color: var(--pastel-ink-muted);
     font: inherit;
@@ -61,7 +61,8 @@
 
   @media (forced-colors: active) {
     .pastel-tabs__list {
-      border-bottom-color: CanvasText;
+      box-shadow: none;
+      border-bottom: var(--pastel-border-width-default) solid CanvasText;
     }
 
     .pastel-tabs__tab {

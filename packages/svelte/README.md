@@ -195,6 +195,9 @@ translate the ends.
 `end` snippets for an avatar, a badge or a button. With `href` the whole row
 is a link; then put no button or link in `end`.
 
+`Table`: a `caption` names it, `compact` tightens it; write the `thead` and
+`tbody` inside. A wide table scrolls sideways in its own region.
+
 `Tooltip`: a short `text` shown on hover and focus, hidden on Escape. Spread
 what its `children` snippet gets on one focusable element; it describes the
 element, which keeps its own name:

@@ -43,6 +43,7 @@ test('exports every component', () => {
     'Pagination',
     'List',
     'ListItem',
+    'Table',
   ]) {
     expect(index).toContain(`export {default as ${name}} from './${name}.svelte';`);
   }

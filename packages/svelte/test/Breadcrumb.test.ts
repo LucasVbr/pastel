@@ -37,4 +37,11 @@ describe('Breadcrumb', () => {
     render(Breadcrumb, {items, label: "Fil d'Ariane"});
     expect(screen.getByRole('navigation', {name: "Fil d'Ariane"})).toBeTruthy();
   });
+
+  test('an item above without an address is text, not a link', () => {
+    render(Breadcrumb, {items: [{label: 'Home', href: '/'}, {label: 'Archive'}, {label: 'Post'}]});
+    // jsdom does not count <a href=""> as a link, browsers do: look at the tags.
+    expect([...document.querySelectorAll('a')].map((link) => link.textContent)).toEqual(['Home']);
+    expect(screen.getByText('Archive').hasAttribute('aria-current')).toBe(false);
+  });
 });

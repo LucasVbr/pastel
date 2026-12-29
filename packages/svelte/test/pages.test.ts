@@ -42,4 +42,11 @@ describe('pages', () => {
       }
     }
   });
+
+  test('a page or a count that is not a whole number is made one', () => {
+    expect(pages(Number.NaN, 10)).toEqual(pages(1, 10));
+    expect(pages(5, Number.NaN)).toEqual([]);
+    expect(pages(2, 7.5)).toEqual(pages(2, 7));
+    expect(pages(Number.POSITIVE_INFINITY, 10)).toEqual(pages(1, 10));
+  });
 });

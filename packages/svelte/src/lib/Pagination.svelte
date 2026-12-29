@@ -1,6 +1,6 @@
 <script lang="ts">
   import type {HTMLAttributes} from 'svelte/elements';
-  import {pages} from './pagination.ts';
+  import {currentPage, pages} from './pagination.ts';
 
   type Props = {
     /** The current page, from 1. */
@@ -28,11 +28,12 @@
   }: Props = $props();
 
   const items = $derived(pages(page, count));
-  const current = $derived(Math.min(Math.max(Math.round(page), 1), count));
+  const current = $derived(currentPage(page, count));
+  const total = $derived(Number.isFinite(count) ? Math.floor(count) : 0);
 </script>
 
 {#snippet end(text: string, to: number)}
-  {#if to < 1 || to > count}
+  {#if to < 1 || to > total}
     <!-- Shown so the bar keeps its shape, going nowhere. -->
     <a class="pastel-pagination__link" role="link" aria-disabled="true">{text}</a>
   {:else}
@@ -40,7 +41,7 @@
   {/if}
 {/snippet}
 
-{#if count > 1}
+{#if total > 1}
   <nav {...rest} class={['pastel-pagination', className]} aria-label={label}>
     <ul class="pastel-pagination__list">
       <li>{@render end(previousLabel, current - 1)}</li>

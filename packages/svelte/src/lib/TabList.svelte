@@ -10,12 +10,14 @@
     children: Snippet;
   } & Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'children' | 'role'>;
 
-  let {label, class: className, children, ...rest}: Props = $props();
+  let {label, class: className, children, onkeydown: ownkeydown, ...rest}: Props = $props();
 
   getTabs();
 
   // The arrows move to the next tab that can be chosen, and choose it.
   function onkeydown(event: KeyboardEvent & {currentTarget: HTMLDivElement}) {
+    ownkeydown?.(event);
+    if (event.defaultPrevented) return;
     const tabs = [
       ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)'),
     ];

@@ -69,4 +69,11 @@ describe('Pagination', () => {
     const {container} = render(Pagination, {page: 1, count: 1, href});
     expect(container.innerHTML.replace(/<!--.*?-->/g, '')).toBe('');
   });
+
+  test('a page that is not a number shows the first page', () => {
+    render(Pagination, {page: Number.NaN, count: 10, href});
+    expect(document.body.innerHTML).not.toContain('NaN');
+    expect(screen.getByRole('link', {name: '1'}).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('link', {name: 'Next'}).getAttribute('href')).toBe('?page=2');
+  });
 });

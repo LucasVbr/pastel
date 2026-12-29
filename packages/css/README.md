@@ -166,6 +166,11 @@ the whole row a link) with an optional `pastel-list__start`, a
 `pastel-list__content` (`pastel-list__title`, `pastel-list__description`) and
 an optional `pastel-list__end`.
 
+Table: `<div class="pastel-table-scroll" role="region" aria-labelledby
+tabindex="0">` around a `<table class="pastel-table">` with a `<caption>`;
+`pastel-table__num` puts numbers at the end of a column, and
+`pastel-table--compact` leaves less room in the cells.
+
 Tooltip: `pastel-tooltip` on a manual popover with `role="tooltip"`, tied to
 its element by `aria-describedby`; showing it on hover and focus is up to your
 script. `pastel-anchor`, `pastel-tooltip--anchored` and the same

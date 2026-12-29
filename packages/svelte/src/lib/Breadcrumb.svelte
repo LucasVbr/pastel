@@ -19,8 +19,10 @@
       <li class="pastel-breadcrumb__item">
         {#if index === items.length - 1}
           <span aria-current="page">{item.label}</span>
+        {:else if item.href}
+          <Link href={item.href} muted>{item.label}</Link>
         {:else}
-          <Link href={item.href ?? ''} muted>{item.label}</Link>
+          <span>{item.label}</span>
         {/if}
       </li>
     {/each}

@@ -46,4 +46,15 @@ describe('Link', () => {
     expect(link.classList).toContain('pastel-link');
     expect(link.classList).toContain('mine');
   });
+
+  test('an external link keeps a rel of its own', () => {
+    render(Link, {
+      href: 'https://social.example/@me',
+      external: true,
+      rel: 'me',
+      children: text('Me'),
+    });
+    const rel = screen.getByRole('link').getAttribute('rel')?.split(' ');
+    expect(rel).toEqual(['me', 'noopener', 'noreferrer']);
+  });
 });
