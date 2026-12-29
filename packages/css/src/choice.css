@@ -100,4 +100,62 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  /* A switch: a checkbox with role="switch", drawn as a track and a knob. */
+  .pastel-switch {
+    --pastel-switch-size: calc(var(--pastel-text-base) * 1.25);
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: calc(var(--pastel-switch-size) * 2);
+    height: var(--pastel-switch-size);
+    margin: 0;
+    padding: calc(var(--pastel-switch-size) * 0.125);
+    font: inherit;
+    color: var(--pastel-surface);
+    background-color: var(--pastel-border-strong);
+    border-radius: var(--pastel-radius-pill);
+    cursor: inherit;
+  }
+
+  .pastel-switch::before {
+    content: '';
+    width: calc(var(--pastel-switch-size) * 0.75);
+    height: calc(var(--pastel-switch-size) * 0.75);
+    background-color: currentColor;
+    border-radius: var(--pastel-radius-pill);
+    transition: transform 150ms ease;
+  }
+
+  .pastel-switch:checked {
+    color: var(--pastel-on-accent);
+    background-color: var(--pastel-accent);
+  }
+
+  .pastel-switch:checked::before {
+    transform: translateX(var(--pastel-switch-size));
+  }
+
+  .pastel-switch[aria-invalid='true'] {
+    outline: var(--pastel-border-width-default) solid var(--pastel-danger);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:focus-visible {
+    outline: var(--pastel-border-width-focus) solid var(--pastel-accent);
+    outline-offset: var(--pastel-focus-offset);
+  }
+
+  .pastel-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pastel-switch::before {
+      transition: none;
+    }
+  }
 }

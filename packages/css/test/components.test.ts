@@ -307,6 +307,34 @@ describe('choice', () => {
     assert.match(fieldset, /gap: var\(--pastel-space-2\)/);
   });
 
+  test('switch is a pill twice as wide as tall', () => {
+    const track = rules(css, '.pastel-switch');
+    assert.match(track, /--pastel-switch-size: calc\(var\(--pastel-text-base\) \* 1\.25\)/);
+    assert.match(track, /appearance: none/);
+    assert.match(track, /width: calc\(var\(--pastel-switch-size\) \* 2\)/);
+    assert.match(track, /height: var\(--pastel-switch-size\)/);
+    assert.match(track, /border-radius: var\(--pastel-radius-pill\)/);
+    assert.match(track, /background-color: var\(--pastel-border-strong\)/);
+    assert.match(rules(css, '.pastel-switch:checked'), /background-color: var\(--pastel-accent\)/);
+    assert.match(
+      rules(css, '.pastel-switch:focus-visible'),
+      /outline-offset: var\(--pastel-focus-offset\)/,
+    );
+    assert.match(rules(css, '.pastel-switch:disabled'), /opacity: 0\.5/);
+    assert.match(
+      rules(css, ".pastel-switch[aria-invalid='true']"),
+      /outline: var\(--pastel-border-width-default\) solid var\(--pastel-danger\)/,
+    );
+  });
+
+  test('the switch knob slides, unless motion is reduced', () => {
+    assert.match(rules(css, '.pastel-switch::before'), /transition: /);
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.pastel-switch::before \{\s*transition: none/,
+    );
+  });
+
   test('the legend lines up with the options', () => {
     assert.match(rules(css, '.pastel-fieldset > .pastel-label'), /padding: 0/);
   });
