@@ -28,7 +28,7 @@
   .pastel-table th,
   .pastel-table td {
     padding: var(--pastel-space-2) var(--pastel-space-3);
-    vertical-align: top;
+    vertical-align: baseline;
     border-bottom: var(--pastel-border-width-default) solid var(--pastel-border);
   }
 

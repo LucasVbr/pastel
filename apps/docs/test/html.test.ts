@@ -42,6 +42,7 @@ import {
   separatorHtml,
   spinnerHtml,
   switchHtml,
+  tableHtml,
   tabsHtml,
   textareaHtml,
   toastHtml,
@@ -50,6 +51,7 @@ import {
 import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import PlansTable from './PlansTable.svelte';
 import SettingsTabs from './SettingsTabs.svelte';
 import SettingsTip from './SettingsTip.svelte';
 import TeamList from './TeamList.svelte';
@@ -210,6 +212,25 @@ describe('listHtml', () => {
         },
         {title: 'Billing', description: 'Your plan and invoices', href: '/billing'},
       ],
+    });
+    same(html, container);
+  });
+});
+
+describe('tableHtml', () => {
+  test('matches Table', () => {
+    const {container} = render(PlansTable);
+    const id = container.querySelector('caption')?.id.replace(/-caption$/, '') ?? '';
+    const html = tableHtml({
+      id,
+      caption: 'Plans',
+      head: ['Plan', 'Price'],
+      rows: [
+        ['Hobby', '0'],
+        ['Pro', '20'],
+      ],
+      numeric: [1],
+      compact: true,
     });
     same(html, container);
   });

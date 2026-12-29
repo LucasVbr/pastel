@@ -485,3 +485,40 @@ export function listHtml({
   });
   return `<ul class="pastel-list">\n${rows.join('\n')}\n</ul>`;
 }
+
+/** A table in a region that scrolls it sideways; `numeric` lists the columns of numbers. */
+export function tableHtml({
+  id,
+  caption,
+  head,
+  rows,
+  numeric = [],
+  compact,
+}: {
+  id: string;
+  caption: string;
+  head: string[];
+  rows: string[][];
+  numeric?: number[];
+  compact?: boolean;
+}): string {
+  const num = (index: number) => (numeric.includes(index) ? ' class="pastel-table__num"' : '');
+  const header = head.map((text, index) => `<th scope="col"${num(index)}>${text}</th>`).join('');
+  const body = rows
+    .map(
+      (cells) =>
+        `      <tr>${cells.map((text, index) => `<td${num(index)}>${text}</td>`).join('')}</tr>`,
+    )
+    .join('\n');
+  return `<div class="pastel-table-scroll" role="region" aria-labelledby="${id}-caption" tabindex="0">
+  <table class="${classes('pastel-table', compact && 'pastel-table--compact')}">
+    <caption id="${id}-caption">${caption}</caption>
+    <thead>
+      <tr>${header}</tr>
+    </thead>
+    <tbody>
+${body}
+    </tbody>
+  </table>
+</div>`;
+}

@@ -1008,6 +1008,8 @@ describe('table', () => {
 
   test('cells have room and a thin line under them', () => {
     const cell = rules(css, '.pastel-table td');
+    // Text, badges and buttons in a row line up on their first line.
+    assert.match(cell, /vertical-align: baseline/);
     assert.match(cell, /padding: var\(--pastel-space-2\) var\(--pastel-space-3\)/);
     assert.match(
       cell,
