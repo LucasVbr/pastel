@@ -252,3 +252,32 @@ export function spinnerHtml({
   const name = label ? `role="status" aria-label="${label}"` : 'aria-hidden="true"';
   return `<span class="${css}" ${name}></span>`;
 }
+
+export function progressHtml({
+  label,
+  id,
+  value,
+  max = 100,
+  hint,
+}: {
+  label: string;
+  id: string;
+  value?: number;
+  max?: number;
+  hint?: string;
+}): string {
+  const attributes = [
+    'class="pastel-progress"',
+    `id="${id}"`,
+    `max="${max}"`,
+    ...messageAttributes(id, {hint}),
+  ];
+  if (value !== undefined) attributes.push(`value="${value}"`);
+  const percent =
+    value === undefined ? '' : `${Math.min(100, Math.max(0, Math.round((value / max) * 100)))}%`;
+  return frame(
+    id,
+    `<label class="pastel-label" for="${id}">${label}</label>\n  <progress ${attributes.join(' ')}>${percent}</progress>`,
+    {hint},
+  );
+}

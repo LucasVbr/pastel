@@ -96,6 +96,15 @@ asks for reduced motion), with `--sm` or `--lg`. Name it:
 
     <span class="pastel-spinner" role="status" aria-label="Loading"></span>
 
+Progress: `pastel-progress` on a native `<progress>`, a thin track with its
+value in the accent. Without `value`, a band slides along it (it pulses instead
+when the system asks for reduced motion):
+
+    <div class="pastel-field">
+      <label class="pastel-label" for="upload">Upload</label>
+      <progress class="pastel-progress" id="upload" max="100" value="40">40%</progress>
+    </div>
+
 Sizes: button and input are medium by default and share the same height, so
 they line up side by side. Add `--sm` or `--lg` for the other sizes:
 
