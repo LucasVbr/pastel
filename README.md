@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
+  <img src="docs/icon-light.svg" alt="" width="72" height="72">
+</picture>
+
 # Pastel
 
 [![pastel-tokens on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-tokens?label=pastel-tokens)](https://www.npmjs.com/package/@lucasvbr/pastel-tokens)
