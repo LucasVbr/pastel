@@ -19,6 +19,14 @@ A text link, in a sentence or on its own. For an action that looks like a button
   <Playground client:visible />
 </Example>
 
+## In a paragraph
+
+It is underlined, so it stands out by more than its color.
+
+<Example code={inAParagraphCode} html={linkHtml({href: '/guide', text: 'Read the guide'})}>
+  <InAParagraph client:visible />
+</Example>
+
 ## Muted
 
 In the text color, accent on hover: for lists of links, breadcrumbs and footers, where many links sit together.
@@ -36,14 +44,6 @@ In the text color, accent on hover: for lists of links, breadcrumbs and footers,
   html={linkHtml({href: 'https://svelte.dev', text: 'Svelte', external: true})}
 >
   <External client:visible />
-</Example>
-
-## In a paragraph
-
-It is underlined, so it stands out by more than its color.
-
-<Example code={inAParagraphCode} html={linkHtml({href: '/guide', text: 'Read the guide'})}>
-  <InAParagraph client:visible />
 </Example>
 
 ## Import

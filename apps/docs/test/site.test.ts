@@ -255,7 +255,7 @@ const stories: Record<string, string[]> = {
   menu: ['playground', 'icon', 'danger'],
   tooltip: ['playground'],
   avatar: ['playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
-  link: ['playground', 'muted', 'external', 'in-a-paragraph'],
+  link: ['playground', 'in-a-paragraph', 'muted', 'external'],
   separator: ['playground', 'vertical', 'label'],
   tabs: ['playground', 'disabled', 'many-tabs'],
   breadcrumb: ['playground', 'long'],

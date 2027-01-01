@@ -506,3 +506,14 @@ test('Tabs: the arrow keys, Home and End move between tabs, skipping a disabled 
   assert.equal(await chosen(disabled), 'Overview', 'Billing is disabled: the arrow skips it');
   await context.close();
 });
+
+test('Avatar: a picture that fails to load gives way to the initials', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/avatar/`);
+  const example = await live(page, 'broken-image');
+  const avatar = example.locator('.live .pastel-avatar');
+  await avatar.locator('.pastel-avatar__image').waitFor({state: 'detached'});
+  await avatar.getByText('LV').waitFor({state: 'visible'});
+  await context.close();
+});
