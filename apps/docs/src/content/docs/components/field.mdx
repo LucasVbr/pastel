@@ -1,0 +1,105 @@
+---
+title: Field
+---
+
+import Example from '../../../components/Example.astro';
+import {fieldHtml} from '../../../html.ts';
+import Disabled from '../../../examples/field/Disabled.svelte';
+import disabledCode from '../../../examples/field/Disabled.svelte?raw';
+import Error from '../../../examples/field/Error.svelte';
+import errorCode from '../../../examples/field/Error.svelte?raw';
+import Hint from '../../../examples/field/Hint.svelte';
+import hintCode from '../../../examples/field/Hint.svelte?raw';
+import Playground from '../../../examples/field/Playground.svelte';
+import playgroundCode from '../../../examples/field/Playground.svelte?raw';
+import Sizes from '../../../examples/field/Sizes.svelte';
+import sizesCode from '../../../examples/field/Sizes.svelte?raw';
+
+A label and its input, linked by an id generated for you (or pass `id`). Bind the text with `bind:value`; other attributes go to the input. `Field` renders a `<div class="pastel-field">` that stacks the label, the input and a hint or an error.
+
+<Example
+  code={playgroundCode}
+  html={fieldHtml({label: 'Project title', id: 'title', value: 'Pastel'})}
+>
+  <Playground client:visible />
+</Example>
+
+Each example below also has its HTML.
+
+## Sizes
+
+`size` matches the [button's](/pastel/components/button/), so a field and a button of the same size line up.
+
+<Example
+  code={sizesCode}
+  html={[
+    fieldHtml({label: 'Small', id: 'small', size: 'sm'}),
+    fieldHtml({label: 'Medium', id: 'medium'}),
+    fieldHtml({label: 'Large', id: 'large', size: 'lg'}),
+  ].join('\n\n')}
+>
+  <Sizes client:visible />
+</Example>
+
+## Hint
+
+`hint` shows help under the input, linked with `aria-describedby` so screen readers read it.
+
+<Example
+  code={hintCode}
+  html={fieldHtml({label: 'Email', id: 'email', hint: 'We never share it.'})}
+>
+  <Hint client:visible />
+</Example>
+
+## Error
+
+`error` replaces the hint, turns the border red and marks the input `aria-invalid`. Pastel shows the error you pass: checking the value is up to your app. Say what to do, not only what is wrong.
+
+<Example
+  code={errorCode}
+  html={fieldHtml({
+    label: 'Email',
+    id: 'email',
+    value: 'lucas@',
+    error: 'Enter a full email address, like name@example.com.',
+  })}
+>
+  <Error client:visible />
+</Example>
+
+## Disabled
+
+<Example
+  code={disabledCode}
+  html={fieldHtml({label: 'Project title', id: 'name', value: 'Pastel', disabled: true})}
+>
+  <Disabled client:visible />
+</Example>
+
+## With CSS only
+
+Without Svelte, `pastel-label` and `pastel-input` work on their own, and the size modifiers `pastel-input--sm` and `pastel-input--lg` apply to any input, with or without a label:
+
+<div className="not-content" style={{display: 'flex', gap: '0.5rem', alignItems: 'center'}}>
+  <input
+    className="pastel-input pastel-input--sm"
+    aria-label="Search"
+    placeholder="Search"
+    style={{maxWidth: '14rem'}}
+  />
+  <button className="pastel-button pastel-button--primary pastel-button--sm" type="button">
+    Search
+  </button>
+</div>
+
+{/* prettier-ignore */}
+```html
+<input class="pastel-input pastel-input--sm" aria-label="Search">
+<button class="pastel-button pastel-button--primary pastel-button--sm" type="button">Search</button>
+```
+
+## Import
+
+- Svelte: `import {Field} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/field.css`).

@@ -1,0 +1,86 @@
+---
+title: Select
+---
+
+import Example from '../../../components/Example.astro';
+import {selectHtml} from '../../../html.ts';
+import Disabled from '../../../examples/select/Disabled.svelte';
+import disabledCode from '../../../examples/select/Disabled.svelte?raw';
+import Error from '../../../examples/select/Error.svelte';
+import errorCode from '../../../examples/select/Error.svelte?raw';
+import Playground from '../../../examples/select/Playground.svelte';
+import playgroundCode from '../../../examples/select/Playground.svelte?raw';
+import Sizes from '../../../examples/select/Sizes.svelte';
+import sizesCode from '../../../examples/select/Sizes.svelte?raw';
+
+A label and a native `<select>`, with an arrow drawn in the text color. Put the `<option>` (and `<optgroup>`) elements inside and bind the chosen value with `bind:value`. Like [Field](/pastel/components/field/), it takes a `hint`, an `error` and a `size`. Being native, it opens the system's list: on a phone, the phone's own picker.
+
+<Example
+  code={playgroundCode}
+  html={selectHtml({
+    label: 'Fruit',
+    id: 'fruit',
+    options: ['Apple', 'Pear', 'Plum'],
+    hint: 'Pick the one you like best.',
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Select label="Fruit" bind:value={fruit}>
+  <option>Apple</option>
+  <option>Pear</option>
+</Select>
+```
+
+## Sizes
+
+Sizes match the field's and the button's, so they line up side by side.
+
+<Example
+  code={sizesCode}
+  html={[
+    selectHtml({label: 'Small', id: 'small', size: 'sm', options: ['Apple', 'Pear', 'Plum']}),
+    selectHtml({label: 'Medium', id: 'medium', options: ['Apple', 'Pear', 'Plum']}),
+    selectHtml({label: 'Large', id: 'large', size: 'lg', options: ['Apple', 'Pear', 'Plum']}),
+  ].join('\n\n')}
+>
+  <Sizes client:visible />
+</Example>
+
+## Error
+
+<Example
+  code={errorCode}
+  html={selectHtml({
+    label: 'Fruit',
+    id: 'fruit',
+    value: 'Plum',
+    options: ['Apple', 'Pear', 'Plum'],
+    error: 'Plums are out of season: pick another fruit.',
+  })}
+>
+  <Error client:visible />
+</Example>
+
+## Disabled
+
+<Example
+  code={disabledCode}
+  html={selectHtml({
+    label: 'Fruit',
+    id: 'fruit',
+    value: 'Pear',
+    options: ['Apple', 'Pear', 'Plum'],
+    disabled: true,
+  })}
+>
+  <Disabled client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Select} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/field.css`).

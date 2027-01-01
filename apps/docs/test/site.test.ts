@@ -230,3 +230,82 @@ test('the sidebar lists Button in Components, after the Foundations', async () =
     [...positions].sort((a, b) => a - b),
   );
 });
+
+test('the Button page links to Field, whose page exists', async () => {
+  assert.ok(
+    (await read('components/button/index.html')).includes('href="/pastel/components/field/"'),
+  );
+});
+
+// The stories of each page, in the order of the page (the map of test/build.test.ts, without docs)
+const stories: Record<string, string[]> = {
+  badge: ['playground', 'tones'],
+  card: ['playground'],
+  field: ['playground', 'sizes', 'hint', 'error', 'disabled'],
+  textarea: ['playground', 'sizes', 'error'],
+  select: ['playground', 'sizes', 'error', 'disabled'],
+  checkbox: ['playground', 'states', 'error'],
+  radio: ['playground', 'disabled', 'error'],
+  switch: ['playground', 'states', 'error'],
+};
+
+test('each form component has its page, with one live section per story', async () => {
+  for (const [component, ids] of Object.entries(stories)) {
+    const found = examples(await read(`components/${component}/index.html`));
+    assert.deepEqual(
+      found.map(({id}) => id),
+      ids,
+      component,
+    );
+    for (const {id, html} of found) {
+      assert.equal(html.split('<astro-island').length - 1, 1, `${component} ${id}: one island`);
+      assert.equal(
+        codes(html)[0],
+        (await exampleFile(component, id)).trimEnd(),
+        `${component} ${id}: Svelte code`,
+      );
+      assert.ok(codes(html)[1]?.includes('<'), `${component} ${id}: HTML code`);
+    }
+  }
+});
+
+test('every example section of every component page has its file, and every file its section', async () => {
+  const pages = (await readdir(new URL('components/', dist), {withFileTypes: true}))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  assert.ok(pages.includes('button') && pages.includes('switch'));
+  for (const page of pages) {
+    const ids = examples(await read(`components/${page}/index.html`)).map(({id}) => id);
+    const files = (await readdir(new URL(`../src/examples/${page}/`, import.meta.url)))
+      .filter((file) => file.endsWith('.svelte'))
+      .sort();
+    const pascal = (id: string) =>
+      `${id.replace(/(?:^|-)(.)/g, (_, letter: string) => letter.toUpperCase())}.svelte`;
+    assert.deepEqual(ids.map(pascal).sort(), files, page);
+  }
+});
+
+test('the sidebar lists the form components, in order', async () => {
+  const html = await read('usage/install/index.html');
+  const sidebar = html.slice(html.indexOf('<ul class="top-level'));
+  const wanted = [
+    'Button',
+    'Badge',
+    'Card',
+    'Field',
+    'Textarea',
+    'Select',
+    'Checkbox',
+    'Radio',
+    'Switch',
+  ];
+  const positions = wanted.map((label) => sidebar.indexOf(`>${label}</span>`));
+  assert.ok(
+    positions.every((position) => position >= 0),
+    `missing in ${positions}`,
+  );
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+  );
+});

@@ -1,0 +1,19 @@
+---
+title: Card
+---
+
+import Example from '../../../components/Example.astro';
+import {cardHtml} from '../../../html.ts';
+import Playground from '../../../examples/card/Playground.svelte';
+import playgroundCode from '../../../examples/card/Playground.svelte?raw';
+
+A surface for grouped content.
+
+<Example code={playgroundCode} html={cardHtml({text: 'Pastel'})}>
+  <Playground client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Card} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/card.css`).

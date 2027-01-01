@@ -40,7 +40,17 @@ export default defineConfig({
         },
         {
           label: 'Components',
-          items: [{label: 'Button', slug: 'components/button'}],
+          items: [
+            {label: 'Button', slug: 'components/button'},
+            {label: 'Badge', slug: 'components/badge'},
+            {label: 'Card', slug: 'components/card'},
+            {label: 'Field', slug: 'components/field'},
+            {label: 'Textarea', slug: 'components/textarea'},
+            {label: 'Select', slug: 'components/select'},
+            {label: 'Checkbox', slug: 'components/checkbox'},
+            {label: 'Radio', slug: 'components/radio'},
+            {label: 'Switch', slug: 'components/switch'},
+          ],
         },
       ],
       customCss: ['./src/styles/layers.css', '@lucasvbr/pastel-css', './src/styles/docs.css'],

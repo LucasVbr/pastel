@@ -1,0 +1,65 @@
+---
+title: Checkbox
+---
+
+import Example from '../../../components/Example.astro';
+import {checkboxHtml} from '../../../html.ts';
+import Error from '../../../examples/checkbox/Error.svelte';
+import errorCode from '../../../examples/checkbox/Error.svelte?raw';
+import Playground from '../../../examples/checkbox/Playground.svelte';
+import playgroundCode from '../../../examples/checkbox/Playground.svelte?raw';
+import States from '../../../examples/checkbox/States.svelte';
+import statesCode from '../../../examples/checkbox/States.svelte?raw';
+
+A native checkbox and its text. Bind `checked`; the whole text is clickable. Like [Field](/pastel/components/field/), it takes a `hint` and an `error`, for a box that must be checked.
+
+<Example
+  code={playgroundCode}
+  html={checkboxHtml({
+    label: 'Send me the newsletter',
+    id: 'newsletter',
+    hint: 'Once a month, no more.',
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Checkbox label="I accept the terms" bind:checked={accepted} />
+```
+
+## States
+
+`indeterminate` shows a box that is neither checked nor unchecked, such as "select all" over a list where only some items are chosen. Clicking it checks it. Bind it with `bind:indeterminate` to know when that happens.
+
+<Example
+  code={statesCode}
+  html={[
+    checkboxHtml({label: 'Unchecked', id: 'unchecked'}),
+    checkboxHtml({label: 'Checked', id: 'checked', checked: true}),
+    checkboxHtml({label: 'Disabled', id: 'disabled', disabled: true}),
+  ].join('\n\n')}
+>
+  <States client:visible />
+</Example>
+
+In HTML, there is no `indeterminate` attribute: set the property from JavaScript, `box.indeterminate = true`.
+
+## Error
+
+<Example
+  code={errorCode}
+  html={checkboxHtml({
+    label: 'I accept the terms',
+    id: 'terms',
+    error: 'Accept the terms to go on.',
+  })}
+>
+  <Error client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Checkbox} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).
