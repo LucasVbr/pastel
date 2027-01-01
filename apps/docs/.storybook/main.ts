@@ -3,6 +3,8 @@ import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   framework: '@storybook/svelte-vite',
+  // Holds the favicon.
+  staticDirs: ['../public'],
   stories: ['../src/**/*.mdx', '../src/**/*.stories.svelte'],
   addons: [
     {
