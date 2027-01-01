@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight';
 import svelte from '@astrojs/svelte';
 import pastel from '@lucasvbr/pastel-starlight';
+import elixirHeex from '@shikijs/langs/elixir-heex';
 import {defineConfig} from 'astro/config';
 
 export default defineConfig({
@@ -29,6 +30,8 @@ export default defineConfig({
       ],
       customCss: ['@lucasvbr/pastel-css', './src/styles/docs.css'],
       plugins: [pastel({sidebar: true})],
+      // The Svelte grammar embeds this language: without it, Shiki warns
+      expressiveCode: {shiki: {langs: [elixirHeex]}},
       credits: false,
     }),
   ],

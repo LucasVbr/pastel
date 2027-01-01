@@ -23,12 +23,13 @@ The package brings the tokens and the styles but does not load them: import them
 @import '@lucasvbr/pastel-css';
 ```
 
-```html
+{/* prettier-ignore */}
+```svelte
 <script>
   import {Button} from '@lucasvbr/pastel-svelte';
 </script>
 
-<button variant="primary" onclick="{save}">Save</button>
+<Button variant="primary" onclick={save}>Save</Button>
 ```
 
 ## HTML and CSS

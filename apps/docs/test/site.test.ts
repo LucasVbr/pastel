@@ -51,3 +51,27 @@ test('no page mentions Storybook or its leftovers', async () => {
     }
   }
 });
+
+test('the code of the guide is shown as written', async () => {
+  // The copy button of each block holds its code, with line breaks as DEL
+  const codes = (html: string) =>
+    [...html.matchAll(/data-code="([^"]*)"/g)].map(([, code]) =>
+      code!
+        .replaceAll('\x7f', '\n')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#x27;', "'")
+        .replaceAll('&#x26;', '&'),
+    );
+  const install = await read('usage/install/index.html');
+  assert.ok(install.includes('<pre data-language="svelte"'));
+  assert.ok(
+    codes(install).some((code) =>
+      code.includes('<Button variant="primary" onclick={save}>Save</Button>'),
+    ),
+  );
+  assert.ok(
+    codes(await read('usage/themes/index.html')).includes(
+      '<html data-theme="dark">\n<!-- or -->\n<html class="dark">',
+    ),
+  );
+});
