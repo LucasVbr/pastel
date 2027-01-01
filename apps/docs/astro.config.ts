@@ -14,7 +14,7 @@ export default defineConfig({
       title: 'Pastel',
       favicon: '/favicon.svg',
       social: [{icon: 'github', label: 'GitHub', href: 'https://github.com/LucasVbr/pastel'}],
-      // The Components group joins the sidebar with its pages
+      // Each component joins the Components group with its page
       sidebar: [
         {label: 'Introduction', slug: ''},
         {
@@ -37,6 +37,10 @@ export default defineConfig({
             {label: 'Borders & focus', slug: 'foundations/borders-focus'},
             {label: 'Control heights', slug: 'foundations/control-heights'},
           ],
+        },
+        {
+          label: 'Components',
+          items: [{label: 'Button', slug: 'components/button'}],
         },
       ],
       customCss: ['@lucasvbr/pastel-css', './src/styles/docs.css'],

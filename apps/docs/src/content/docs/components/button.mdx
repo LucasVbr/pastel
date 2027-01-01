@@ -1,0 +1,101 @@
+---
+title: Button
+---
+
+import Example from '../../../components/Example.astro';
+import {buttonHtml} from '../../../html.ts';
+import Disabled from '../../../examples/button/Disabled.svelte';
+import disabled from '../../../examples/button/Disabled.svelte?raw';
+import Icon from '../../../examples/button/Icon.svelte';
+import icon from '../../../examples/button/Icon.svelte?raw';
+import Link from '../../../examples/button/Link.svelte';
+import link from '../../../examples/button/Link.svelte?raw';
+import Playground from '../../../examples/button/Playground.svelte';
+import playground from '../../../examples/button/Playground.svelte?raw';
+import Sizes from '../../../examples/button/Sizes.svelte';
+import sizes from '../../../examples/button/Sizes.svelte?raw';
+import Variants from '../../../examples/button/Variants.svelte';
+import variants from '../../../examples/button/Variants.svelte?raw';
+
+`variant` is `default`, `primary` or `outline`; `size` is `sm`, `md` (default) or `lg`. With `href` it renders a link. Otherwise it is a `<button type="button">`, so pass `type="submit"` in a form. Use a single primary button on a screen.
+
+<Example
+  code={playground}
+  html={buttonHtml({variant: 'default', size: 'md', disabled: false, text: 'Save'})}
+>
+  <Playground client:visible />
+</Example>
+
+Each example below also has its HTML.
+
+## Variants
+
+<Example
+  code={variants}
+  html={[
+    buttonHtml({variant: 'primary', text: 'Save'}),
+    buttonHtml({variant: 'outline', text: 'Cancel'}),
+    buttonHtml({text: 'More'}),
+  ].join('\n')}
+>
+  <Variants client:visible />
+</Example>
+
+## Sizes
+
+{/* Task 4: link "field's" to /pastel/components/field/ once that page exists */}
+Sizes match the field's, so a button and a field of the same size line up.
+
+<Example
+  code={sizes}
+  html={[
+    buttonHtml({variant: 'primary', size: 'sm', text: 'Small'}),
+    buttonHtml({variant: 'primary', text: 'Medium'}),
+    buttonHtml({variant: 'primary', size: 'lg', text: 'Large'}),
+  ].join('\n')}
+>
+  <Sizes client:visible />
+</Example>
+
+## Icon
+
+With `icon`, the button shows only an icon, in a circle at the control height, in every variant and size. The icon is as tall as a line of the button's text. Name the button with `aria-label`: in Svelte, TypeScript asks for it.
+
+<Example
+  code={icon}
+  html={buttonHtml({
+    icon: true,
+    label: 'Close',
+    text: '<svg viewBox="0 0 24 24" aria-hidden="true">…</svg>',
+  })}
+>
+  <Icon client:visible />
+</Example>
+
+## Link
+
+<Example
+  code={link}
+  html={buttonHtml({href: 'https://github.com/LucasVbr/pastel', text: 'See the code'})}
+>
+  <Link client:visible />
+</Example>
+
+## Disabled
+
+A disabled link cannot be clicked: it loses its `href` and gets `aria-disabled="true"`.
+
+<Example
+  code={disabled}
+  html={[
+    buttonHtml({variant: 'primary', disabled: true, text: 'Save'}),
+    buttonHtml({variant: 'outline', href: '/', disabled: true, text: 'Disabled link'}),
+  ].join('\n')}
+>
+  <Disabled client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Button} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/button.css`).

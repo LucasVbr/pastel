@@ -97,6 +97,18 @@ describe('a site built with the theme', () => {
     );
   });
 
+  test('puts the layer of Pastel after the layers of Starlight', () => {
+    // Else Starlight's reset (`button {font: inherit}`) and content styles beat Pastel's components
+    const css = globSync('dist/_astro/*.css', {cwd: site})
+      .map((file) => readFileSync(join(site, file), 'utf8'))
+      .find((text) => text.includes('--sl-color-accent:var(--pastel-accent)'))!;
+    // The first layer named comes first: minified, `@layer starlight, pastel;` may be split
+    const starlight = css.search(/@layer\s+starlight\b/);
+    const pastel = css.search(/@layer\s+(?:[\w.]+\s*,\s*)*pastel\b/);
+    assert.ok(starlight >= 0 && pastel >= 0, `missing: ${starlight}, ${pastel}`);
+    assert.ok(starlight <= pastel, 'pastel is declared before starlight');
+  });
+
   test('draws its diagrams', () => {
     assert.match(page('guide'), /data-language="mermaid"/);
     const scripts = globSync('dist/_astro/*.js', {cwd: site}).map((file) =>

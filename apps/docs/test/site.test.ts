@@ -52,16 +52,16 @@ test('no page mentions Storybook or its leftovers', async () => {
   }
 });
 
+// The copy button of each code block holds its code, with line breaks as DEL
+const codes = (html: string) =>
+  [...html.matchAll(/data-code="([^"]*)"/g)].map(([, code]) =>
+    code!
+      .replaceAll('\x7f', '\n')
+      .replaceAll('&quot;', '"')
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16))),
+  );
+
 test('the code of the guide is shown as written', async () => {
-  // The copy button of each block holds its code, with line breaks as DEL
-  const codes = (html: string) =>
-    [...html.matchAll(/data-code="([^"]*)"/g)].map(([, code]) =>
-      code!
-        .replaceAll('\x7f', '\n')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#x27;', "'")
-        .replaceAll('&#x26;', '&'),
-    );
   const install = await read('usage/install/index.html');
   assert.ok(install.includes('<pre data-language="svelte"'));
   assert.ok(
@@ -148,4 +148,85 @@ test('Radii has one row per radius, with its variable and value', async () => {
     assert.ok(html.includes(`var(${row.variable})`), row.variable);
     assert.ok(html.includes(row.value), row.value);
   }
+});
+
+/** The examples of a page, by id in the order of the page, each with its HTML */
+function examples(html: string) {
+  const starts = [...html.matchAll(/<section class="example" id="example-([^"]+)"/g)];
+  return starts.map((start, index) => ({
+    id: start[1]!,
+    html: html.slice(start.index, starts[index + 1]?.index ?? html.indexOf('</main>')),
+  }));
+}
+
+/** src/examples/button/Variants.svelte for ('button', 'variants') */
+const exampleFile = (component: string, id: string) =>
+  readFile(
+    new URL(
+      `../src/examples/${component}/${id.replace(/(?:^|-)(.)/g, (_, letter: string) => letter.toUpperCase())}.svelte`,
+      import.meta.url,
+    ),
+    'utf8',
+  );
+
+test('Button has its six examples, each live and with the code of its file', async () => {
+  const found = examples(await read('components/button/index.html'));
+  assert.deepEqual(
+    found.map(({id}) => id),
+    ['playground', 'variants', 'sizes', 'icon', 'link', 'disabled'],
+  );
+  for (const {id, html} of found) {
+    assert.equal(html.split('<astro-island').length - 1, 1, `${id}: one island`);
+    assert.ok(html.includes('<pre data-language="svelte"'), `${id}: Svelte code`);
+    assert.equal(codes(html)[0], (await exampleFile('button', id)).trimEnd(), `${id}: Svelte code`);
+  }
+});
+
+test('the HTML of each Button example is the one of src/html.ts', async () => {
+  const {buttonHtml} = await import('../src/html.ts');
+  const wanted: Record<string, string> = {
+    playground: buttonHtml({variant: 'default', size: 'md', disabled: false, text: 'Save'}),
+    variants: [
+      buttonHtml({variant: 'primary', text: 'Save'}),
+      buttonHtml({variant: 'outline', text: 'Cancel'}),
+      buttonHtml({text: 'More'}),
+    ].join('\n'),
+    sizes: [
+      buttonHtml({variant: 'primary', size: 'sm', text: 'Small'}),
+      buttonHtml({variant: 'primary', text: 'Medium'}),
+      buttonHtml({variant: 'primary', size: 'lg', text: 'Large'}),
+    ].join('\n'),
+    icon: buttonHtml({
+      icon: true,
+      label: 'Close',
+      text: '<svg viewBox="0 0 24 24" aria-hidden="true">…</svg>',
+    }),
+    link: buttonHtml({href: 'https://github.com/LucasVbr/pastel', text: 'See the code'}),
+    disabled: [
+      buttonHtml({variant: 'primary', disabled: true, text: 'Save'}),
+      buttonHtml({variant: 'outline', href: '/', disabled: true, text: 'Disabled link'}),
+    ].join('\n'),
+  };
+  const found = examples(await read('components/button/index.html'));
+  assert.equal(found.length, Object.keys(wanted).length);
+  for (const {id, html} of found) {
+    assert.ok(html.includes('<pre data-language="html"'), `${id}: HTML code`);
+    assert.equal(codes(html)[1], wanted[id], `${id}: HTML code`);
+  }
+});
+
+test('the sidebar lists Button in Components, after the Foundations', async () => {
+  const html = await read('usage/install/index.html');
+  const sidebar = html.slice(html.indexOf('<ul class="top-level'));
+  const positions = ['Control heights', 'Components', 'Button'].map((label) =>
+    sidebar.indexOf(`>${label}</span>`),
+  );
+  assert.ok(
+    positions.every((position) => position >= 0),
+    `missing in ${positions}`,
+  );
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+  );
 });
