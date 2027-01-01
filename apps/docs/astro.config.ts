@@ -43,7 +43,7 @@ export default defineConfig({
           items: [{label: 'Button', slug: 'components/button'}],
         },
       ],
-      customCss: ['@lucasvbr/pastel-css', './src/styles/docs.css'],
+      customCss: ['./src/styles/layers.css', '@lucasvbr/pastel-css', './src/styles/docs.css'],
       plugins: [pastel({sidebar: true})],
       // The Svelte grammar embeds this language: without it, Shiki warns
       expressiveCode: {shiki: {langs: [elixirHeex]}},

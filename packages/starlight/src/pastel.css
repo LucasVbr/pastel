@@ -1,7 +1,3 @@
-/* The components of @lucasvbr/pastel-css, in @layer pastel, beat Starlight's layers: its reset
-   (`button {font: inherit}`) and the styles of its Markdown content leave them as drawn. */
-@layer starlight, pastel;
-
 /* Starlight takes every color, size and font from variables: most of the theme is here. */
 :root,
 :root[data-theme='light'] {
