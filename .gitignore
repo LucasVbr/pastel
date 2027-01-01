@@ -7,3 +7,4 @@ storybook-static
 debug-storybook.log
 # Failure screenshots of the browser tests.
 .vitest
+.astro

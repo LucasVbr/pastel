@@ -8,6 +8,7 @@
 [![pastel-tokens on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-tokens?label=pastel-tokens)](https://www.npmjs.com/package/@lucasvbr/pastel-tokens)
 [![pastel-css on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-css?label=pastel-css)](https://www.npmjs.com/package/@lucasvbr/pastel-css)
 [![pastel-svelte on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-svelte?label=pastel-svelte)](https://www.npmjs.com/package/@lucasvbr/pastel-svelte)
+[![pastel-starlight on npm](https://img.shields.io/npm/v/@lucasvbr/pastel-starlight?label=pastel-starlight)](https://www.npmjs.com/package/@lucasvbr/pastel-starlight)
 
 A quiet, rounded design system. Its blue comes from woad (_pastel_ in French), the plant that made Toulouse rich.
 
@@ -20,11 +21,12 @@ A quiet, rounded design system. Its blue comes from woad (_pastel_ in French), t
 
 ## Packages
 
-| Package                                      | Content                                             | Status |
-| -------------------------------------------- | --------------------------------------------------- | ------ |
-| [`@lucasvbr/pastel-tokens`](packages/tokens) | Colors, corners, spacing and type, as CSS variables | Ready  |
-| [`@lucasvbr/pastel-css`](packages/css)       | Look of the components, as plain CSS classes        | Ready  |
-| [`@lucasvbr/pastel-svelte`](packages/svelte) | Svelte 5 components                                 | Ready  |
+| Package                                            | Content                                             | Status |
+| -------------------------------------------------- | --------------------------------------------------- | ------ |
+| [`@lucasvbr/pastel-tokens`](packages/tokens)       | Colors, corners, spacing and type, as CSS variables | Ready  |
+| [`@lucasvbr/pastel-css`](packages/css)             | Look of the components, as plain CSS classes        | Ready  |
+| [`@lucasvbr/pastel-svelte`](packages/svelte)       | Svelte 5 components                                 | Ready  |
+| [`@lucasvbr/pastel-starlight`](packages/starlight) | Theme for Starlight documentation sites             | Ready  |
 
 Each layer builds on the one before: a color is defined once, a button is drawn once, and a framework package only adds behavior.
 

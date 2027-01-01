@@ -8,7 +8,7 @@ import svelteConfig from './packages/svelte/svelte.config.js';
 // No type-aware rules: the Svelte package builds with TypeScript 7, which
 // typescript-eslint cannot load yet (it uses TypeScript 6 from the root).
 export default ts.config(
-  {ignores: ['**/dist/', '**/storybook-static/']},
+  {ignores: ['**/dist/', '**/.astro/', '**/storybook-static/']},
   js.configs.recommended,
   ts.configs.recommended,
   svelte.configs.recommended,

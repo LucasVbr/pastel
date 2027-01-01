@@ -1,0 +1,65 @@
+{
+  "name": "@lucasvbr/pastel-starlight",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Pastel design system as a theme for Starlight, the documentation framework of Astro",
+  "keywords": [
+    "starlight",
+    "starlight-plugin",
+    "starlight-theme",
+    "astro",
+    "withastro",
+    "documentation"
+  ],
+  "author": "Lucàs Vabre <contact@lucasvbr.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasVbr/pastel.git",
+    "directory": "packages/starlight"
+  },
+  "homepage": "https://github.com/LucasVbr/pastel/tree/main/packages/starlight#readme",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./src/diagrams.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.0",
+    "astro": ">=7.2.10",
+    "mermaid": ">=11.0.0"
+  },
+  "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.2.8",
+    "@lucasvbr/pastel-tokens": "^0.2.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@types/node": "^24.19.5",
+    "astro": "^7.5.8",
+    "mermaid": "^13.0.0",
+    "typescript": "~6.0.3"
+  }
+}

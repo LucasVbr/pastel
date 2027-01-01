@@ -46,6 +46,8 @@ jobs:
         run: npm pack --dry-run --json -w @lucasvbr/pastel-css | grep -q 'src/index.css'
       - name: Check the content of the Svelte package
         run: npm pack --dry-run --json -w @lucasvbr/pastel-svelte | grep -q 'dist/src/index.js'
+      - name: Check the content of the Starlight package
+        run: npm pack --dry-run --json -w @lucasvbr/pastel-starlight | grep -q 'dist/index.js'
       - name: Check the types of the Svelte package
         run: |
           npm pack --dry-run --json -w @lucasvbr/pastel-svelte | grep -q 'dist/types/index.d.ts'
