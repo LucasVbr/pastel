@@ -8,6 +8,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['test/**/*.test.ts'],
-    exclude: ['test/build.test.ts', 'test/site.test.ts', 'test/browser.test.ts'],
+    exclude: [
+      'test/build.test.ts',
+      'test/site.test.ts',
+      'test/browser.test.ts',
+      'test/redirects.test.ts',
+    ],
   },
 });

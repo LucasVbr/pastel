@@ -6,12 +6,12 @@
   "description": "Documentation of the Pastel design system",
   "scripts": {
     "dev": "astro dev",
-    "build-site": "astro build && node check.ts",
+    "build-site": "astro build && node check.ts && node scripts/nginx-redirects.ts",
     "preview": "astro preview",
     "dev-storybook": "storybook dev -p 6106",
     "build-storybook": "storybook build",
     "test:unit": "vitest run",
-    "test:build": "node --test test/build.test.ts test/site.test.ts test/browser.test.ts"
+    "test:build": "node --test test/build.test.ts test/site.test.ts test/browser.test.ts test/redirects.test.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
