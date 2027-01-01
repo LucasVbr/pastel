@@ -1,0 +1,42 @@
+---
+title: Spinner
+---
+
+import Example from '../../../components/Example.astro';
+import {spinnerHtml} from '../../../html.ts';
+import Playground from '../../../examples/spinner/Playground.svelte';
+import playgroundCode from '../../../examples/spinner/Playground.svelte?raw';
+import Sizes from '../../../examples/spinner/Sizes.svelte';
+import sizesCode from '../../../examples/spinner/Sizes.svelte?raw';
+
+A ring that turns while something loads and you cannot say how long it will take; when you can, prefer a [Progress](/pastel/components/progress/) bar. It is a status named "Loading" (change it with `label`): a screen reader finds it when it reads the page, but does not announce it when it appears. To say that a wait starts or ends, use a [toast](/pastel/components/toast/) or text in a region that is already in the page. When the system asks for reduced motion, it pulses slowly instead of turning.
+
+<Example code={playgroundCode} html={spinnerHtml({})}>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Spinner label="Loading the invoices" />
+```
+
+## Sizes
+
+Half the height of a button of the same size: `sm`, `md` (the default) or `lg`. Inside a button that already says what is happening, give it an empty `label`: it becomes decorative, and the button's text names the wait.
+
+<Example
+  code={sizesCode}
+  html={[
+    spinnerHtml({size: 'sm'}),
+    spinnerHtml({}),
+    spinnerHtml({size: 'lg'}),
+    `<button class="pastel-button" type="button" disabled>${spinnerHtml({size: 'sm', label: ''})} Saving…</button>`,
+  ].join('\n')}
+>
+  <Sizes client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Spinner} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/spinner.css`).

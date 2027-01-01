@@ -1,0 +1,21 @@
+---
+title: Typography
+---
+
+import TokenTable from '../../../components/TokenTable.astro';
+import {fontRows, textSizeRows} from '../../../tokens.ts';
+
+## Font
+
+{fontRows.map((row) => (
+
+  <p>
+    <code>{`var(${row.variable})`}</code>: <code>{row.value}</code>
+  </p>
+))}
+
+Pastel is drawn for [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), at weights 400, 500 and 600. See [Font](/pastel/usage/font/) to load it.
+
+## Text sizes
+
+<TokenTable rows={textSizeRows} preview="text" />

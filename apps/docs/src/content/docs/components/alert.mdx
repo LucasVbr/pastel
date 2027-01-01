@@ -1,0 +1,81 @@
+---
+title: Alert
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {alertHtml} from '../../../html.ts';
+import Dismissible from '../../../examples/alert/Dismissible.svelte';
+import dismissibleCode from '../../../examples/alert/Dismissible.svelte?raw';
+import Playground from '../../../examples/alert/Playground.svelte';
+import playgroundCode from '../../../examples/alert/Playground.svelte?raw';
+import Tones from '../../../examples/alert/Tones.svelte';
+import tonesCode from '../../../examples/alert/Tones.svelte?raw';
+
+A message in a tone: `info` (the default), `success`, `warning` or `danger`. A thick bar and the title take the tone's color; the text stays in the ink color so it reads well in every tone.
+
+<Example
+  code={playgroundCode}
+  html={alertHtml({title: 'New version', text: 'Pastel 0.4 adds form controls.'})}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Alert tone="danger" title="Payment declined">Your card has expired: update it.</Alert>
+```
+
+## Tones
+
+<Example
+  code={tonesCode}
+  html={[
+    alertHtml({title: 'New version', text: 'Pastel 0.4 adds form controls.'}),
+    alertHtml({tone: 'success', text: 'Your changes are saved.'}),
+    alertHtml({tone: 'warning', text: 'Your session ends in 5 minutes.'}),
+    alertHtml({
+      tone: 'danger',
+      title: 'Payment declined',
+      text: 'Your card has expired: update it.',
+    }),
+  ].join('\n\n')}
+>
+  <Tones client:visible />
+</Example>
+
+## Announcing it
+
+An alert shown with the page is read like the rest of the page: it has no live role. `live` gives it one: `role="alert"` for a `danger`, `role="status"` for the other tones.
+
+Screen readers reliably speak a `danger` that appears with `live`. A polite `status` created together with its text is often missed, though. To announce a success, a warning or an info after something the person did, use a [toast](/pastel/components/toast/): the `Toaster`'s regions are in the page before the message comes. In HTML, the same rule holds: put the element with its role in the page first, then fill it in.
+
+<Code
+  code={alertHtml({tone: 'warning', live: true, text: 'Your session ends in 5 minutes.'})}
+  lang="html"
+/>
+
+## Dismissible
+
+`dismissible` adds a close button, named "Dismiss" (change it with `dismissLabel`). Closing sets `open` to `false`, so bind it to show the alert again, and calls `ondismiss`. Pastel does not move focus: if the button had it, send it somewhere useful in `ondismiss`.
+
+<Example
+  code={dismissibleCode}
+  html={alertHtml({tone: 'success', dismissible: true, text: 'Invitation sent.'})}
+>
+  <Dismissible client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Alert tone="success" dismissible bind:open ondismiss={() => saveButton.focus()}>
+  Invitation sent.
+</Alert>
+```
+
+An icon goes in the `icon` snippet; it takes the tone's color.
+
+## Import
+
+- Svelte: `import {Alert} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/alert.css`, plus `button.css` for the close button).

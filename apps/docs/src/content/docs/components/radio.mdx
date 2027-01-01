@@ -1,0 +1,82 @@
+---
+title: Radio
+---
+
+import Example from '../../../components/Example.astro';
+import {radioGroupHtml} from '../../../html.ts';
+import Disabled from '../../../examples/radio/Disabled.svelte';
+import disabledCode from '../../../examples/radio/Disabled.svelte?raw';
+import Error from '../../../examples/radio/Error.svelte';
+import errorCode from '../../../examples/radio/Error.svelte?raw';
+import Playground from '../../../examples/radio/Playground.svelte';
+import playgroundCode from '../../../examples/radio/Playground.svelte?raw';
+
+export const options = [
+  {value: 'home', label: 'At home'},
+  {value: 'shop', label: 'In a shop'},
+  {value: 'locker', label: 'In a locker'},
+];
+
+One choice among a few. `RadioGroup` is a `<fieldset>` named by its `legend`: it binds the chosen value and gives its radios the same `name`, generated when you leave it out. Put a `Radio` for each option inside. Arrow keys move between the options.
+
+<Example
+  code={playgroundCode}
+  html={radioGroupHtml({
+    legend: 'Delivery',
+    id: 'delivery',
+    name: 'delivery',
+    options,
+    value: 'home',
+    hint: 'Free either way.',
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<RadioGroup legend="Delivery" bind:value={delivery}>
+  <Radio value="home" label="At home" />
+  <Radio value="shop" label="In a shop" />
+</RadioGroup>
+```
+
+## Disabled
+
+`disabled` on the group disables every radio, as a disabled `<fieldset>` does.
+
+<Example
+  code={disabledCode}
+  html={radioGroupHtml({
+    legend: 'Delivery',
+    id: 'delivery',
+    name: 'delivery',
+    options,
+    value: 'shop',
+    disabled: true,
+  })}
+>
+  <Disabled client:visible />
+</Example>
+
+## Error
+
+The error is linked to the group, which is marked `aria-invalid`: ARIA does not allow it on a single radio. Every radio gets a red border.
+
+<Example
+  code={errorCode}
+  html={radioGroupHtml({
+    legend: 'Delivery',
+    id: 'delivery',
+    name: 'delivery',
+    options,
+    error: 'Choose where to deliver your order.',
+  })}
+>
+  <Error client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Radio, RadioGroup} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).

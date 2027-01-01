@@ -1,0 +1,17 @@
+---
+title: Colors
+---
+
+import Swatches from '../../../components/Swatches.astro';
+import ContrastTable from '../../../components/ContrastTable.astro';
+import {colorRows, contrastRows} from '../../../tokens.ts';
+
+Each color has a light and a dark value. The CSS variable switches between them with [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/color_value/light-dark), following the [theme](/pastel/usage/themes/).
+
+<Swatches rows={colorRows} />
+
+## Contrast
+
+Text colors on the backgrounds they are used on, with the ratio WCAG AA asks for. The tokens package tests every pair.
+
+<ContrastTable rows={contrastRows} />

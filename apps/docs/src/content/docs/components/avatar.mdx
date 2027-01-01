@@ -1,0 +1,76 @@
+---
+title: Avatar
+---
+
+import Example from '../../../components/Example.astro';
+import {avatarHtml} from '../../../html.ts';
+import BrokenImage from '../../../examples/avatar/BrokenImage.svelte';
+import brokenImageCode from '../../../examples/avatar/BrokenImage.svelte?raw';
+import CustomSize from '../../../examples/avatar/CustomSize.svelte';
+import customSizeCode from '../../../examples/avatar/CustomSize.svelte?raw';
+import Image from '../../../examples/avatar/Image.svelte';
+import imageCode from '../../../examples/avatar/Image.svelte?raw';
+import Initials from '../../../examples/avatar/Initials.svelte';
+import initialsCode from '../../../examples/avatar/Initials.svelte?raw';
+import Playground from '../../../examples/avatar/Playground.svelte';
+import playgroundCode from '../../../examples/avatar/Playground.svelte?raw';
+import Sizes from '../../../examples/avatar/Sizes.svelte';
+import sizesCode from '../../../examples/avatar/Sizes.svelte?raw';
+
+A picture in a circle. Without `src`, or when the picture fails to load, the avatar shows `initials` instead, named by `alt` for assistive tech. An empty `alt` makes the avatar decorative.
+
+<Example code={playgroundCode} html={avatarHtml({src: '/me.png', alt: 'Lucas', initials: 'LV'})}>
+  <Playground client:visible />
+</Example>
+
+## Image
+
+<Example code={imageCode} html={avatarHtml({src: '/me.png', alt: 'Lucas', initials: 'LV'})}>
+  <Image client:visible />
+</Example>
+
+## Initials
+
+<Example code={initialsCode} html={avatarHtml({alt: 'Lucas', initials: 'LV'})}>
+  <Initials client:visible />
+</Example>
+
+## Broken image
+
+The Svelte component switches to the initials when the picture fails, and tries again when `src` changes. In plain HTML, choose the image or the initials yourself.
+
+<Example code={brokenImageCode} html={avatarHtml({alt: 'Lucas', initials: 'LV'})}>
+  <BrokenImage client:visible />
+</Example>
+
+## Sizes
+
+`size` is `sm`, `md` (default) or `lg`, the heights of the buttons and fields: an avatar lines up with a control of the same size.
+
+<Example
+  code={sizesCode}
+  html={['sm', 'md', 'lg']
+    .map((size) => avatarHtml({alt: 'Lucas', initials: 'LV', size}))
+    .join('\n')}
+>
+  <Sizes client:visible />
+</Example>
+
+## Custom size
+
+For any other size, set `--pastel-avatar-size` on the avatar itself: the circle and the initials follow. Setting it on a parent has no effect, since each avatar sets its own size.
+
+<Example
+  code={customSizeCode}
+  html={avatarHtml({src: '/me.png', alt: 'Lucas', initials: 'LV'}).replace(
+    'class="pastel-avatar"',
+    'class="pastel-avatar" style="--pastel-avatar-size: 8rem"',
+  )}
+>
+  <CustomSize client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Avatar} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/avatar.css`).

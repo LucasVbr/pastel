@@ -1,0 +1,52 @@
+---
+title: Link
+---
+
+import Example from '../../../components/Example.astro';
+import {linkHtml} from '../../../html.ts';
+import External from '../../../examples/link/External.svelte';
+import externalCode from '../../../examples/link/External.svelte?raw';
+import InAParagraph from '../../../examples/link/InAParagraph.svelte';
+import inAParagraphCode from '../../../examples/link/InAParagraph.svelte?raw';
+import Muted from '../../../examples/link/Muted.svelte';
+import mutedCode from '../../../examples/link/Muted.svelte?raw';
+import Playground from '../../../examples/link/Playground.svelte';
+import playgroundCode from '../../../examples/link/Playground.svelte?raw';
+
+A text link, in a sentence or on its own. For an action that looks like a button, use [Button](/pastel/components/button/) with `href`.
+
+<Example code={playgroundCode} html={linkHtml({href: '/guide', text: 'Read the guide'})}>
+  <Playground client:visible />
+</Example>
+
+## In a paragraph
+
+It is underlined, so it stands out by more than its color.
+
+<Example code={inAParagraphCode} html={linkHtml({href: '/guide', text: 'Read the guide'})}>
+  <InAParagraph client:visible />
+</Example>
+
+## Muted
+
+In the text color, accent on hover: for lists of links, breadcrumbs and footers, where many links sit together.
+
+<Example code={mutedCode} html={linkHtml({href: '/privacy', text: 'Privacy', muted: true})}>
+  <Muted client:visible />
+</Example>
+
+## External
+
+`external` opens the link in a new tab, with an arrow, and adds "(opens in a new tab)" for screen readers only (`externalLabel` translates it). A `rel` of your own, such as `me`, is kept next to `noopener noreferrer`. Keep it for links that leave your site and where losing the page would hurt, such as in the middle of a form.
+
+<Example
+  code={externalCode}
+  html={linkHtml({href: 'https://svelte.dev', text: 'Svelte', external: true})}
+>
+  <External client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Link} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/link.css`).

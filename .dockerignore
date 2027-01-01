@@ -1,6 +1,5 @@
 .git
 **/node_modules
 **/dist
-apps/docs/storybook-static
 docs/superpowers
 .superpowers

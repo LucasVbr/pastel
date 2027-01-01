@@ -1,0 +1,22 @@
+---
+title: Borders & focus
+---
+
+import TokenTable from '../../../components/TokenTable.astro';
+import {borderWidthRows, focusOffsetRow} from '../../../tokens.ts';
+
+## Border widths
+
+<TokenTable rows={borderWidthRows} preview="border" />
+
+## Focus ring
+
+Keyboard focus draws a ring of `var(--pastel-border-width-focus)` in the accent color, `var(${focusOffsetRow.variable})` ({focusOffsetRow.value}) away from the control. Press <kbd>Tab</kbd> to reach the button below.
+
+<p class="not-content">
+  <button class="pastel-button pastel-button--primary" type="button">
+    Focus me
+  </button>
+</p>
+
+<TokenTable rows={[focusOffsetRow]} />
