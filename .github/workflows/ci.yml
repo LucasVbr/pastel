@@ -37,9 +37,7 @@ jobs:
       - name: Type-check the Svelte package
         run: npm run check -w @lucasvbr/pastel-svelte
       - name: Build the docs
-        run: |
-          npm run build-storybook -w @lucasvbr/pastel-docs
-          npm run build-site -w @lucasvbr/pastel-docs
+        run: npm run build-site -w @lucasvbr/pastel-docs
       - name: Test the docs
         run: npm run docs:test
       - name: Check the content of the package

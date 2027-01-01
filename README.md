@@ -76,7 +76,7 @@ npm run build
 npm test
 ```
 
-To see everything, run `npm run docs`: it builds the packages and opens the Storybook docs at http://localhost:6106.
+To see everything, run `npm run docs`: it builds the packages and serves the docs site at http://localhost:4321/pastel/.
 
 Before pushing, run `npm run format` and `npm run lint`: the CI fails if a file is not formatted with Prettier or if ESLint reports an error.
 

@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs": "npm run build && npm run dev -w @lucasvbr/pastel-docs",
-    "docs:build": "npm run build && npm run build-storybook -w @lucasvbr/pastel-docs",
+    "docs:build": "npm run build && npm run build-site -w @lucasvbr/pastel-docs",
     "docs:test": "npm run test:unit -w @lucasvbr/pastel-docs && npm run test:build -w @lucasvbr/pastel-docs"
   },
   "devDependencies": {

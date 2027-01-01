@@ -237,7 +237,7 @@ test('the Button page links to Field, whose page exists', async () => {
   );
 });
 
-// The stories of each page, in the order of the page (the map of test/build.test.ts, without docs)
+// The stories of each page, in the order of the page
 const stories: Record<string, string[]> = {
   badge: ['playground', 'tones'],
   card: ['playground'],
