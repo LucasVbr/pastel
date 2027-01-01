@@ -1,0 +1,17 @@
+/* The Themes page shows two themes side by side */
+.theme-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.theme-pair > div {
+  background: var(--pastel-background);
+  color: var(--pastel-ink);
+  padding: 1.5rem;
+  border-radius: var(--pastel-radius-card);
+}
+
+.theme-pair p:first-child {
+  margin-top: 0;
+}

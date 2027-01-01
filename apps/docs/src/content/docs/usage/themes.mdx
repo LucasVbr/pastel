@@ -1,0 +1,53 @@
+---
+title: Themes
+---
+
+The theme follows the system. To force one, put `data-theme="dark"` or the `dark` class on `<html>` (or `light`).
+
+```html
+<html data-theme="dark">
+  <!-- or -->
+  <html class="dark"></html>
+</html>
+```
+
+It also works on any element, for a part of the page in the other theme:
+
+<div class="theme-pair not-content">
+  <div data-theme="light">
+    <div class="pastel-card">
+      <p>
+        <span class="pastel-badge pastel-badge--success">Published</span>
+      </p>
+      <p>
+        This card is in <strong>light</strong>.
+      </p>
+      <button class="pastel-button pastel-button--primary" type="button">
+        Save
+      </button>
+    </div>
+  </div>
+  <div data-theme="dark">
+    <div class="pastel-card">
+      <p>
+        <span class="pastel-badge pastel-badge--success">Published</span>
+      </p>
+      <p>
+        This card is in <strong>dark</strong>.
+      </p>
+      <button class="pastel-button pastel-button--primary" type="button">
+        Save
+      </button>
+    </div>
+  </div>
+</div>
+
+```html
+<section data-theme="dark">
+  <div class="pastel-card">…</div>
+</section>
+```
+
+Colors use [`light-dark()`](https://developer.mozilla.org/docs/Web/CSS/color_value/light-dark), so browsers older than mid-2024 are not supported.
+
+The header of these docs has the same three choices: Auto, Light and Dark.

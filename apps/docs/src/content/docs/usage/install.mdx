@@ -1,0 +1,73 @@
+---
+title: Install & import
+---
+
+Pick the package for your setup. Each one brings the layers below it.
+
+| Your setup                      | Install                                            | You get                                               |
+| ------------------------------- | -------------------------------------------------- | ----------------------------------------------------- |
+| Svelte 5                        | `@lucasvbr/pastel-svelte`                          | Components, drawn by the tokens and styles you import |
+| Any HTML, no framework          | `@lucasvbr/pastel-css` + `@lucasvbr/pastel-tokens` | The `pastel-*` classes                                |
+| Only the colors, sizes and type | `@lucasvbr/pastel-tokens`                          | The `--pastel-*` CSS variables                        |
+
+## Svelte
+
+```bash
+npm install @lucasvbr/pastel-svelte
+```
+
+The package brings the tokens and the styles but does not load them: import them once in your app's CSS, before any component, so your `@layer` order stays yours. With Tailwind 4, declare the layer order first: see [Overriding styles](/pastel/usage/overriding/).
+
+```css
+@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';
+```
+
+```html
+<script>
+  import {Button} from '@lucasvbr/pastel-svelte';
+</script>
+
+<button variant="primary" onclick="{save}">Save</button>
+```
+
+## HTML and CSS
+
+```bash
+npm install @lucasvbr/pastel-tokens @lucasvbr/pastel-css
+```
+
+The classes use the `--pastel-*` variables, so load the tokens first:
+
+```css
+@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css';
+```
+
+```html
+<button class="pastel-button pastel-button--primary" type="button">Save</button>
+```
+
+### One component only
+
+```css
+@import '@lucasvbr/pastel-tokens';
+@import '@lucasvbr/pastel-css/badge.css';
+```
+
+## Tokens only
+
+```bash
+npm install @lucasvbr/pastel-tokens
+```
+
+```css
+@import '@lucasvbr/pastel-tokens';
+
+.card {
+  background: var(--pastel-surface);
+  border-radius: var(--pastel-radius-card);
+}
+```
+
+Every variable is listed in the **Foundations** pages. With Tailwind, see [Tailwind 4](/pastel/usage/tailwind/).

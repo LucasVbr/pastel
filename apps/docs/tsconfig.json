@@ -11,5 +11,13 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "test", ".storybook", "vite.config.ts"]
+  "include": [
+    ".astro/types.d.ts",
+    "src",
+    "test",
+    ".storybook",
+    "astro.config.ts",
+    "check.ts",
+    "vite.config.ts"
+  ]
 }

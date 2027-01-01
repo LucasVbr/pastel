@@ -1,0 +1,36 @@
+---
+title: Font
+---
+
+Pastel is designed for [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), at weights 400, 500 and 600. The packages do not include it: without it, the system font is used (`var(--pastel-font-sans)` falls back to `system-ui`).
+
+## Self-hosted
+
+```bash
+npm install @fontsource/instrument-sans
+```
+
+```js
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+```
+
+## From Google Fonts
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+```
+
+Then use it on the page:
+
+```css
+body {
+  font-family: var(--pastel-font-sans);
+}
+```

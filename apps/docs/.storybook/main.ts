@@ -5,7 +5,12 @@ const config: StorybookConfig = {
   framework: '@storybook/svelte-vite',
   // Holds the favicon.
   staticDirs: ['../public'],
-  stories: ['../src/**/*.mdx', '../src/**/*.stories.svelte'],
+  // Not src/content: those pages belong to the Starlight site.
+  stories: [
+    '../src/*.mdx',
+    '../src/{usage,foundations,components}/**/*.mdx',
+    '../src/**/*.stories.svelte',
+  ],
   addons: [
     {
       name: '@storybook/addon-docs',
