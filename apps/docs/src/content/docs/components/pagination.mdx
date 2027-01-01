@@ -14,7 +14,7 @@ Links to the pages of a long list, such as search results or articles. Each page
 
 <Example
   code={playgroundCode}
-  html={paginationHtml({page: 3, count: 5, href: (n) => `?page=${n}`})}
+  html={paginationHtml({page: 3, count: 5, href: (n) => `?page=${n}#example-playground`})}
 >
   <Playground client:visible />
 </Example>
@@ -42,7 +42,7 @@ On the first page, Previous is shown but goes nowhere; the same for Next on the 
 <Example
   code={longCode}
   html={[1, 10, 20]
-    .map((page) => paginationHtml({page, count: 20, href: (n) => `?page=${n}`}))
+    .map((page) => paginationHtml({page, count: 20, href: (n) => `?page=${n}#example-long`}))
     .join('\n')}
 >
   <Long client:visible />

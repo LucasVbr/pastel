@@ -393,3 +393,25 @@ test('the Avatar examples load their picture from the page, not from another ori
   assert.ok(html.includes('<img class="pastel-avatar__image" src="data:image/svg+xml,'));
   assert.ok(!/<img[^>]*src="https?:/.test(html));
 });
+
+test('the Icon example of Menu shows the HTML of an icon button', async () => {
+  const found = examples(await read('components/menu/index.html'));
+  const icon = found.find(({id}) => id === 'icon')!;
+  const html = codes(icon.html)[1]!;
+  assert.ok(html.includes('pastel-button--icon'), html);
+  assert.ok(html.includes('aria-label="More actions"'), html);
+  assert.ok(html.includes('<svg'), html);
+});
+
+test('the Pagination links come back to their example, not to the top of the page', async () => {
+  const found = examples(await read('components/pagination/index.html'));
+  for (const id of ['playground', 'long']) {
+    const section = found.find((example) => example.id === id)!;
+    const live = section.html.slice(0, section.html.indexOf('<pre'));
+    const hrefs = [...live.matchAll(/href="([^"]*\?page=[^"]*)"/g)].map(([, href]) => href!);
+    assert.ok(hrefs.length > 0, id);
+    for (const href of hrefs) assert.ok(href.endsWith(`#example-${id}`), `${id}: ${href}`);
+    // The HTML tab follows the file
+    assert.ok(codes(section.html)[1]!.includes(`#example-${id}"`), `${id}: HTML tab`);
+  }
+});

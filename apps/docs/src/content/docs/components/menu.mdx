@@ -46,7 +46,14 @@ With `icon`, the button shows only the `trigger` snippet, and `label` becomes it
 
 <Example
   code={iconCode}
-  html={menuHtml({id: 'more', label: 'More actions', items: ['Share', 'Download']})}
+  html={menuHtml({
+    id: 'more',
+    label: 'More actions',
+    icon: {
+      svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>',
+    },
+    items: ['Share', 'Download'],
+  })}
 >
   <Icon client:visible />
 </Example>

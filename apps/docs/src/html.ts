@@ -317,14 +317,19 @@ export function dialogHtml({
 
 type MenuEntry = string | {text: string; tone?: 'danger'};
 
-/** A menu button and its menu, tied by `--pastel-anchor`. `'---'` is a separator. */
+/**
+ * A menu button and its menu, tied by `--pastel-anchor`. `'---'` is a separator. With `icon`, the
+ * button shows only that svg and `label` becomes its `aria-label`.
+ */
 export function menuHtml({
   id,
   label,
+  icon,
   items,
 }: {
   id: string;
   label: string;
+  icon?: {svg: string};
   items: MenuEntry[];
 }): string {
   const anchor = `style="--pastel-anchor: --${id}"`;
@@ -334,8 +339,18 @@ export function menuHtml({
     const css = classes('pastel-menu__item', tone && `pastel-menu__item--${tone}`);
     return `<button class="${css}" type="button" role="menuitem" tabindex="-1">${text}</button>`;
   });
+  const trigger = icon
+    ? buttonHtml({icon: true, label, text: icon.svg}).replace(
+        '<button class="pastel-button pastel-button--icon"',
+        '<button class="pastel-button pastel-button--icon pastel-anchor"',
+      )
+    : `<button class="pastel-button pastel-anchor" type="button">${label}</button>`;
+  const button = trigger.replace(
+    'type="button"',
+    `type="button" id="${id}-button" popovertarget="${id}-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" ${anchor}`,
+  );
   return [
-    `<button class="pastel-button pastel-anchor" type="button" id="${id}-button" popovertarget="${id}-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}-menu" ${anchor}>${label}</button>`,
+    button,
     `<div class="pastel-menu pastel-menu--anchored" id="${id}-menu" popover="auto" role="menu" tabindex="-1" aria-labelledby="${id}-button" ${anchor}>`,
     ...entries.map((entry) => `  ${entry}`),
     '</div>',

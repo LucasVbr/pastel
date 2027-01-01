@@ -51,6 +51,7 @@ import {
 import ActionsMenu from './ActionsMenu.svelte';
 import FruitGroup from './FruitGroup.svelte';
 import FruitSelect from './FruitSelect.svelte';
+import IconMenu from './IconMenu.svelte';
 import PlansTable from './PlansTable.svelte';
 import SettingsTabs from './SettingsTabs.svelte';
 import SettingsTip from './SettingsTip.svelte';
@@ -450,6 +451,22 @@ describe('menuHtml', () => {
     });
     expect(canonical(withoutAnchors(html))).toBe(canonical(container));
     expect(html).toContain(`style="--pastel-anchor: --${id}"`);
+  });
+
+  test('matches Menu with an icon button', () => {
+    const {container} = render(IconMenu);
+    const id = container.querySelector('[role="menu"]')?.id.replace(/-menu$/, '') ?? '';
+    const html = menuHtml({
+      id,
+      label: 'More actions',
+      icon: {
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>',
+      },
+      items: ['Share', 'Download'],
+    });
+    expect(html).toContain('pastel-button--icon');
+    expect(html).toContain('aria-label="More actions"');
+    expect(canonical(withoutAnchors(html))).toBe(canonical(container));
   });
 });
 

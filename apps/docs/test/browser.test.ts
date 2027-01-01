@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {createServer} from 'node:net';
 import {after, before, test} from 'node:test';
 import {chromium, type Browser} from 'playwright';
@@ -68,6 +68,15 @@ test('Starlight on Auto follows the system: dark colours, then Light on request'
   await page.goto(`${origin}/pastel/`);
   assert.equal(await background(page), await computed(page, colors.background.dark));
 
+  // An example inside a section takes Pastel's dark colors too
+  await page.goto(`${origin}/pastel/components/button/`);
+  const primary = page.locator('#example-variants .pastel-button--primary').first();
+  assert.equal(
+    await primary.evaluate((element) => getComputedStyle(element).backgroundColor),
+    await computed(page, colors.accent.dark),
+  );
+
+  await page.goto(`${origin}/pastel/`);
   await page.locator('starlight-theme-select select').first().selectOption('light');
   assert.equal(await background(page), await computed(page, colors.background.light));
   await context.close();
@@ -515,5 +524,45 @@ test('Avatar: a picture that fails to load gives way to the initials', async () 
   const avatar = example.locator('.live .pastel-avatar');
   await avatar.locator('.pastel-avatar__image').waitFor({state: 'detached'});
   await avatar.getByText('LV').waitFor({state: 'visible'});
+  await context.close();
+});
+
+test('Instrument Sans loads on the Typography page', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/foundations/typography/`);
+  const loaded = await page.evaluate(async () => {
+    const faces = await document.fonts.load("16px 'Instrument Sans'");
+    return {count: faces.length, check: document.fonts.check("16px 'Instrument Sans'")};
+  });
+  assert.ok(loaded.count > 0, 'a face of Instrument Sans loads');
+  assert.ok(loaded.check);
+  await context.close();
+});
+
+test('every island of every component page hydrates, without an error', async () => {
+  const pages = readdirSync(new URL('../dist/components/', import.meta.url), {
+    withFileTypes: true,
+  })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  assert.ok(pages.length > 20);
+  const context = await browser.newContext({colorScheme: 'light'});
+  for (const name of pages) {
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(`${name}: ${error.message}`));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(`${name}: ${message.text()}`);
+    });
+    await page.goto(`${origin}/pastel/components/${name}/`);
+    const ids = await page.$$eval('section.example', (sections) =>
+      sections.map((section) => section.id.replace(/^example-/, '')),
+    );
+    assert.ok(ids.length > 0, name);
+    for (const id of ids) await live(page, id);
+    assert.deepEqual(errors, [], name);
+    await page.close();
+  }
   await context.close();
 });

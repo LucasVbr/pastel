@@ -68,7 +68,15 @@ export default defineConfig({
           ],
         },
       ],
-      customCss: ['./src/styles/layers.css', '@lucasvbr/pastel-css', './src/styles/docs.css'],
+      customCss: [
+        './src/styles/layers.css',
+        // The static faces of Instrument Sans, which --pastel-font-sans names first
+        '@fontsource/instrument-sans/400.css',
+        '@fontsource/instrument-sans/500.css',
+        '@fontsource/instrument-sans/600.css',
+        '@lucasvbr/pastel-css',
+        './src/styles/docs.css',
+      ],
       plugins: [pastel({sidebar: true})],
       // The Svelte grammar embeds this language: without it, Shiki warns
       expressiveCode: {shiki: {langs: [elixirHeex]}},
