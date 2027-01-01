@@ -90,6 +90,7 @@ The repository follows git-flow:
 - `main` only receives releases. Merging into `main` is what publishes to npm.
 - A release goes through a `release/<version>` branch cut from `develop`, merged into `main`, then back into `develop`.
 - An urgent fix goes through a `hotfix/<name>` branch cut from `main`, merged into `main`, then into `develop`.
+- GitHub deletes a PR's branch once it is merged. `main` and `develop` are never deleted: a ruleset protects them.
 
 Versions and publishing are handled by [Changesets](https://github.com/changesets/changesets).
 
