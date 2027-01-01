@@ -75,6 +75,11 @@ describe('a site built with the theme', () => {
     assert.match(page('fr/guide'), /href="\/docs\/guide\/?" lang="en"/);
   });
 
+  test('links to the home of the other language from the 404 page', () => {
+    const notFound = readFileSync(join(site, 'dist/404.html'), 'utf8');
+    assert.match(notFound, /href="\/docs\/fr\/" lang="fr"/);
+  });
+
   test('loads the tokens, the theme, then the CSS of the site', () => {
     const css = globSync('dist/_astro/*.css', {cwd: site}).map((file) =>
       readFileSync(join(site, file), 'utf8'),
@@ -98,5 +103,28 @@ describe('a site built with the theme', () => {
       readFileSync(join(site, file), 'utf8'),
     );
     assert.ok(scripts.some((text) => /pre\[data-language=.{0,2}mermaid/.test(text)));
+  });
+});
+
+describe('a site where each language has its prefix', () => {
+  const root = fileURLToPath(new URL('./site-locales/', import.meta.url));
+  const built = (path: string) => readFileSync(join(root, 'dist', path), 'utf8');
+  before(() => {
+    const astro = join(
+      dirname(createRequire(import.meta.url).resolve('astro/package.json')),
+      'bin/astro.mjs',
+    );
+    execFileSync(process.execPath, [astro, 'build', '--root', root], {
+      env: {...process.env, ASTRO_TELEMETRY_DISABLED: '1'},
+    });
+  });
+
+  test('links to the same page in the other language', () => {
+    assert.match(built('en/guide/index.html'), /href="\/docs\/fr\/guide\/?" lang="fr"/);
+    assert.match(built('fr/guide/index.html'), /href="\/docs\/en\/guide\/?" lang="en"/);
+  });
+
+  test('links to the home of the other language from the 404 page', () => {
+    assert.match(built('404.html'), /href="\/docs\/fr\/" lang="fr"/);
   });
 });
