@@ -1,0 +1,58 @@
+---
+import type {ContrastRow} from '../tokens.ts';
+
+interface Props {
+  rows: ContrastRow[];
+}
+
+const {rows} = Astro.props;
+---
+
+<div class="not-content">
+  <table class="contrast">
+    <thead>
+      <tr>
+        <th>Text</th>
+        <th>Background</th>
+        <th>Light</th>
+        <th>Dark</th>
+        <th>Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>{row.foreground}</code>
+            </td>
+            <td>
+              <code>{row.background}</code>
+            </td>
+            <td>{row.light.toFixed(2)}</td>
+            <td>{row.dark.toFixed(2)}</td>
+            <td>{row.required}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1rem;
+  }
+  th,
+  td {
+    text-align: start;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--pastel-border);
+  }
+  th {
+    color: var(--pastel-ink-muted);
+    font-weight: 500;
+  }
+</style>

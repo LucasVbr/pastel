@@ -1,0 +1,119 @@
+---
+import type {TokenRow} from '../tokens.ts';
+
+interface Props {
+  rows: TokenRow[];
+  preview?: 'radius' | 'space' | 'text' | 'border' | 'height';
+}
+
+const {rows, preview} = Astro.props;
+const variable = (row: TokenRow) => `var(${row.variable})`;
+---
+
+<div class="not-content">
+  <table class="tokens">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Value</th>
+        {preview && <th />}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>{variable(row)}</code>
+            </td>
+            <td>{row.value}</td>
+            {preview === 'radius' && (
+              <td>
+                <div class="radius" style={`border-radius: ${variable(row)}`} />
+              </td>
+            )}
+            {preview === 'space' && (
+              <td>
+                <div class="space" style={`width: ${variable(row)}`} />
+              </td>
+            )}
+            {preview === 'text' && (
+              <td>
+                <span style={`font-family: var(--pastel-font-sans); font-size: ${variable(row)}`}>
+                  Woad made Toulouse rich.
+                </span>
+              </td>
+            )}
+            {preview === 'border' && (
+              <td>
+                <div class="border" style={`border-top: ${variable(row)} solid var(--pastel-border-strong)`} />
+              </td>
+            )}
+            {preview === 'height' && (
+              <td>
+                <div class="height">
+                  <input
+                    class={row.name === 'md' ? 'pastel-input' : `pastel-input pastel-input--${row.name}`}
+                    aria-label={`Input ${row.name}`}
+                    placeholder={row.name}
+                  />
+                  <button
+                    class={
+                      row.name === 'md'
+                        ? 'pastel-button pastel-button--outline'
+                        : `pastel-button pastel-button--outline pastel-button--${row.name}`
+                    }
+                    type="button"
+                  >
+                    Button
+                  </button>
+                </div>
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1rem;
+  }
+  th,
+  td {
+    text-align: start;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--pastel-border);
+    vertical-align: middle;
+  }
+  th {
+    color: var(--pastel-ink-muted);
+    font-weight: 500;
+  }
+  .radius {
+    width: 6rem;
+    height: 4rem;
+    background: var(--pastel-accent-soft);
+    border: 1px solid var(--pastel-border-strong);
+  }
+  .space {
+    height: 1rem;
+    background: var(--pastel-accent);
+    border-radius: 2px;
+  }
+  .border {
+    width: 6rem;
+  }
+  .height {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .height input {
+    max-width: 12rem;
+  }
+</style>

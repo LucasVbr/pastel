@@ -75,3 +75,77 @@ test('the code of the guide is shown as written', async () => {
     ),
   );
 });
+
+const pages = ['colors', 'radii', 'spaces', 'typography', 'borders-focus', 'control-heights'];
+
+test('the six Foundations pages exist, in the sidebar after Usage', async () => {
+  for (const page of pages) {
+    assert.ok((await read(`foundations/${page}/index.html`)).length > 0, page);
+  }
+  const html = await read('usage/install/index.html');
+  const sidebar = html.slice(html.indexOf('<ul class="top-level'));
+  const wanted = [
+    'Overriding styles',
+    'Foundations',
+    'Colors',
+    'Radii',
+    'Spaces',
+    'Typography',
+    'Borders &amp; focus',
+    'Control heights',
+  ];
+  const positions = wanted.map((label) => sidebar.indexOf(`>${label}</span>`));
+  assert.ok(
+    positions.every((position) => position >= 0),
+    `missing in ${positions}`,
+  );
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+  );
+});
+
+test('Colors has one swatch per color, with its variable and both values', async () => {
+  const {colorRows} = await import('../src/tokens.ts');
+  const html = await read('foundations/colors/index.html');
+  const swatches = html.split('class="swatch"').length - 1;
+  assert.equal(swatches, colorRows.length);
+  for (const row of colorRows) {
+    assert.ok(html.includes(`var(${row.variable})`), row.variable);
+    assert.ok(html.includes(row.light), `${row.name} light`);
+    assert.ok(html.includes(row.dark), `${row.name} dark`);
+  }
+});
+
+test('Colors has one contrast row per pair, with both ratios', async () => {
+  const {contrastRows} = await import('../src/tokens.ts');
+  const html = await read('foundations/colors/index.html');
+  const body = html.slice(html.indexOf('class="contrast"'));
+  assert.equal(body.split('<tr').length - 2, contrastRows.length);
+  for (const row of contrastRows) {
+    const tr = body
+      .split('<tr')
+      .find(
+        (part) =>
+          part.includes(`>${row.foreground}</code>`) && part.includes(`>${row.background}</code>`),
+      );
+    assert.ok(
+      tr?.includes(`>${row.light.toFixed(2)}</td><td`) &&
+        tr.includes(`>${row.dark.toFixed(2)}</td>`),
+      `${row.foreground}/${row.background}`,
+    );
+  }
+  for (const row of contrastRows) {
+    assert.ok(body.includes(`>${row.light.toFixed(2)}</td>`), `${row.foreground} light`);
+    assert.ok(body.includes(`>${row.dark.toFixed(2)}</td>`), `${row.foreground} dark`);
+  }
+});
+
+test('Radii has one row per radius, with its variable and value', async () => {
+  const {radiusRows} = await import('../src/tokens.ts');
+  const html = await read('foundations/radii/index.html');
+  for (const row of radiusRows) {
+    assert.ok(html.includes(`var(${row.variable})`), row.variable);
+    assert.ok(html.includes(row.value), row.value);
+  }
+});

@@ -14,7 +14,7 @@ export default defineConfig({
       title: 'Pastel',
       favicon: '/favicon.svg',
       social: [{icon: 'github', label: 'GitHub', href: 'https://github.com/LucasVbr/pastel'}],
-      // The Foundations and Components groups join the sidebar with their pages
+      // The Components group joins the sidebar with its pages
       sidebar: [
         {label: 'Introduction', slug: ''},
         {
@@ -25,6 +25,17 @@ export default defineConfig({
             {label: 'Themes', slug: 'usage/themes'},
             {label: 'Font', slug: 'usage/font'},
             {label: 'Overriding styles', slug: 'usage/overriding'},
+          ],
+        },
+        {
+          label: 'Foundations',
+          items: [
+            {label: 'Colors', slug: 'foundations/colors'},
+            {label: 'Radii', slug: 'foundations/radii'},
+            {label: 'Spaces', slug: 'foundations/spaces'},
+            {label: 'Typography', slug: 'foundations/typography'},
+            {label: 'Borders & focus', slug: 'foundations/borders-focus'},
+            {label: 'Control heights', slug: 'foundations/control-heights'},
           ],
         },
       ],
