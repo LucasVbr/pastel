@@ -21,6 +21,9 @@ export type Options = {
 // This file runs from dist/, and the others stay in src/: Astro builds them with the site
 const file = (name: string) => fileURLToPath(new URL(`../src/${name}`, import.meta.url));
 
+// The full path: with pnpm or Bun, a site can't find the dependencies of the theme by their name
+const installed = (name: string) => fileURLToPath(import.meta.resolve(name));
+
 /** Pastel for Starlight: its colors, its round shapes and its font, in light and dark */
 export default function pastel({
   nav = [],
@@ -48,8 +51,8 @@ export default function pastel({
       'config:setup'({config, updateConfig, addIntegration}) {
         updateConfig({
           customCss: [
-            '@fontsource-variable/instrument-sans',
-            '@lucasvbr/pastel-tokens',
+            installed('@fontsource-variable/instrument-sans'),
+            installed('@lucasvbr/pastel-tokens'),
             file('pastel.css'),
             ...(sidebar ? [] : [file('no-sidebar.css')]),
             ...(config.customCss ?? []),

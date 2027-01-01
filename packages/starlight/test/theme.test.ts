@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {globSync, readFileSync} from 'node:fs';
+import {existsSync, globSync, readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {dirname, join} from 'node:path';
+import {dirname, isAbsolute, join} from 'node:path';
 import {before, describe, test} from 'node:test';
 import {fileURLToPath} from 'node:url';
+import pastel from '@lucasvbr/pastel-starlight';
 
 const site = fileURLToPath(new URL('./site/', import.meta.url));
 const source = (name: string) => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
@@ -38,6 +39,18 @@ describe('the variables', () => {
       [],
     );
   });
+});
+
+test('the files of the theme are found from any site', () => {
+  let files: string[] = [];
+  const updateConfig = ({customCss, components}: {customCss: string[]; components: object}) => {
+    files = [...customCss, ...Object.values(components)];
+  };
+  const setup = pastel({sidebar: false}).hooks['config:setup'] as (options: object) => void;
+  setup({config: {}, updateConfig, addIntegration() {}});
+  assert.ok(files.length > 0);
+  // With pnpm or Bun, a site only sees the packages it asks for: a name would not be enough
+  for (const file of files) assert.ok(isAbsolute(file) && existsSync(file), file);
 });
 
 describe('a site built with the theme', () => {
