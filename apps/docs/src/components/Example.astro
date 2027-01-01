@@ -27,9 +27,12 @@ if (islands.length !== 1) {
   );
 }
 const {name} = JSON.parse(islands[0]![1]!.replaceAll('&quot;', '"')) as {name: string};
-// Variants -> variants, WithHint -> with-hint. Astro renames a component that shadows a global
-// (Error -> Error$1): the suffix is not part of the name.
-const id = name.replace(/\$\d+$/, '').replace(/(?<=[a-z0-9])(?=[A-Z])/g, '-').toLowerCase();
+// Variants -> variants, WithHint -> with-hint, InAParagraph -> in-a-paragraph. Astro renames a
+// component that shadows a global (Error -> Error$1): the suffix is not part of the name.
+const id = name
+  .replace(/\$\d+$/, '')
+  .replace(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, '-')
+  .toLowerCase();
 ---
 
 <section class="example" id={`example-${id}`} aria-label={title}>

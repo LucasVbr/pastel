@@ -254,6 +254,14 @@ const stories: Record<string, string[]> = {
   dialog: ['playground', 'confirm', 'form'],
   menu: ['playground', 'icon', 'danger'],
   tooltip: ['playground'],
+  avatar: ['playground', 'image', 'initials', 'broken-image', 'sizes', 'custom-size'],
+  link: ['playground', 'muted', 'external', 'in-a-paragraph'],
+  separator: ['playground', 'vertical', 'label'],
+  tabs: ['playground', 'disabled', 'many-tabs'],
+  breadcrumb: ['playground', 'long'],
+  pagination: ['playground', 'long'],
+  list: ['playground', 'settings', 'links'],
+  table: ['playground', 'compact', 'wide'],
 };
 
 test('each component has its page, with one live section per story', async () => {
@@ -334,4 +342,54 @@ test('the sidebar lists the feedback and overlay components, in order', async ()
     positions,
     [...positions].sort((a, b) => a - b),
   );
+});
+
+test('the sidebar lists the navigation and data components, in order', async () => {
+  const html = await read('usage/install/index.html');
+  const sidebar = html.slice(html.indexOf('<ul class="top-level'));
+  const wanted = [
+    'Tooltip',
+    'Avatar',
+    'Link',
+    'Separator',
+    'Tabs',
+    'Breadcrumb',
+    'Pagination',
+    'List',
+    'Table',
+  ];
+  const positions = wanted.map((label) => sidebar.indexOf(`>${label}</span>`));
+  assert.ok(
+    positions.every((position) => position >= 0),
+    `missing in ${positions}`,
+  );
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+  );
+});
+
+test('the pages of the navigation and data components keep their lead-ins, and link to each other', async () => {
+  const tabs = await read('components/tabs/index.html');
+  assert.ok(tabs.includes('Four parts work together'));
+  assert.ok(tabs.includes('href="/pastel/components/select/"'));
+  assert.ok((await read('components/pagination/index.html')).includes('With SvelteKit:'));
+  assert.ok(
+    (await read('components/list/index.html')).includes('href="/pastel/components/table/"'),
+  );
+  assert.ok(
+    (await read('components/table/index.html')).includes('href="/pastel/components/list/"'),
+  );
+  assert.ok(
+    (await read('components/breadcrumb/index.html')).includes('href="/pastel/components/link/"'),
+  );
+  assert.ok(
+    (await read('components/link/index.html')).includes('href="/pastel/components/button/"'),
+  );
+});
+
+test('the Avatar examples load their picture from the page, not from another origin', async () => {
+  const html = await read('components/avatar/index.html');
+  assert.ok(html.includes('<img class="pastel-avatar__image" src="data:image/svg+xml,'));
+  assert.ok(!/<img[^>]*src="https?:/.test(html));
 });

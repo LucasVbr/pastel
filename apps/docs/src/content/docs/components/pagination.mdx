@@ -1,0 +1,58 @@
+---
+title: Pagination
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {paginationHtml} from '../../../html.ts';
+import Long from '../../../examples/pagination/Long.svelte';
+import longCode from '../../../examples/pagination/Long.svelte?raw';
+import Playground from '../../../examples/pagination/Playground.svelte';
+import playgroundCode from '../../../examples/pagination/Playground.svelte?raw';
+
+Links to the pages of a long list, such as search results or articles. Each page is a link: people can open one in a new tab, share it, and go back to it.
+
+<Example
+  code={playgroundCode}
+  html={paginationHtml({page: 3, count: 5, href: (n) => `?page=${n}`})}
+>
+  <Playground client:visible />
+</Example>
+
+The page comes from the address, and `href` builds the address of each page. With SvelteKit:
+
+{/* prettier-ignore */}
+```svelte
+<script>
+  import {page} from '$app/state';
+  const current = $derived(Number(page.url.searchParams.get('page') ?? 1));
+</script>
+
+<Pagination page={current} count={20} href={(n) => `?page=${n}`} />
+```
+
+`label`, `previousLabel` and `nextLabel` translate the words. With one page or none, nothing is shown.
+
+## Long
+
+Up to seven pages, all of them show. Past that, it always shows seven items: the first page, the last, the current one and its neighbours, and "…" for the pages in between. The bar keeps its width from page to page.
+
+On the first page, Previous is shown but goes nowhere; the same for Next on the last.
+
+<Example
+  code={longCode}
+  html={[1, 10, 20]
+    .map((page) => paginationHtml({page, count: 20, href: (n) => `?page=${n}`}))
+    .join('\n')}
+>
+  <Long client:visible />
+</Example>
+
+## HTML
+
+<Code code={paginationHtml({page: 5, count: 10, href: (n) => `?page=${n}`})} lang="html" />
+
+## Import
+
+- Svelte: `import {Pagination} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/pagination.css`).

@@ -91,7 +91,14 @@ const styles = (page: import('playwright').Page, selector: string, properties: s
     (elements, properties) =>
       elements.map((element) => {
         const style = getComputedStyle(element);
-        return Object.fromEntries(properties.map((name) => [name, style.getPropertyValue(name)]));
+        return {
+          // Which element, for a message that says where two pages differ
+          '@': `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`.replace(
+            / svelte-\w+/,
+            '',
+          ),
+          ...Object.fromEntries(properties.map((name) => [name, style.getPropertyValue(name)])),
+        };
       }),
     properties,
   );
@@ -174,11 +181,17 @@ test('the Foundations tables keep their styles inside the content', async () => 
 
 type Page = import('playwright').Page;
 
-/** The example's island has run: Astro removes ssr from it */
+/** The example's island has run: Astro removes ssr from it, once the example is in view */
 async function live(page: Page, id: string) {
   const example = page.locator(`#example-${id}`);
-  await example.scrollIntoViewIfNeeded();
-  await page.waitForSelector(`#example-${id} astro-island:not([ssr])`);
+  // Examples above it hydrate and move it: keep it in view until it runs
+  await page.waitForFunction((id) => {
+    const section = document.querySelector(`#example-${id}`)!;
+    // The live part is at the top of the section, whose code below makes it tall
+    section.querySelector('.live')!.scrollIntoView({block: 'center'});
+    const island = section.querySelector('astro-island');
+    return island !== null && !island.hasAttribute('ssr');
+  }, id);
   return example;
 }
 
@@ -197,7 +210,7 @@ test('Dialog: the button opens it, Escape closes it, focus goes back to the butt
   const box = (await dialog.boundingBox())!;
   assert.ok(
     await page.evaluate(
-      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('dialog') !== null,
+      ([x, y]) => !!document.elementFromPoint(x!, y!)?.closest('dialog'),
       [box.x + box.width / 2, box.y + box.height / 2],
     ),
   );
@@ -219,7 +232,7 @@ test('Toast: a tone button shows a toast', async () => {
   const box = (await toast.boundingBox())!;
   assert.ok(
     await page.evaluate(
-      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('.pastel-toast') !== null,
+      ([x, y]) => !!document.elementFromPoint(x!, y!)?.closest('.pastel-toast'),
       [box.x + box.width / 2, box.y + box.height / 2],
     ),
     'the toast is on top of the page',
@@ -245,7 +258,7 @@ test('Toast: over a dialog it shows above the dialog, and closes', async () => {
   const top = await page.evaluate(
     ([x, y]) => {
       const found = document.elementFromPoint(x!, y!);
-      return {inToast: found?.closest('.pastel-toast') !== null};
+      return {inToast: !!found?.closest('.pastel-toast')};
     },
     [box.x + box.width / 2, box.y + box.height / 2],
   );
@@ -277,6 +290,22 @@ test('Menu: it opens above the content and the header of Starlight', async () =>
   const menu = example.locator('[role="menu"]');
   await menu.waitFor({state: 'visible'});
   assert.ok(await menu.evaluate((element) => element.matches(':popover-open')));
+  // It is placed next to its button a moment after it shows (0,0 until then): wait until it stays
+  await menu.evaluate(
+    (element) =>
+      new Promise<void>((resolve) => {
+        let last = '';
+        let same = 0;
+        const check = () => {
+          const {x, y} = element.getBoundingClientRect();
+          same = `${x},${y}` === last && x > 0 ? same + 1 : 0;
+          last = `${x},${y}`;
+          if (same >= 5) resolve();
+          else requestAnimationFrame(check);
+        };
+        check();
+      }),
+  );
   const box = (await menu.boundingBox())!;
   const header = (await page.locator('header.header').boundingBox())!;
   const overlap =
@@ -299,5 +328,181 @@ test('Menu: it opens above the content and the header of Starlight', async () =>
   assert.ok(overlap > 0, `the test window makes the menu cross the header (${overlap}px)`);
   await page.keyboard.press('Escape');
   await menu.waitFor({state: 'hidden'});
+  await context.close();
+});
+
+test('Starlight keeps the page under its header, and under its menu on a narrow window', async () => {
+  const context = await browser.newContext({
+    colorScheme: 'light',
+    viewport: {width: 1280, height: 600},
+  });
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/button/`);
+  // A long page, scrolled: its content passes under the header
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  const header = (await page.locator('header.header').boundingBox())!;
+  assert.ok(header.height > 0);
+  const atHeader = await page.evaluate(
+    ([x, y]) => {
+      const found = document.elementFromPoint(x!, y!);
+      return {inHeader: !!found?.closest('header.header'), inPage: !!found?.closest('.main-pane')};
+    },
+    [640, header.y + header.height / 2],
+  );
+  assert.ok(atHeader.inHeader && !atHeader.inPage, 'the header is on top of the page');
+
+  // Narrow: the menu is a popover over the page
+  await page.setViewportSize({width: 700, height: 600});
+  await page.locator('button.sl-menu-button').click();
+  const sidebar = page.locator('#starlight__sidebar');
+  await sidebar.waitFor({state: 'visible'});
+  const box = (await sidebar.boundingBox())!;
+  const atMenu = await page.evaluate(
+    ([x, y]) => {
+      const found = document.elementFromPoint(x!, y!);
+      return {
+        inMenu: !!found?.closest('#starlight__sidebar'),
+        inPage: !!found?.closest('.main-pane'),
+      };
+    },
+    [box.x + box.width / 2, box.y + box.height / 2],
+  );
+  assert.ok(atMenu.inMenu && !atMenu.inPage, 'the menu is on top of the page');
+  await context.close();
+});
+
+/**
+ * The computed values of a component's elements inside the content of the page, and of the same
+ * markup alone on a blank page with Pastel's CSS: Starlight's content styles (table, a, ul, code,
+ * button…) must not reach them.
+ */
+async function sameOutsideTheSite(
+  component: string,
+  id: string,
+  root: string,
+  except = '*:not(*)',
+) {
+  const properties = [
+    'display',
+    'color',
+    'background-color',
+    'font-size',
+    'font-weight',
+    'line-height',
+    'letter-spacing',
+    'text-align',
+    'vertical-align',
+    'text-decoration-line',
+    'text-decoration-color',
+    'text-underline-offset',
+    'border-collapse',
+    'border-top-width',
+    'border-top-style',
+    'border-bottom-width',
+    'border-bottom-style',
+    'border-bottom-color',
+    'padding-top',
+    'padding-right',
+    'padding-bottom',
+    'padding-left',
+    'margin-top',
+    'margin-right',
+    'margin-bottom',
+    'margin-left',
+    'list-style-type',
+    'list-style-position',
+    'overflow-x',
+  ];
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/${component}/`);
+  const example = await live(page, id);
+  const html = await example
+    .locator(`.live ${root}`)
+    .first()
+    .evaluate((e) => e.outerHTML);
+  const inSite = await styles(
+    page,
+    `#example-${id} .live :is(${root}, ${root} *):not(${except})`,
+    properties,
+  );
+  assert.ok(inSite.length > 0, `${component} ${id}: found ${root}`);
+  // What the page hands down to any example (text color, font, line height): the blank page
+  // gets the same, so that only what a rule of Starlight sets on the component itself differs
+  const inherited = await page.locator(`#example-${id} .live`).evaluate((element) => {
+    const style = getComputedStyle(element);
+    const names = ['color', 'font-family', 'font-size', 'font-weight', 'text-align'];
+    // A number, as Starlight sets it: each element then gets it times its own font size
+    const lineHeight = parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+    return [
+      ...names.map((name) => `${name}: ${style.getPropertyValue(name)}`),
+      `line-height: ${lineHeight}`,
+    ];
+  });
+
+  const blank = await context.newPage();
+  await blank.setContent(
+    `<!doctype html><html><body style="${inherited.join('; ').replaceAll('"', "'")}">${html}</body></html>`,
+  );
+  await blank.addStyleTag({content: pastelCss()});
+  const outside = await styles(blank, `:is(${root}, ${root} *):not(${except})`, properties);
+  assert.equal(inSite.length, outside.length, `${component} ${id}: same elements`);
+  assert.deepEqual(inSite, outside, `${component} ${id}`);
+  await context.close();
+}
+
+test('Table keeps the styles of Pastel inside the content of the page', async () => {
+  await sameOutsideTheSite('table', 'playground', '.pastel-table-scroll');
+  await sameOutsideTheSite('table', 'compact', '.pastel-table-scroll');
+});
+
+test('Link keeps the styles of Pastel inside the content of the page', async () => {
+  await sameOutsideTheSite('link', 'playground', 'a.pastel-link');
+  await sameOutsideTheSite('link', 'muted', 'a.pastel-link');
+  await sameOutsideTheSite('link', 'external', 'a.pastel-link');
+});
+
+test('List keeps the styles of Pastel inside the content of the page', async () => {
+  await sameOutsideTheSite('list', 'playground', 'ul.pastel-list');
+  // Without the chevron: its color comes from a style of the example itself, not from Pastel
+  await sameOutsideTheSite('list', 'links', 'ul.pastel-list', 'svg, svg *');
+});
+
+test('Breadcrumb keeps the styles of Pastel inside the content of the page', async () => {
+  await sameOutsideTheSite('breadcrumb', 'playground', 'nav.pastel-breadcrumb');
+});
+
+/** Which tab of the example is chosen */
+const chosen = (example: import('playwright').Locator) =>
+  example.locator('.live [role="tab"][aria-selected="true"]').innerText();
+
+test('Tabs: the arrow keys, Home and End move between tabs, skipping a disabled one', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/tabs/`);
+  const example = await live(page, 'playground');
+  await example.getByRole('tab', {name: 'Profile'}).focus();
+  assert.equal(await chosen(example), 'Profile');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await chosen(example), 'Security');
+  assert.ok(
+    await example
+      .getByRole('tab', {name: 'Security'})
+      .evaluate((e) => e === document.activeElement),
+  );
+  await page.keyboard.press('End');
+  assert.equal(await chosen(example), 'Notifications');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await chosen(example), 'Profile', 'wraps around');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await chosen(example), 'Notifications', 'wraps around backwards');
+  await page.keyboard.press('Home');
+  assert.equal(await chosen(example), 'Profile');
+  assert.ok(await example.locator('.live').getByRole('tabpanel').isVisible());
+
+  const disabled = await live(page, 'disabled');
+  await disabled.getByRole('tab', {name: 'Deploys'}).click();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await chosen(disabled), 'Overview', 'Billing is disabled: the arrow skips it');
   await context.close();
 });

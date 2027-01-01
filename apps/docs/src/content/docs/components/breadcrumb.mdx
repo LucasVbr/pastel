@@ -1,0 +1,60 @@
+---
+title: Breadcrumb
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {breadcrumbHtml} from '../../../html.ts';
+import Long from '../../../examples/breadcrumb/Long.svelte';
+import longCode from '../../../examples/breadcrumb/Long.svelte?raw';
+import Playground from '../../../examples/breadcrumb/Playground.svelte';
+import playgroundCode from '../../../examples/breadcrumb/Playground.svelte?raw';
+
+Where the page sits, with links to the pages above it. Use it when pages nest at least three levels deep; it does not replace the main navigation.
+
+<Example
+  code={playgroundCode}
+  html={breadcrumbHtml({
+    items: [{label: 'Home', href: '/'}, {label: 'Projects', href: '/projects'}, {label: 'Pastel'}],
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+`items` go from the top page down. The last one is the current page: it is not a link, and screen readers hear "current page". The slashes between items are drawn, not read.
+
+## Long
+
+It wraps onto the next line instead of overflowing.
+
+<Example
+  code={longCode}
+  html={breadcrumbHtml({
+    items: [
+      {label: 'Home', href: '/'},
+      {label: 'Projects', href: '/projects'},
+      {label: 'Design system', href: '/projects/design-system'},
+      {label: 'Components', href: '/projects/design-system/components'},
+      {label: 'Navigation and structure', href: '/projects/design-system/components/navigation'},
+      {label: 'Breadcrumb'},
+    ],
+  })}
+>
+  <Long client:visible />
+</Example>
+
+## HTML
+
+It uses the [Link](/pastel/components/link/) styles: import `link.css` too if you import the files one by one.
+
+<Code
+  code={breadcrumbHtml({
+    items: [{label: 'Home', href: '/'}, {label: 'Projects', href: '/projects'}, {label: 'Pastel'}],
+  })}
+  lang="html"
+/>
+
+## Import
+
+- Svelte: `import {Breadcrumb} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/link.css` and `@lucasvbr/pastel-css/breadcrumb.css`).
