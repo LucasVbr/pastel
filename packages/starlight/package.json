@@ -1,6 +1,6 @@
 {
   "name": "@lucasvbr/pastel-starlight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "The Pastel design system as a theme for Starlight, the documentation framework of Astro",
   "keywords": [
