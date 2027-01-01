@@ -1,0 +1,42 @@
+---
+title: Progress
+---
+
+import Example from '../../../components/Example.astro';
+import {progressHtml} from '../../../html.ts';
+import Indeterminate from '../../../examples/progress/Indeterminate.svelte';
+import indeterminateCode from '../../../examples/progress/Indeterminate.svelte?raw';
+import Playground from '../../../examples/progress/Playground.svelte';
+import playgroundCode from '../../../examples/progress/Playground.svelte?raw';
+
+How far along a task is, as a native `<progress>`: screen readers say its name and its percentage. It takes a `label`, and a `hint` under the bar like a [Field](/pastel/components/field/). `max` is 100 by default.
+
+<Example
+  code={playgroundCode}
+  html={progressHtml({label: 'Upload', id: 'upload', value: 40, hint: '2 of 5 files.'})}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Progress label="Upload" value={sent} max={files.length} hint="{sent} of {files.length} files." />
+```
+
+The text inside `<progress>` is shown only by browsers that cannot draw the bar.
+
+## Indeterminate
+
+Leave `value` out while you cannot say how far along it is: a band slides along the track (it pulses instead when the system asks for reduced motion). Give it a value as soon as you know one. For a short wait without a bar, use a [Spinner](/pastel/components/spinner/).
+
+<Example
+  code={indeterminateCode}
+  html={progressHtml({label: 'Preparing the export', id: 'export'})}
+>
+  <Indeterminate client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Progress} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/progress.css`, plus `field.css` for the label and the hint).

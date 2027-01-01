@@ -171,3 +171,133 @@ test('the Foundations tables keep their styles inside the content', async () => 
   }
   await page.context().close();
 });
+
+type Page = import('playwright').Page;
+
+/** The example's island has run: Astro removes ssr from it */
+async function live(page: Page, id: string) {
+  const example = page.locator(`#example-${id}`);
+  await example.scrollIntoViewIfNeeded();
+  await page.waitForSelector(`#example-${id} astro-island:not([ssr])`);
+  return example;
+}
+
+test('Dialog: the button opens it, Escape closes it, focus goes back to the button', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/dialog/`);
+  const example = await live(page, 'playground');
+  const button = example.getByRole('button', {name: 'Open'});
+  const dialog = example.locator('dialog');
+  await button.click();
+  await dialog.waitFor({state: 'visible'});
+  assert.ok(await dialog.evaluate((element) => (element as HTMLDialogElement).open));
+  assert.ok(await dialog.evaluate((element) => element.matches(':modal')));
+  // The dialog is in the top layer: it is on top of Starlight's header
+  const box = (await dialog.boundingBox())!;
+  assert.ok(
+    await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('dialog') !== null,
+      [box.x + box.width / 2, box.y + box.height / 2],
+    ),
+  );
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state: 'hidden'});
+  assert.ok(await button.evaluate((element) => element === document.activeElement));
+  await context.close();
+});
+
+test('Toast: a tone button shows a toast', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/toast/`);
+  const example = await live(page, 'playground');
+  await example.getByRole('button', {name: 'Success'}).click();
+  const toast = page.locator('.pastel-toast', {hasText: 'Invitation sent.'});
+  await toast.waitFor({state: 'visible'});
+  // Its corner is over the right sidebar of Starlight: the eye and the pointer find the toast
+  const box = (await toast.boundingBox())!;
+  assert.ok(
+    await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('.pastel-toast') !== null,
+      [box.x + box.width / 2, box.y + box.height / 2],
+    ),
+    'the toast is on top of the page',
+  );
+  await toast.getByRole('button', {name: 'Dismiss'}).click();
+  await toast.waitFor({state: 'detached'});
+  await context.close();
+});
+
+test('Toast: over a dialog it shows above the dialog, and closes', async () => {
+  const context = await browser.newContext({colorScheme: 'light'});
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/toast/`);
+  const example = await live(page, 'playground');
+  await example.getByRole('button', {name: 'Open a dialog'}).click();
+  const dialog = example.locator('dialog');
+  await dialog.waitFor({state: 'visible'});
+  await dialog.getByRole('button', {name: 'Send a toast'}).click();
+  const toast = page.locator('.pastel-toast', {hasText: 'Saved from the dialog.'});
+  await toast.waitFor({state: 'visible'});
+  // The toast is what the eye finds at its centre, not the dialog or the header behind it
+  const box = (await toast.boundingBox())!;
+  const top = await page.evaluate(
+    ([x, y]) => {
+      const found = document.elementFromPoint(x!, y!);
+      return {inToast: found?.closest('.pastel-toast') !== null};
+    },
+    [box.x + box.width / 2, box.y + box.height / 2],
+  );
+  assert.ok(top.inToast, 'the toast is on top at its centre');
+  // It can be clicked: the close button takes the click, not the dialog
+  await toast.getByRole('button', {name: 'Dismiss'}).click();
+  await toast.waitFor({state: 'detached'});
+  // The dialog is still open
+  assert.ok(await dialog.evaluate((element) => (element as HTMLDialogElement).open));
+  await context.close();
+});
+
+test('Menu: it opens above the content and the header of Starlight', async () => {
+  const context = await browser.newContext({
+    colorScheme: 'light',
+    viewport: {width: 1280, height: 200},
+  });
+  const page = await context.newPage();
+  await page.goto(`${origin}/pastel/components/menu/`);
+  const example = await live(page, 'playground');
+  const button = example.getByRole('button', {name: 'Actions'});
+  // The button near the bottom of a short window: the menu has no room below and opens above,
+  // under the fixed header
+  await button.evaluate((element) => {
+    const {bottom} = element.getBoundingClientRect();
+    window.scrollBy(0, bottom - (window.innerHeight - 10));
+  });
+  await button.click();
+  const menu = example.locator('[role="menu"]');
+  await menu.waitFor({state: 'visible'});
+  assert.ok(await menu.evaluate((element) => element.matches(':popover-open')));
+  const box = (await menu.boundingBox())!;
+  const header = (await page.locator('header.header').boundingBox())!;
+  const overlap =
+    Math.min(box.y + box.height, header.y + header.height) - Math.max(box.y, header.y);
+  // Whether it opens above or below, whatever it covers, it is what the eye finds
+  const items = await page.evaluate(
+    ([x, y, height]) => {
+      const found: (string | undefined)[] = [];
+      for (let at = y!; at < y! + height!; at += 10) {
+        found.push(document.elementFromPoint(x!, at)?.closest('[role="menu"]') ? 'menu' : 'other');
+      }
+      return found;
+    },
+    [box.x + box.width / 2, box.y, box.height],
+  );
+  assert.ok(
+    items.every((found) => found === 'menu'),
+    `the menu is on top: ${items}`,
+  );
+  assert.ok(overlap > 0, `the test window makes the menu cross the header (${overlap}px)`);
+  await page.keyboard.press('Escape');
+  await menu.waitFor({state: 'hidden'});
+  await context.close();
+});

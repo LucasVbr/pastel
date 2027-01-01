@@ -247,9 +247,16 @@ const stories: Record<string, string[]> = {
   checkbox: ['playground', 'states', 'error'],
   radio: ['playground', 'disabled', 'error'],
   switch: ['playground', 'states', 'error'],
+  alert: ['playground', 'tones', 'dismissible'],
+  toast: ['playground'],
+  spinner: ['playground', 'sizes'],
+  progress: ['playground', 'indeterminate'],
+  dialog: ['playground', 'confirm', 'form'],
+  menu: ['playground', 'icon', 'danger'],
+  tooltip: ['playground'],
 };
 
-test('each form component has its page, with one live section per story', async () => {
+test('each component has its page, with one live section per story', async () => {
   for (const [component, ids] of Object.entries(stories)) {
     const found = examples(await read(`components/${component}/index.html`));
     assert.deepEqual(
@@ -299,6 +306,25 @@ test('the sidebar lists the form components, in order', async () => {
     'Radio',
     'Switch',
   ];
+  const positions = wanted.map((label) => sidebar.indexOf(`>${label}</span>`));
+  assert.ok(
+    positions.every((position) => position >= 0),
+    `missing in ${positions}`,
+  );
+  assert.deepEqual(
+    positions,
+    [...positions].sort((a, b) => a - b),
+  );
+});
+
+test('the Card page keeps its lead-in to the HTML', async () => {
+  assert.ok((await read('components/card/index.html')).includes('In HTML, a card is:'));
+});
+
+test('the sidebar lists the feedback and overlay components, in order', async () => {
+  const html = await read('usage/install/index.html');
+  const sidebar = html.slice(html.indexOf('<ul class="top-level'));
+  const wanted = ['Switch', 'Alert', 'Toast', 'Spinner', 'Progress', 'Dialog', 'Menu', 'Tooltip'];
   const positions = wanted.map((label) => sidebar.indexOf(`>${label}</span>`));
   assert.ok(
     positions.every((position) => position >= 0),

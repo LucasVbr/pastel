@@ -15,3 +15,12 @@
 .theme-pair p:first-child {
   margin-top: 0;
 }
+
+/* Starlight isolates the page (`isolation: isolate`, z-index auto): a fixed element inside it, like
+   the Toaster's corner, then sits under the right sidebar, which comes later and is fixed too.
+   A z-index of 1 puts the page above the sidebar, and still under the header (10), the menus (5)
+   and the table of contents (4) of Starlight. */
+.main-pane {
+  position: relative;
+  z-index: 1;
+}

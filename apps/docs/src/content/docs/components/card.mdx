@@ -2,6 +2,7 @@
 title: Card
 ---
 
+import {Code} from '@astrojs/starlight/components';
 import Example from '../../../components/Example.astro';
 import {cardHtml} from '../../../html.ts';
 import Playground from '../../../examples/card/Playground.svelte';
@@ -12,6 +13,10 @@ A surface for grouped content.
 <Example code={playgroundCode} html={cardHtml({text: 'Pastel'})}>
   <Playground client:visible />
 </Example>
+
+In HTML, a card is:
+
+<Code code={cardHtml({text: 'Pastel'})} lang="html" />
 
 ## Import
 
