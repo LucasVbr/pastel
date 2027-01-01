@@ -1,0 +1,46 @@
+---
+title: Separator
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {separatorHtml} from '../../../html.ts';
+import Label from '../../../examples/separator/Label.svelte';
+import labelCode from '../../../examples/separator/Label.svelte?raw';
+import Playground from '../../../examples/separator/Playground.svelte';
+import playgroundCode from '../../../examples/separator/Playground.svelte?raw';
+import Vertical from '../../../examples/separator/Vertical.svelte';
+import verticalCode from '../../../examples/separator/Vertical.svelte?raw';
+
+A thin line between two parts of a page or a row. Screen readers announce it as a separator; when the parts already have headings, spacing alone may be enough.
+
+<Example code={playgroundCode} html={separatorHtml()}>
+  <Playground client:visible />
+</Example>
+
+## Horizontal
+
+An `<hr>`, with room above and below.
+
+<Code code={separatorHtml()} lang="html" />
+
+## Vertical
+
+Between items in a row, as tall as the row.
+
+<Example code={verticalCode} html={separatorHtml({orientation: 'vertical'})}>
+  <Vertical client:visible />
+</Example>
+
+## With a label
+
+A short word between two lines, such as "or" between two ways to sign in. The word may not be read by every screen reader: never put something the person needs in it.
+
+<Example code={labelCode} html={separatorHtml({label: 'or'})}>
+  <Label client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Separator} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/separator.css`).

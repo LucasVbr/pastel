@@ -1,0 +1,118 @@
+---
+title: Table
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {badgeHtml, tableHtml} from '../../../html.ts';
+import Compact from '../../../examples/table/Compact.svelte';
+import compactCode from '../../../examples/table/Compact.svelte?raw';
+import Playground from '../../../examples/table/Playground.svelte';
+import playgroundCode from '../../../examples/table/Playground.svelte?raw';
+import Wide from '../../../examples/table/Wide.svelte';
+import wideCode from '../../../examples/table/Wide.svelte?raw';
+
+Data to compare across columns: deploys, invoices, results. For rows that each stand on their own, such as settings or people, a [List](/pastel/components/list/) reads better, also on a small screen.
+
+<Example
+  code={playgroundCode}
+  html={tableHtml({
+    id: 'deploys',
+    caption: 'Deploys this week',
+    head: ['Site', 'Status', 'Duration (s)', 'Size (MB)'],
+    rows: [
+      ['links', badgeHtml({tone: 'success', text: 'Live'}), '42', '1.2'],
+      ['docs', badgeHtml({tone: 'success', text: 'Live'}), '87', '8.4'],
+      ['api', badgeHtml({tone: 'danger', text: 'Failed'}), '13', '0.6'],
+    ],
+    numeric: [2, 3],
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+`Table` draws the table and its `caption`, which names it; you write the rows. Give headers a `scope`: `col` above a column, `row` at the start of a row.
+
+{/* prettier-ignore */}
+```svelte
+<Table caption="Deploys this week">
+  <thead>
+    <tr><th scope="col">Site</th><th scope="col" class="pastel-table__num">Duration (s)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">links</th><td class="pastel-table__num">42</td></tr>
+  </tbody>
+</Table>
+```
+
+## Numbers
+
+`pastel-table__num` on a header and its cells puts numbers at the end of the column, every digit as wide, so they line up. Give them the same number of decimals.
+
+## Compact
+
+Less room in the cells, for long tables.
+
+<Example
+  code={compactCode}
+  html={tableHtml({
+    id: 'deploys-compact',
+    caption: 'Deploys this week',
+    head: ['Site', 'Status', 'Duration (s)', 'Size (MB)'],
+    rows: [
+      ['links', badgeHtml({tone: 'success', text: 'Live'}), '42', '1.2'],
+      ['docs', badgeHtml({tone: 'success', text: 'Live'}), '87', '8.4'],
+      ['api', badgeHtml({tone: 'danger', text: 'Failed'}), '13', '0.6'],
+    ],
+    numeric: [2, 3],
+    compact: true,
+  })}
+>
+  <Compact client:visible />
+</Example>
+
+## Wide
+
+A table wider than its place scrolls sideways in its region instead of widening the page. The region takes focus, so the arrow keys scroll it too.
+
+<Example
+  code={wideCode}
+  html={tableHtml({
+    id: 'visits',
+    caption: 'Visits per month',
+    head: [
+      'Site',
+      ...['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    ],
+    rows: ['links', 'docs', 'api'].map((site, row) => [
+      site,
+      ...['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(
+        (_, index) => String((row + 1) * 1000 + index * 137),
+      ),
+    ]),
+    numeric: Array.from({length: 12}, (_, index) => index + 1),
+  })}
+>
+  <Wide client:visible />
+</Example>
+
+## HTML
+
+<Code
+  code={tableHtml({
+    id: 'deploys',
+    caption: 'Deploys this week',
+    head: ['Site', 'Duration (s)'],
+    rows: [
+      ['links', '42'],
+      ['docs', '87'],
+    ],
+    numeric: [1],
+  })}
+  lang="html"
+/>
+
+## Import
+
+- Svelte: `import {Table} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/table.css`).

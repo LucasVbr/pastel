@@ -1,0 +1,60 @@
+---
+import type {ColorRow} from '../tokens.ts';
+
+interface Props {
+  rows: ColorRow[];
+}
+
+const {rows} = Astro.props;
+---
+
+<div class="swatches not-content">
+  {
+    rows.map((row) => (
+      <div class="swatch">
+        <div class="chips">
+          <span class="chip" style={`background: ${row.light}`} title={`Light ${row.light}`}></span>
+          <span class="chip" style={`background: ${row.dark}`} title={`Dark ${row.dark}`}></span>
+        </div>
+        <strong>{row.name}</strong>
+        <code>{`var(${row.variable})`}</code>
+        <span class="values">
+          Light <code>{row.light}</code><br />
+          Dark <code>{row.dark}</code>
+        </span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--pastel-border);
+    border-radius: var(--pastel-radius-card);
+    font-size: var(--pastel-text-sm);
+  }
+  .chips {
+    display: flex;
+    height: 3.5rem;
+    border: 1px solid var(--pastel-border-strong);
+    border-radius: var(--pastel-radius-field);
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+  }
+  .chip {
+    flex: 1;
+  }
+  .values {
+    color: var(--pastel-ink-muted);
+  }
+</style>

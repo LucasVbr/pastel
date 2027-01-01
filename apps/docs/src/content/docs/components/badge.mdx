@@ -1,0 +1,38 @@
+---
+title: Badge
+---
+
+import Example from '../../../components/Example.astro';
+import {badgeHtml} from '../../../html.ts';
+import Playground from '../../../examples/badge/Playground.svelte';
+import playgroundCode from '../../../examples/badge/Playground.svelte?raw';
+import Tones from '../../../examples/badge/Tones.svelte';
+import tonesCode from '../../../examples/badge/Tones.svelte?raw';
+
+A short status. `tone` is `success`, `warning`, `danger` or `info`; without it the badge is neutral.
+
+<Example code={playgroundCode} html={badgeHtml({text: 'Draft'})}>
+  <Playground client:visible />
+</Example>
+
+Each example below also has its HTML.
+
+## Tones
+
+<Example
+  code={tonesCode}
+  html={[
+    badgeHtml({text: 'Draft'}),
+    badgeHtml({tone: 'success', text: 'Published'}),
+    badgeHtml({tone: 'warning', text: 'Pending'}),
+    badgeHtml({tone: 'danger', text: 'Failed'}),
+    badgeHtml({tone: 'info', text: 'New'}),
+  ].join('\n')}
+>
+  <Tones client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Badge} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or just `@lucasvbr/pastel-css/badge.css`).

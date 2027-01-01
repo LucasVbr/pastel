@@ -1,0 +1,66 @@
+---
+title: Tailwind 4
+---
+
+import {colorRows, fontRows, radiusRows} from '../../../tokens.ts';
+
+`@lucasvbr/pastel-tokens/tailwind.css` turns the tokens into Tailwind utilities.
+
+```css
+@import 'tailwindcss';
+@import '@lucasvbr/pastel-tokens/tailwind.css';
+```
+
+```html
+<div class="bg-surface text-ink rounded-card border border-border">…</div>
+```
+
+To use the `pastel-*` classes alongside Tailwind, declare the layer order first: see [Overriding styles](/pastel/usage/overriding/).
+
+## Utilities
+
+Every color works with any color utility (`bg-`, `text-`, `border-`, `ring-`…), and follows the theme.
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Utilities</th>
+    </tr>
+  </thead>
+  <tbody>
+    {colorRows.map((row) => (
+      <tr>
+        <td>
+          <code>{row.variable}</code>
+        </td>
+        <td>
+          <code>{`bg-${row.name}`}</code> <code>{`text-${row.name}`}</code>{' '}
+          <code>{`border-${row.name}`}</code>
+        </td>
+      </tr>
+    ))}
+    {radiusRows.map((row) => (
+      <tr>
+        <td>
+          <code>{row.variable}</code>
+        </td>
+        <td>
+          <code>{`rounded-${row.name}`}</code>
+        </td>
+      </tr>
+    ))}
+    {fontRows.map((row) => (
+      <tr>
+        <td>
+          <code>{row.variable}</code>
+        </td>
+        <td>
+          <code>{`font-${row.name}`}</code>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Spaces, text sizes and control heights have no utility of their own: use Tailwind's scale, or the variables (`p-(--pastel-space-4)`).

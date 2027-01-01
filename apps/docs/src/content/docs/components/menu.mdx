@@ -1,0 +1,106 @@
+---
+title: Menu
+---
+
+import {Code} from '@astrojs/starlight/components';
+import Example from '../../../components/Example.astro';
+import {menuHtml} from '../../../html.ts';
+import Danger from '../../../examples/menu/Danger.svelte';
+import dangerCode from '../../../examples/menu/Danger.svelte?raw';
+import Icon from '../../../examples/menu/Icon.svelte';
+import iconCode from '../../../examples/menu/Icon.svelte?raw';
+import Playground from '../../../examples/menu/Playground.svelte';
+import playgroundCode from '../../../examples/menu/Playground.svelte?raw';
+
+A button that opens a short list of actions: rename, duplicate, delete. For a choice that the person keeps, like a sort order, use a [Select](/pastel/components/select/) or [Radio](/pastel/components/radio/) buttons instead.
+
+<Example
+  code={playgroundCode}
+  html={menuHtml({id: 'actions', label: 'Actions', items: ['Rename', 'Duplicate', 'Move']})}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Menu label="Actions">
+  <MenuItem onclick={rename}>Rename</MenuItem>
+  <MenuItem onclick={duplicate}>Duplicate</MenuItem>
+  <MenuSeparator />
+  <MenuItem tone="danger" onclick={remove}>Delete</MenuItem>
+</Menu>
+```
+
+## Keyboard
+
+- Enter, Space or ↓ on the button opens the menu on its first item; ↑ opens it on the last.
+- ↓ and ↑ move through the items, Home and End go to the first and the last; disabled items are skipped.
+- Enter chooses an item. The menu closes and focus goes back to the button.
+- Escape closes it and gives focus back; Tab closes it and moves on; a click elsewhere closes it.
+
+The menu opens under its button, lined up with its start. When there is no room below, it opens above, and it always stays inside the window.
+
+## An icon button
+
+With `icon`, the button shows only the `trigger` snippet, and `label` becomes its name for assistive tech.
+
+<Example
+  code={iconCode}
+  html={menuHtml({
+    id: 'more',
+    label: 'More actions',
+    icon: {
+      svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>',
+    },
+    items: ['Share', 'Download'],
+  })}
+>
+  <Icon client:visible />
+</Example>
+
+The `Menu` passes other attributes to its button, so a [Tooltip](/pastel/components/tooltip/) can name what an icon menu does:
+
+{/* prettier-ignore */}
+```svelte
+<Tooltip text="More actions">
+  {#snippet children(target)}
+    <Menu label="More actions" icon {...target}>
+      {#snippet trigger()}<MoreIcon />{/snippet}
+      <MenuItem onclick={rename}>Rename</MenuItem>
+    </Menu>
+  {/snippet}
+</Tooltip>
+```
+
+## A dangerous action
+
+`tone="danger"` colors an item that cannot be undone; a separator sets it apart. Ask for confirmation in a [Dialog](/pastel/components/dialog/) before you act.
+
+<Example
+  code={dangerCode}
+  html={menuHtml({
+    id: 'project',
+    label: 'Project',
+    items: ['Rename', 'Duplicate', '---', {text: 'Delete', tone: 'danger'}],
+  })}
+>
+  <Danger client:visible />
+</Example>
+
+## HTML
+
+The menu is a popover opened by its button. The class `pastel-anchor` and the same `--pastel-anchor` name on both tie the menu to the button, where the browser supports CSS anchor positioning; elsewhere it opens in the middle of the screen. Updating `aria-expanded`, moving focus with the arrows and giving it back are up to your script.
+
+<Code
+  code={menuHtml({
+    id: 'project',
+    label: 'Project',
+    items: ['Rename', 'Duplicate', '---', {text: 'Delete', tone: 'danger'}],
+  })}
+  lang="html"
+/>
+
+## Import
+
+- Svelte: `import {Menu, MenuItem, MenuSeparator} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/menu.css`, plus `button.css`).

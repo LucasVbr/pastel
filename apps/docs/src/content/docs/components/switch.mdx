@@ -1,0 +1,61 @@
+---
+title: Switch
+---
+
+import Example from '../../../components/Example.astro';
+import {switchHtml} from '../../../html.ts';
+import Error from '../../../examples/switch/Error.svelte';
+import errorCode from '../../../examples/switch/Error.svelte?raw';
+import Playground from '../../../examples/switch/Playground.svelte';
+import playgroundCode from '../../../examples/switch/Playground.svelte?raw';
+import States from '../../../examples/switch/States.svelte';
+import statesCode from '../../../examples/switch/States.svelte?raw';
+
+An on/off setting that takes effect at once, such as dark mode. For a choice confirmed later with a button, prefer a [Checkbox](/pastel/components/checkbox/). It is a native checkbox with `role="switch"`, so screen readers say "on" or "off"; bind `checked`. The knob does not slide when the system asks for reduced motion.
+
+<Example
+  code={playgroundCode}
+  html={switchHtml({
+    label: 'Dark mode',
+    id: 'dark-mode',
+    hint: 'Follows you on every page.',
+  })}
+>
+  <Playground client:visible />
+</Example>
+
+{/* prettier-ignore */}
+```svelte
+<Switch label="Dark mode" bind:checked={dark} />
+```
+
+## States
+
+<Example
+  code={statesCode}
+  html={[
+    switchHtml({label: 'Off', id: 'off'}),
+    switchHtml({label: 'On', id: 'on', checked: true}),
+    switchHtml({label: 'Disabled', id: 'disabled', disabled: true}),
+  ].join('\n\n')}
+>
+  <States client:visible />
+</Example>
+
+## Error
+
+<Example
+  code={errorCode}
+  html={switchHtml({
+    label: 'Nightly backups',
+    id: 'backups',
+    error: 'Backups need a paid plan: upgrade or turn them off.',
+  })}
+>
+  <Error client:visible />
+</Example>
+
+## Import
+
+- Svelte: `import {Switch} from '@lucasvbr/pastel-svelte';`, with the tokens and styles imported in your CSS.
+- HTML: `@import '@lucasvbr/pastel-tokens';` then `@import '@lucasvbr/pastel-css';` (or `@lucasvbr/pastel-css/field.css` and `@lucasvbr/pastel-css/choice.css`).

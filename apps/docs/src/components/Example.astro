@@ -1,0 +1,57 @@
+---
+// One example of a component page: the live component, then its code in Svelte and in HTML.
+//
+//   <Example code={variants} html={buttonHtml(…)}>
+//     <Variants client:visible />
+//   </Example>
+//
+// The component comes in the slot: Astro hydrates only a component that the page imports
+// and renders itself, not one passed as a prop. Its name gives the id of the section.
+import {Code, TabItem, Tabs} from '@astrojs/starlight/components';
+
+interface Props {
+  /** The example's file, imported with ?raw: the code shown is the code that runs */
+  code: string;
+  /** The same example in HTML, from src/html.ts */
+  html: string;
+  /** Names the example for assistive tech, when its heading does not */
+  title?: string;
+}
+
+const {code, html, title} = Astro.props;
+const live = await Astro.slots.render('default');
+const islands = [...live.matchAll(/<astro-island\b[^>]*\sopts="([^"]*)"/g)];
+if (islands.length !== 1) {
+  throw new Error(
+    `An example holds one live component, such as <Variants client:visible />: found ${islands.length} in ${Astro.url.pathname}`,
+  );
+}
+const {name} = JSON.parse(islands[0]![1]!.replaceAll('&quot;', '"')) as {name: string};
+// Variants -> variants, WithHint -> with-hint, InAParagraph -> in-a-paragraph. Astro renames a
+// component that shadows a global (Error -> Error$1): the suffix is not part of the name.
+const id = name
+  .replace(/\$\d+$/, '')
+  .replace(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, '-')
+  .toLowerCase();
+---
+
+<section class="example" id={`example-${id}`} aria-label={title}>
+  <div class="not-content live" set:html={live} />
+  <Tabs syncKey="example-code">
+    <TabItem label="Svelte">
+      <Code code={code.trimEnd()} lang="svelte" />
+    </TabItem>
+    <TabItem label="HTML">
+      <Code code={html} lang="html" />
+    </TabItem>
+  </Tabs>
+</section>
+
+<style>
+  .live {
+    margin-block-start: 1rem;
+    padding: var(--pastel-space-6);
+    border: var(--pastel-border-width-default) solid var(--pastel-border);
+    border-radius: var(--pastel-radius-card);
+  }
+</style>
